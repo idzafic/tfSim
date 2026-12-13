@@ -1,0 +1,333 @@
+{
+ "created": "2026-12-11 02:59:32 +0100",
+ "note": "Development runs before the final set: ST1A with TC/TB (OpenModelica division by zero in OpenIPSL LeadLag initialization, fixed by -d=evaluateAllParameters), AC1A with TR=0 (index reduction failure), and the fault runs with an ideal opening of the fault resistor (chopping overvoltage ~10 pu; sexs_tgov1_fault was rerun later with current-zero interruption).",
+ "source": "verification/out/smib_v2",
+ "git_commit": "b52fb532c9015673ed6f5f84bada55f1948b7fcc",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "run_fault.log",
+   "bytes": 1429,
+   "sha256": "e044ac0858f2cfda3a8def0c0e164c48d327a95e641fb1777731a0cce7fe93ca",
+   "source_mtime": "2026-12-11 02:52:13"
+  },
+  {
+   "path": "run_step.log",
+   "bytes": 1363,
+   "sha256": "2438e1246124dc05847bfffdd39d64e7075f1ba35d11401c56fd7d7228817f3b",
+   "source_mtime": "2026-12-11 02:51:25"
+  },
+  {
+   "path": "summary.json",
+   "bytes": 528,
+   "sha256": "441055866d93be9ec8b46cb7c52941700db50fd991a1cc55566f5acf26daca3f",
+   "source_mtime": "2026-12-11 02:55:39"
+  },
+  {
+   "path": "summary_fault.json",
+   "bytes": 515,
+   "sha256": "bebfbd1fe9adfba69578b4333b08ca57d9bc66952f5add564ad214509a91c895",
+   "source_mtime": "2026-12-11 02:55:02"
+  },
+  {
+   "path": "sexs_tgov1_fault/case.xml",
+   "bytes": 10135,
+   "sha256": "3b31008174d5a014b3cbe0cbd1de169df7230223709e48c3e5e49662c8852916",
+   "source_mtime": "2026-12-11 02:54:41"
+  },
+  {
+   "path": "sexs_tgov1_fault/smib.json",
+   "bytes": 1466,
+   "sha256": "7ca3d74b87ab8ad416b38321bb5435b809e95c19d737a493499566082d0e7f99",
+   "source_mtime": "2026-12-11 02:55:02"
+  },
+  {
+   "path": "sexs_tgov1_fault/smib.npz",
+   "bytes": 4602835,
+   "sha256": "9c8ad9609c741897f92a25d517b3ef6fcfa5c9e1404c5e18bed957df50fd80ba",
+   "source_mtime": "2026-12-11 02:55:02"
+  },
+  {
+   "path": "sexs_tgov1_fault/om/SMIB.log",
+   "bytes": 164,
+   "sha256": "5a85889a51668a4914b30b01757a9f0dd6aa37c67b5ee8ba869f384a5451b06a",
+   "source_mtime": "2026-12-11 02:54:44"
+  },
+  {
+   "path": "sexs_tgov1_fault/om/SMIB.mo",
+   "bytes": 2575,
+   "sha256": "c77d9afc17a1db6f3077183d62aa67d3cfb4b18b25bdd72b04fd0eaabbc678e3",
+   "source_mtime": "2026-12-11 02:54:41"
+  },
+  {
+   "path": "sexs_tgov1_fault/om/SMIB_init.xml",
+   "bytes": 367290,
+   "sha256": "fe619276296f86e4314c2309e82dbf8d77c45d12313936d8db2975f920807bed",
+   "source_mtime": "2026-12-11 02:54:44"
+  },
+  {
+   "path": "sexs_tgov1_fault/om/SMIB_res.csv.gz",
+   "bytes": 731589,
+   "sha256": "9f057c541abc7d73817d6dd03f2b1f8d9cb7314cfa8d30084ebb2ef538799be2",
+   "source_mtime": "2026-12-11 02:54:44"
+  },
+  {
+   "path": "sexs_tgov1_fault/om/omc.log",
+   "bytes": 1834,
+   "sha256": "62099fbd971dd6a0803e839b11cdb2baaa1caf2e7a54144e3e510bee82682d1c",
+   "source_mtime": "2026-12-11 02:54:45"
+  },
+  {
+   "path": "sexs_tgov1_fault/om/run.mos",
+   "bytes": 395,
+   "sha256": "0d5d3fe38302d27ca06a1e63c35221422f28a43be3dccf53404b230abf574995",
+   "source_mtime": "2026-12-11 02:54:41"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/case.xml",
+   "bytes": 10511,
+   "sha256": "c2b6181959398cff16ef0c867fd1a7ca68d59a0f57cbd21e11ebc0f3de6b2b6a",
+   "source_mtime": "2026-12-11 02:51:00"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/smib.json",
+   "bytes": 1471,
+   "sha256": "061e3d7709fbb6e2c8f83f29e66c814099c21efb8b6a37af1bb7ff64d9f10302",
+   "source_mtime": "2026-12-11 02:51:22"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/smib.npz",
+   "bytes": 4071691,
+   "sha256": "584c347a63b649d174c06b60eb48f5430a5e2297765ccce41cedd020664b09d9",
+   "source_mtime": "2026-12-11 02:51:22"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/om/SMIB.log",
+   "bytes": 162,
+   "sha256": "dc523ac1db1310c94cb359217ac172d809b74794f109528e283378f01b656642",
+   "source_mtime": "2026-12-11 02:51:04"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/om/SMIB.mo",
+   "bytes": 3592,
+   "sha256": "dcea916166f9245baec0d1d343a01cb1bcb861605a118b58c8f1f5fdfffc4dd8",
+   "source_mtime": "2026-12-11 02:51:00"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/om/SMIB_init.xml",
+   "bytes": 777733,
+   "sha256": "8b6d94dbf8cb7eb6d141aabd56fc8c74e483ffc5021fa40dfe21c0c88394d533",
+   "source_mtime": "2026-12-11 02:51:03"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/om/SMIB_res.csv.gz",
+   "bytes": 680582,
+   "sha256": "85c2af258851f007e2e342c6f9223ce609493fa56dc53221686e203ede60cd53",
+   "source_mtime": "2026-12-11 02:51:04"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/om/omc.log",
+   "bytes": 2091,
+   "sha256": "d41f4433880e8bc357ff982dd1749ab100161543b072a9d41701dfa5f6b62805",
+   "source_mtime": "2026-12-11 02:51:04"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1/om/run.mos",
+   "bytes": 395,
+   "sha256": "0d5d3fe38302d27ca06a1e63c35221422f28a43be3dccf53404b230abf574995",
+   "source_mtime": "2026-12-11 02:51:00"
+  },
+  {
+   "path": "sexs_tgov1/case.xml",
+   "bytes": 10135,
+   "sha256": "3b31008174d5a014b3cbe0cbd1de169df7230223709e48c3e5e49662c8852916",
+   "source_mtime": "2026-12-11 02:50:39"
+  },
+  {
+   "path": "sexs_tgov1/smib.json",
+   "bytes": 1482,
+   "sha256": "d5ee86d839140c6aae1f36f802e4af65a9fef2b7dec4945661fcbab9cacd6634",
+   "source_mtime": "2026-12-11 02:51:00"
+  },
+  {
+   "path": "sexs_tgov1/smib.npz",
+   "bytes": 4238736,
+   "sha256": "6ec42d80caf9b1079f7acac673b90ae87d2156c2eae19eeb51d14aa4f3c57023",
+   "source_mtime": "2026-12-11 02:51:00"
+  },
+  {
+   "path": "sexs_tgov1/om/SMIB.log",
+   "bytes": 164,
+   "sha256": "5a85889a51668a4914b30b01757a9f0dd6aa37c67b5ee8ba869f384a5451b06a",
+   "source_mtime": "2026-12-11 02:50:42"
+  },
+  {
+   "path": "sexs_tgov1/om/SMIB.mo",
+   "bytes": 2457,
+   "sha256": "437ff04765382c3ada7fb4d98f6416a92515fedf367a71674e9b163a2c35f269",
+   "source_mtime": "2026-12-11 02:50:39"
+  },
+  {
+   "path": "sexs_tgov1/om/SMIB_init.xml",
+   "bytes": 361573,
+   "sha256": "8103bd8f345baf74fc3e1be489529c522890fa2202bc215e12ce2ea04c846d34",
+   "source_mtime": "2026-12-11 02:50:42"
+  },
+  {
+   "path": "sexs_tgov1/om/SMIB_res.csv.gz",
+   "bytes": 702640,
+   "sha256": "51393ab67661927d5c28ee65ce9c677f200d88b2a284b209fc5d40a038313c02",
+   "source_mtime": "2026-12-11 02:50:42"
+  },
+  {
+   "path": "sexs_tgov1/om/omc.log",
+   "bytes": 1820,
+   "sha256": "db095fc1883cef636df8e89dbb1b9159932822fde5cbbaf48bbbf15f4e33ecc8",
+   "source_mtime": "2026-12-11 02:50:42"
+  },
+  {
+   "path": "sexs_tgov1/om/run.mos",
+   "bytes": 395,
+   "sha256": "0d5d3fe38302d27ca06a1e63c35221422f28a43be3dccf53404b230abf574995",
+   "source_mtime": "2026-12-11 02:50:39"
+  },
+  {
+   "path": "ac1a_hygov/case.xml",
+   "bytes": 10315,
+   "sha256": "01c38c3aab734000f250ef099a875d6e440acb10e9e61a122fccb1370e388f75",
+   "source_mtime": "2026-12-11 02:55:17"
+  },
+  {
+   "path": "ac1a_hygov/smib.json",
+   "bytes": 1480,
+   "sha256": "ec80121a375f76c3e52f3b660f8057065e2986b55ff5e53a25e15ed2a965ac49",
+   "source_mtime": "2026-12-11 02:55:39"
+  },
+  {
+   "path": "ac1a_hygov/smib.npz",
+   "bytes": 4314584,
+   "sha256": "38b3006cdc0f32c432a218872fcb5202473396ee3a235954dff66de4e6c62715",
+   "source_mtime": "2026-12-11 02:55:39"
+  },
+  {
+   "path": "ac1a_hygov/om/SMIB.log",
+   "bytes": 164,
+   "sha256": "5a85889a51668a4914b30b01757a9f0dd6aa37c67b5ee8ba869f384a5451b06a",
+   "source_mtime": "2026-12-11 02:55:21"
+  },
+  {
+   "path": "ac1a_hygov/om/SMIB.mo",
+   "bytes": 2693,
+   "sha256": "4d085a6269de92f63ec580d515e78e9696420db90d518f66a9795771905b68be",
+   "source_mtime": "2026-12-11 02:55:17"
+  },
+  {
+   "path": "ac1a_hygov/om/SMIB_init.xml",
+   "bytes": 472211,
+   "sha256": "018cd9ed9fb99c1c600f68dde44c1a39035e77c6e5e1052e4e6d964e95a31f9b",
+   "source_mtime": "2026-12-11 02:55:20"
+  },
+  {
+   "path": "ac1a_hygov/om/SMIB_res.csv.gz",
+   "bytes": 706384,
+   "sha256": "677d593acd91c36458ae531846f1ebe24eebb72613853f3d86b20436dbd55efa",
+   "source_mtime": "2026-12-11 02:55:21"
+  },
+  {
+   "path": "ac1a_hygov/om/omc.log",
+   "bytes": 1816,
+   "sha256": "16b99085b4a737da353e5ec1e9fae290d7973f95783d4b8708acf54db4b28dbe",
+   "source_mtime": "2026-12-11 02:55:21"
+  },
+  {
+   "path": "ac1a_hygov/om/run.mos",
+   "bytes": 395,
+   "sha256": "0d5d3fe38302d27ca06a1e63c35221422f28a43be3dccf53404b230abf574995",
+   "source_mtime": "2026-12-11 02:55:17"
+  },
+  {
+   "path": "ac1a_hygov_fault/case.xml",
+   "bytes": 10312,
+   "sha256": "6dce6594087d2af4e5ddbb1afb9ac51389d479de15548166798a1efff7aa828c",
+   "source_mtime": "2026-12-11 02:52:10"
+  },
+  {
+   "path": "ac1a_hygov_fault/om/SMIB.mo",
+   "bytes": 2808,
+   "sha256": "43ea789d0380a3546b34e1c09507632455883b944f0bf9f78d6edcadbad9e22c",
+   "source_mtime": "2026-12-11 02:52:10"
+  },
+  {
+   "path": "ac1a_hygov_fault/om/omc.log",
+   "bytes": 4287,
+   "sha256": "1d3c3176339f29dc3717cadfae21964d334d3f7dd13b26f50a6be8f2859b0e76",
+   "source_mtime": "2026-12-11 02:52:13"
+  },
+  {
+   "path": "ac1a_hygov_fault/om/run.mos",
+   "bytes": 395,
+   "sha256": "0d5d3fe38302d27ca06a1e63c35221422f28a43be3dccf53404b230abf574995",
+   "source_mtime": "2026-12-11 02:52:10"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/case.xml",
+   "bytes": 10511,
+   "sha256": "c2b6181959398cff16ef0c867fd1a7ca68d59a0f57cbd21e11ebc0f3de6b2b6a",
+   "source_mtime": "2026-12-11 02:51:47"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/smib.json",
+   "bytes": 1448,
+   "sha256": "415198d8b54424d34795b782e112f73e8cfd061ca9f35e6d6a4f2e618eeab990",
+   "source_mtime": "2026-12-11 02:52:10"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/smib.npz",
+   "bytes": 4222271,
+   "sha256": "176c000a66240441ad7addfd68d54b8e0d70a1a52d948eaa5d171e4386c392fa",
+   "source_mtime": "2026-12-11 02:52:10"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/om/SMIB.log",
+   "bytes": 162,
+   "sha256": "dc523ac1db1310c94cb359217ac172d809b74794f109528e283378f01b656642",
+   "source_mtime": "2026-12-11 02:51:52"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/om/SMIB.mo",
+   "bytes": 3710,
+   "sha256": "b9d316ec6294398ad9d7385c384daa25c92e66b50cc9f2377237aff4074e6b6e",
+   "source_mtime": "2026-12-11 02:51:47"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/om/SMIB_init.xml",
+   "bytes": 783423,
+   "sha256": "e023166f63155d2a739287926852ae839a91c749e9e826cd0962a7d4b4a7f4d0",
+   "source_mtime": "2026-12-11 02:51:51"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/om/SMIB_res.csv.gz",
+   "bytes": 678425,
+   "sha256": "c987b573bb4571c18f67cb4c455fe6c8f5fe4eea62811d33aa09012795fcc2a5",
+   "source_mtime": "2026-12-11 02:51:52"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/om/omc.log",
+   "bytes": 2098,
+   "sha256": "1a0c21184a19ee2f82f56e75d621fe96485786cb98d245d8e042941a2663cec7",
+   "source_mtime": "2026-12-11 02:51:52"
+  },
+  {
+   "path": "st1a_pss2b_ieeeg1_fault/om/run.mos",
+   "bytes": 395,
+   "sha256": "0d5d3fe38302d27ca06a1e63c35221422f28a43be3dccf53404b230abf574995",
+   "source_mtime": "2026-12-11 02:51:47"
+  }
+ ]
+}

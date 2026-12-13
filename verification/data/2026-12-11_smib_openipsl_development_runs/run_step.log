@@ -1,0 +1,20 @@
+== sexs_tgov1
+signal  initial tfsim   initial OM  max change   max diff      rel  rms rel
+Te           0.607246     0.607246   1.002e-02   1.09e-04 1.08e-02 3.60e-03
+Vt           1.000000     1.000000   5.528e-02   2.35e-05 4.24e-04 9.99e-05
+Efd          1.515290     1.515377   6.406e-01   2.68e-04 4.18e-04 1.25e-04
+speed        0.000000     0.000000   4.018e-04   2.28e-06 5.68e-03 1.83e-03
+delta        0.000000     1.010540   2.013e-01   2.34e-04 1.16e-03 3.20e-04
+Pm           0.607246     0.607246   1.846e-03   5.90e-06 3.20e-03 8.01e-04
+wall time tfsim 17.2 s, OpenModelica 3.9 s (with compilation)
+== st1a_pss2b_ieeeg1
+signal  initial tfsim   initial OM  max change   max diff      rel  rms rel
+Te           0.607246     0.607246   5.142e-02   2.90e-03 5.64e-02 5.90e-03
+Vt           1.000000     1.000000   5.776e-02   4.96e-04 8.59e-03 2.05e-03
+Efd          1.515290     1.515377   5.417e+00   3.82e-01 7.05e-02 7.07e-03
+speed        0.000000     0.000000   1.110e-03   1.83e-05 1.65e-02 4.22e-03
+delta        0.000000     1.010540   2.018e-01   1.76e-03 8.72e-03 2.02e-03
+Pm           0.607246     0.607246   4.873e-03   5.85e-05 1.20e-02 3.25e-03
+wall time tfsim 17.9 s, OpenModelica 4.0 s (with compilation)
+== ac1a_hygov
+OpenModelica failed, see verification/out/smib_v2/ac1a_hygov/om/omc.log

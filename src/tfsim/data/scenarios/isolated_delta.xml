@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- tfsim network configuration, format version 2.
+
+     One file describes the two terminal network and the default scenario.
+     Every element carries an id (G1, I1, L1, S1 ...) and side="left" or side="right".
+     All voltages are line to line rms in kV. Impedances in Ohm are referred to the voltage level
+     of the element (kV_ll of the element). Sequence data: index 1 = positive, 2 = negative, 0 = zero.
+     A passive three phase element (transformer, pi section, load) has Z2 = Z1 by construction.
+     use="false" removes an element from the network. -->
+<!-- Scenario isolated_delta: isolated 220 kV network. Every transformer has its delta winding on the line side (Dyn5 for the generators, Dyn11 for the IBRs and loads), so the line has no ground path except its capacitance. -->
+<TFSim version="2">
+  <System frequency_hz="50.0" base_MVA="100.0" />
+
+  <!-- Time integration. solver: gl2 gl4 gl6 radau3 radau5 liiia2 liiia4 liiic2 liiic4 liiib2 liiib4.
+       Default radau5 (A and L stable). startup_solver and startup_steps: L stable steps after every switching event,
+       used when solver is not L stable (for example gl4 with 6 radau5 steps). -->
+  <Simulation duration_ms="300" dt_us="2.5" dx_km="0.5" solver="radau5" startup_solver="radau5" startup_steps="6"
+              control_Ts_us="100" />
+
+  <!-- Line. model="sequence": per km values for the positive (1) and zero (0) sequence (Sequence1, Sequence0).
+       model="phase": full 3x3 per km matrices in PhaseMatrices (row by row).
+       model="geometry": conductors and shield wires on the tower (x, y in m, y = average height above ground,
+       radii in mm, DC resistance in Ohm/km, n_bundle sub conductors at d_bundle_m), earth resistivity rho_earth
+       in Ohm m. transposed="true" averages the phases. FrequencyDependence use="true" adds the skin effect and
+       the frequency dependent earth return (fit from f_min_hz to f_max_hz with n_poles, exact at the power
+       frequency). Example: 220 kV horizontal tower, ACSR 490/65, two steel shield wires. -->
+  <Line id="LINE" kV_ll="220" length_km="200" model="sequence" transposed="true" rho_earth="100">
+    <Sequence1 R="0.035" L="0.00092" G="1.0e-7" C="12.5e-9" />
+    <Sequence0 R="0.280" L="0.00310" G="1.0e-7" C="8.2e-9" />
+    <Conductor phase="A" x="-7" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <Conductor phase="B" x="0" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <Conductor phase="C" x="7" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <ShieldWire x="-4" y="22" r_out_mm="5.5" R_dc_ohm_per_km="3.5" />
+    <ShieldWire x="4" y="22" r_out_mm="5.5" R_dc_ohm_per_km="3.5" />
+    <FrequencyDependence use="false" f_min_hz="20" f_max_hz="1e5" n_poles="10" />
+  </Line>
+
+  <!-- Generators. kV_ll is the stator voltage. bus_type SLACK (V_pu, angle_deg at the stator terminal)
+       or PV (V_pu, P_MW at the stator terminal). Negative P_MW absorbs power (equivalent of a receiving grid). Impedance: R1 X1 R2 X2 R0 X0 in Ohm at kV_ll.
+       The classical model needs X2 = X1. The chain is generator, Transformer, Pi, Switch, bus. -->
+  <Generator id="G1" side="left" use="true" kV_ll="6" S_MVA="200" bus_type="SLACK" V_pu="1.0" angle_deg="0">
+    <Impedance R1="0.0036" X1="0.054" R2="0.0036" X2="0.054" R0="0.0018" X0="0.018" />
+    <Neutral grounded="true" Rn="0" Xn="0" />
+    <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="Dyn5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Switch id="S2" />
+  </Generator>
+  <Generator id="G2" side="right" use="true" kV_ll="6" S_MVA="200" bus_type="PV" V_pu="1.0" P_MW="-100">
+    <Impedance R1="0.0036" X1="0.054" R2="0.0036" X2="0.054" R0="0.0018" X0="0.018" />
+    <Neutral grounded="true" Rn="0" Xn="0" />
+    <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="Dyn5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Switch id="S7" />
+  </Generator>
+
+  <!-- Inverter based resources. mode: gfl (grid following) or gfm (grid forming) or a registered control.
+       kV_ll is the converter AC voltage. P_MW, Q_MVar: set point (gfl at the line bus).
+       Filter 0.15 pu. DC: battery 1200 V nominal (range 1100 to 1350 V), PV 1500 V maximum. Filter R1 X1 in Ohm at kV_ll. -->
+  <IBR id="I1" side="left" use="false" kV_ll="0.69" S_MVA="50" mode="gfl" P_MW="20" Q_MVar="0" V_pu="1.0">
+    <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
+    <Filter R1="0.000048" X1="0.00143" />
+    <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="Dyn11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S1" />
+  </IBR>
+  <IBR id="I2" side="right" use="false" kV_ll="0.69" S_MVA="50" mode="gfl" P_MW="20" Q_MVar="0" V_pu="1.0">
+    <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
+    <Filter R1="0.000048" X1="0.00143" />
+    <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="Dyn11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S8" />
+  </IBR>
+
+  <!-- Loads. model: admittance (constant, P and Q at V_pu = 1) or square (y0 for T/2, y0 + dy for T/2).
+       dy_pu is relative to y0. period_s is T (default 10 s). zip: aZ aI aP. -->
+  <Load id="L1" side="left" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
+    <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S3" />
+  </Load>
+  <Load id="L2" side="right" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
+    <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S6" />
+  </Load>
+
+  <!-- Fault branch at location_km from the left terminal. S4 closes the resistor, S5 the arc.
+       With both closed the branches are in parallel. type: A-G B-G C-G AB BC CA AB-G BC-G CA-G ABC ABC-G. -->
+  <Fault type="A-G" location_km="38" >
+    <!-- Each branch conducts when its switch is closed and it is ignited. Hysteresis: ignition above ignite_kV
+         (0 = at once), extinction at a current zero after a half cycle below extinguish_A (0 = never),
+         re-ignition above reignite_kV + recovery_kV_per_ms * time since extinction (dielectric recovery). -->
+    <Resistor id="S4" use="true" R_ohm="4">
+      <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="0" recovery_kV_per_ms="0" />
+    </Resistor>
+    <!-- Arc models: mayr (tau_s, P0_W), cassie (tau_s, U0_V), schwarz (tau_s, alpha, P0_W, beta),
+         kizilcay (tau_s, u0_V_per_m, r0_ohm_per_m, l0_m, alpha, v_el_m_per_s). The arc goes out when its conductance
+         falls below g_min_S. Ra_ohm is a series resistance (for example the tower footing). -->
+    <Arc id="S5" use="false" model="kizilcay" g0_S="20" g_min_S="1e-4" Ra_ohm="0"
+         tau_s="1e-4" u0_V_per_m="900" r0_ohm_per_m="0.04" l0_m="2.0" alpha="0" v_el_m_per_s="0">
+      <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="20" recovery_kV_per_ms="5" />
+    </Arc>
+  </Fault>
+
+  <!-- Scenario. Initial switch states (closed or open) and a toggle list "S1 40; S4 50": each named switch
+       changes its state at the given time in ms. These are defaults: the command line and the Python API
+       override them. -->
+  <Scenario>
+    <Switches S1="closed" S2="closed" S3="closed" S4="open" S5="open" S6="closed" S7="closed" S8="closed" />
+    <Trips>S4 20</Trips>
+  </Scenario>
+
+  <Devices>
+    <SurgeArrester side="left"  use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+    <SurgeArrester side="right" use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+    <!-- Series capacitor with MOV and bypass gap. 40 percent of the line X1 at mid line:
+         Xc = 23.1 Ohm, C = 138 uF, rated 1500 A, protective level k_prot times the rated peak voltage. -->
+    <SeriesCompensation use="false" position_km="100" degree_pct="40" C_uF="0" I_rated_A="1500" k_prot="2.3"
+                        V_ref_kV_peak="0" I_ref_A="1500" alpha="25" gap_use="true" gap_V_kV_peak="0" E_max_kJ="30000"
+                        gap_delay_ms="1" R_bypass_ohm="0.05" reinsert_ms="0" />
+  </Devices>
+
+  <!-- IED at each line terminal: anti alias filter (4th order Butterworth, corner aa_cutoff_ratio x sample rate,
+       zerophase, causal or none), A/D converter (sampling clock with offset and jitter, input noise, signed
+       bits_per_sample quantizer with a full scale range, 0 = headroom x the largest peak) and COMTRADE C37.111-2013
+       files. format: ascii, binary (16 bit), binary32, float32, or auto (ascii for 16 bit, binary32 for 24 bit). -->
+  <Acquisition sample_rate_hz="14000" bits_per_sample="24" aa_cutoff_ratio="0.25" aa_mode="causal" format="auto"
+               timing_jitter_rms_ns="0" clock_offset_ppm="0" input_noise_lsb_rms="0"
+               voltage_fullscale_peak_V="0" current_fullscale_peak_A="0" fullscale_headroom="1.2" />
+</TFSim>

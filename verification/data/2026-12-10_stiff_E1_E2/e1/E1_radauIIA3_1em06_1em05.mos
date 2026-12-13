@@ -1,0 +1,3 @@
+loadFile("E1.mo"); getErrorString();
+res := simulate(E1, stopTime=0.02, numberOfIntervals=2000, tolerance=1e-06, method="gbode", outputFormat="csv", fileNamePrefix="E1_radauIIA3_1em06_1em05", variableFilter="time|energy|v.*", simflags="-gbm=radauIIA3 -gbctrl=const -initialStepSize=1e-05"); getErrorString();
+print(res.messages);

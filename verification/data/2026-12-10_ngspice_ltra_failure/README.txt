@@ -1,0 +1,1 @@
+ngspice-47 LTRA modal netlist (superposition). Every variant (gear/trap, tolerances, without the 1 nF switch node, NOCONTROL/STEPLIMIT/TRUNCDONTCUT, linear E/F sources) stops with 'Timestep too small' at 0.83 ms, when the zero mode wave from the fault reaches the far terminal. Replaced by the numerical Laplace transform reference (nilt_line.py).

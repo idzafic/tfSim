@@ -1,0 +1,75 @@
+{
+ "created": "2026-12-12 04:01:51 +0100",
+ "note": "DPsim (sogno/dpsim:latest, emulated x86) A-G 38 km 4 Ohm, pi 0.5 km, trapezoidal 1 us, vs tfsim radau5 2.5 us and liiia2 1 us",
+ "source": "verification/out/dpsim",
+ "git_commit": "232f93551afbcd01015cb7cc9093a4eee0099e28",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "case.json",
+   "bytes": 3971,
+   "sha256": "74664c04f7eeb6cd9599e5258d5096c43c2db88ea60b55a28f6093171b282397",
+   "source_mtime": "2026-12-12 03:07:50"
+  },
+  {
+   "path": "dpsim_compare.npz",
+   "bytes": 11568092,
+   "sha256": "1c36051ff93edace139d2e617aaed31e18db5dc81f5758a462a8fe730f43aff3",
+   "source_mtime": "2026-12-12 04:00:39"
+  },
+  {
+   "path": "dpsim_compare_radau5.npz",
+   "bytes": 7876317,
+   "sha256": "137893d1ca7f24db247ff28ac2f4a2888a3332cad85e259057507614bea499de",
+   "source_mtime": "2026-12-12 04:00:05"
+  },
+  {
+   "path": "dpsim_compare_trap.npz",
+   "bytes": 11568092,
+   "sha256": "1c36051ff93edace139d2e617aaed31e18db5dc81f5758a462a8fe730f43aff3",
+   "source_mtime": "2026-12-12 04:00:39"
+  },
+  {
+   "path": "summary.json",
+   "bytes": 1083,
+   "sha256": "cc34f9094b9829caacb6d2f819aaf6b14010b36eaf068648b0435f853b4e905d",
+   "source_mtime": "2026-12-12 04:00:39"
+  },
+  {
+   "path": "summary_radau5.json",
+   "bytes": 1080,
+   "sha256": "d3513423aaa01033616dfb7c2ec8779dfcce98e307ddd378ed259e598aca71f6",
+   "source_mtime": "2026-12-12 04:00:05"
+  },
+  {
+   "path": "summary_trap.json",
+   "bytes": 1083,
+   "sha256": "cc34f9094b9829caacb6d2f819aaf6b14010b36eaf068648b0435f853b4e905d",
+   "source_mtime": "2026-12-12 04:00:39"
+  },
+  {
+   "path": "logs/MnaSolverFactory.log",
+   "bytes": 46,
+   "sha256": "a1391a53ffc76a42fe8185026cddba1aa6d0d0d6cc515829ded57592a4b1f393",
+   "source_mtime": "2026-12-12 03:08:02"
+  },
+  {
+   "path": "logs/dpsim_ag.csv.gz",
+   "bytes": 6258830,
+   "sha256": "c739969dbb7aa04e02fc846154f5a3337cdc2a909d508de2767f477186d05cf9",
+   "source_mtime": "2026-12-12 03:59:00"
+  },
+  {
+   "path": "logs/scheduler.log",
+   "bytes": 17379,
+   "sha256": "9081e4a2629c243c27bc236e85679c60d7516c0096008b084c711f68ba2855bb",
+   "source_mtime": "2026-12-12 03:59:00"
+  }
+ ]
+}

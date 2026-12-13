@@ -1,0 +1,27 @@
+{
+ "created": "2026-12-10 20:07:15 +0100",
+ "note": "nilt_line.py: tfsim fault components against the numerical Laplace transform of the exact line, A-G 4 Ohm at 38 km, dx 1 to 0.125 km, dt 2.5 us",
+ "source": "verification/out/nilt_dt2p5",
+ "git_commit": "769c4567a52b866c44efdb8821e38f46ad8120e8",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "nilt_line.json",
+   "bytes": 3455,
+   "sha256": "462fb571b4fe04672d6663865f189fe76bf6719b5edb73ffd02f6bc0f883138e",
+   "source_mtime": "2026-12-10 20:03:02"
+  },
+  {
+   "path": "nilt_line.npz",
+   "bytes": 8071775,
+   "sha256": "90d09c7683c5741a7dd5730102c0a7e0b74e73da8f7f3f842f0c34811124abab",
+   "source_mtime": "2026-12-10 20:03:02"
+  }
+ ]
+}

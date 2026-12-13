@@ -1,0 +1,26 @@
+true
+""
+record SimulationResult
+    resultFile = "/work/TFSimCheck_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 1.06, numberOfIntervals = 53000, tolerance = 1e-8, method = 'dassl', fileNamePrefix = 'TFSimCheck', options = '', outputFormat = 'csv', variableFilter = 'v.1,.*|v.20,.*|iswL.*|iswR.*|ifault|time|vEnd.*', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.04110425,
+    timeBackend = 1.906824085,
+    timeSimCode = 0.31071387500000003,
+    timeTemplates = 0.556769042,
+    timeCompile = 2.923412418,
+    timeSimulation = 581.871594819,
+    timeTotal = 587.610722571
+end SimulationResult;
+""
+ 
+OpenModelica wall time 587.8 s
+OpenModelica (dassl, tol 1e-08) against tfsim (gl4, dt 2.5 us), dx 2.0 km, settle 1.0 s
+signal  prefault max err  fault rms err  fault max err   (relative to the tfsim peak)
+VL              4.07e-06       1.40e-02       1.44e-01
+IL              4.65e-04       2.38e-04       2.11e-03
+VR              4.44e-06       1.23e-02       1.02e-01
+IR              5.66e-04       3.41e-04       3.03e-03
+IF                   nan       2.78e-03       1.93e-02

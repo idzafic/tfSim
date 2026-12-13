@@ -1,0 +1,4 @@
+loadModel(Modelica); loadModel(OpenIPSL); getErrorString();
+loadFile("SMIB.mo"); getErrorString();
+res := simulate(SMIB, stopTime=10.0, numberOfIntervals=5000, tolerance=1e-08, method="dassl", outputFormat="csv", variableFilter="time|gen.Te|gen.ETERM|gen.EFD|gen.SPEED|gen.delta|gen.PMECH|gen.Q|gen.P"); getErrorString();
+print(res.messages);

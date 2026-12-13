@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PowerSystem>
+    <!-- Base values of the per unit Newton-Raphson power flow.
+         base_MVA is three phase power. base_kV_ll is the line to line voltage. -->
+    <System frequency_hz="50.0" base_MVA="100.0" base_kV_ll="220.0" />
+
+    <!-- Each source is a voltage behind a series impedance (Thevenin equivalent).
+         bus_type="SLACK": V_ll_rms and angle_deg are given.
+         bus_type="PV":    V_ll_rms and P_MW are given. The angle is a result of the power flow.
+         P_MW is the three phase active power injected into the network. Negative means absorbed.
+         Impedance: positive sequence (R1, L1) and zero sequence (R0, L0). R in Ohm, L in H.
+         X1 and X0 in Ohm may be given instead of L1 and L0. -->
+    <LeftGenerator bus_type="SLACK">
+        <Voltage V_ll_rms="220000.0" angle_deg="10.0" />
+        <Impedance R1="1.2" L1="0.035" R0="2.5" L0="0.065" />
+    </LeftGenerator>
+    <RightGenerator bus_type="PV">
+        <Voltage V_ll_rms="218000.0" P_MW="-150.0" />
+        <Impedance R1="1.5" L1="0.042" R0="3.0" L0="0.075" />
+    </RightGenerator>
+
+    <!-- Transposed line. Per kilometre values. R in Ohm/km, L in H/km, G in S/km, C in F/km.
+         X (Ohm/km) may replace L and B (S/km) may replace C.
+         Both sequences are required. Phase coordinate matrices are built from them:
+         self = (m0 + 2 m1) / 3 and mutual = (m0 - m1) / 3. The Clarke transform diagonalises them. -->
+    <TransmissionLine length_km="100.0">
+        <Sequence1 R="0.035" L="0.00092" G="1.0e-7" C="12.5e-9" />
+        <Sequence0 R="0.280" L="0.00310" G="1.0e-7" C="8.2e-9" />
+    </TransmissionLine>
+
+    <!-- Fault. type: A-G B-G C-G AB BC CA AB-G BC-G CA-G ABC ABC-G.
+         location_km is measured from the left terminal.
+         resistance_ohm is optional. Default is 4 Ohm. -->
+    <Fault type="A-G" location_km="38.0" resistance_ohm="4.0" clear_ms="0" />
+
+    <!-- IED acquisition chain (typical values of substation IEDs).
+         sample_rate_hz: 2000 to 51000. 51200 Hz would be 1024 samples per cycle at 50 Hz.
+         bits_per_sample: 16 or 24 (default 24). Ideal SNR is 6.02 N + 1.76 dB: 98 dB for 16 bit, 146 dB for 24 bit.
+         Usual merging units and recorders use 16 or 24 bits. The quantisation error is at most half an LSB, that is 1 / 2^N of the full scale.
+         aa_cutoff_ratio: anti-alias corner (4th order Butterworth) as a fraction of the sampling rate. Must be below 0.5.
+         aa_mode: zerophase (no group delay), causal (real filter with group delay) or none.
+         timing_jitter_rms_ns: random sampling time error. Typical GPS PPS values are 5 to 50 ns. 0 means ideal.
+         clock_offset_ppm: constant sampling clock frequency error. Typical drift is up to 0.1 ppm. 0 means ideal.
+         input_noise_lsb_rms: Gaussian noise added before quantisation, in LSB. 0 means ideal.
+         voltage_fullscale_peak_V and current_fullscale_peak_A: converter range. 0 means automatic
+         (fullscale_headroom times the largest peak found in the record, one range for all phases). -->
+    <Acquisition sample_rate_hz="14000" bits_per_sample="24" aa_cutoff_ratio="0.25" aa_mode="zerophase"
+                 timing_jitter_rms_ns="0" clock_offset_ppm="0" input_noise_lsb_rms="0"
+                 voltage_fullscale_peak_V="0" current_fullscale_peak_A="0" fullscale_headroom="1.2" />
+    <!-- Optional nonlinear devices. Every device has a use flag and all flags are false by default.
+         The line current in the records is the current into the line AFTER the arrester (the arrester sits on the busbar side of the CT).
+
+         SurgeArrester: metal oxide, phase to ground at the line terminal. i = I_ref * (|v| / V_ref)^alpha.
+           V_ref_kV_peak and I_ref_A give one point of the characteristic (default 450 kV at 10 kA, about 2.5 times the peak
+           phase voltage of a 220 kV system). alpha is the exponent of the steep region (typically 25 to 40).
+         CurrentTransformer: Jiles-Atherton hysteresis core and a resistive burden. primary_A and secondary_A give the ratio.
+           winding_ohm and burden_ohm form the secondary loop resistance. core_area_m2 and path_length_m set the size.
+           Ms_Apm, a_Apm, k_Apm, c, alpha are the Jiles-Atherton parameters (grain oriented steel type values).
+           remanence_pu: initial remanent flux density as a fraction of the saturation value. step_us: CT integration step.
+           Reduce core_area_m2 (for example to 0.0006) and set remanence_pu (for example 0.6) to see saturation in a fault.
+         VoltageTransformer: capacitor voltage transformer with C1, C2, tuning reactor Lc (0 means tuned to the system
+           frequency), winding resistance Rc and an intermediate transformer with a saturable core.
+           burden_VA: light burden, ferroresonance becomes possible. L0_H, knee_pu, Ls_H, q: magnetizing curve.
+           fsc_use: ferroresonance suppression circuit (resistor in series with a saturable reactor), see fsc_R_ohm.
+         Fault attribute clear_ms (see the Fault element) opens the fault at the first fault current zero after that time. This excites CVT ferroresonance.
+         SeriesCompensation: series capacitor in the line with an MOV across it and an optional triggered bypass gap.
+           position_km: place of the capacitor (centre of the nearest grid segment, reported at run time).
+           degree_pct: compensation of the positive sequence line reactance. C_uF overrides it if above 0.
+           MOV: power law i = I_ref (|v| / V_ref)^alpha. V_ref_kV_peak = 0 means k_prot * sqrt(2) * I_rated_A * Xc
+           (protective level, k_prot is typically 2 to 2.5). The capacitor voltage is a state of the PDE.
+           Gap: closes in a phase when |v| exceeds gap_V_kV_peak (0 means 2.5 times the protective level) or when the MOV
+           energy exceeds E_max_kJ, after gap_delay_ms. A closed gap is the resistance R_bypass_ohm. reinsert_ms > 0 reopens it.
+           gap_use = false gives an MOV only bank. Switch on with use="true" or with the use-sc option on the command line. -->
+    <Devices>
+        <SurgeArrester terminal="left"  use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+        <SurgeArrester terminal="right" use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+        <CurrentTransformer terminal="left"  use="false" primary_A="1200" secondary_A="5" winding_ohm="0.3" burden_ohm="1.0"
+                            core_area_m2="0.0015" path_length_m="0.5" Ms_Apm="1.6e6" a_Apm="60" k_Apm="40" c="0.2" alpha="1e-4"
+                            remanence_pu="0.0" step_us="10" />
+        <CurrentTransformer terminal="right" use="false" primary_A="1200" secondary_A="5" winding_ohm="0.3" burden_ohm="1.0"
+                            core_area_m2="0.0015" path_length_m="0.5" Ms_Apm="1.6e6" a_Apm="60" k_Apm="40" c="0.2" alpha="1e-4"
+                            remanence_pu="0.0" step_us="10" />
+        <VoltageTransformer terminal="left"  use="false" C1_nF="4.4" C2_nF="40" Lc_H="0" Rc_ohm="600" burden_VA="20"
+                            L0_H="2500" knee_pu="1.4" Ls_H="800" q="9" fsc_use="false" fsc_R_ohm="8000" fsc_knee_pu="1.4" fsc_Ls_H="100" />
+        <VoltageTransformer terminal="right" use="false" C1_nF="4.4" C2_nF="40" Lc_H="0" Rc_ohm="600" burden_VA="20"
+                            L0_H="2500" knee_pu="1.4" Ls_H="800" q="9" fsc_use="false" fsc_R_ohm="8000" fsc_knee_pu="1.4" fsc_Ls_H="100" />
+        <SeriesCompensation use="true" position_km="50" degree_pct="40" C_uF="0" I_rated_A="1000" k_prot="2.0" V_ref_kV_peak="0"
+                            I_ref_A="1000" alpha="25" gap_use="false" gap_V_kV_peak="0" E_max_kJ="300" gap_delay_ms="1"
+                            R_bypass_ohm="0.05" reinsert_ms="0" />
+    </Devices>
+</PowerSystem>

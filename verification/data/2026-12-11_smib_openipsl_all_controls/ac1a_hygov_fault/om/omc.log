@@ -1,0 +1,27 @@
+true
+true
+true
+"Notification: OpenIPSL requested package Complex of version 4.0.0. Complex 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Notification: OpenIPSL requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+"
+true
+""
+record SimulationResult
+    resultFile = "/work/SMIB_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 10.0, numberOfIntervals = 10000, tolerance = 1e-8, method = 'dassl', fileNamePrefix = 'SMIB', options = '', outputFormat = 'csv', variableFilter = 'time|gen.Te|gen.ETERM|gen.EFD|gen.SPEED|gen.delta|gen.PMECH|gen.Q|gen.P', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.273560542,
+    timeBackend = 0.10447658400000001,
+    timeSimCode = 0.015250125000000002,
+    timeTemplates = 0.055997083,
+    timeCompile = 0.47102358299999997,
+    timeSimulation = 0.23308208400000002,
+    timeTotal = 1.153641334
+end SimulationResult;
+"Notification: OpenIPSL requested package Complex of version 4.0.0. Complex 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Notification: OpenIPSL requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+"
+

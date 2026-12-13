@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: Solve (filled play triangle). -->
+<Symbol name="TbSolve" type="NoConnections">
+	<Group name="G0">
+		<Polygon lineWidth="1" lineStyle="Solid" lineColor="SysText" fillColor="SysText" drawLine="true">
+			<Point x="-10" y="-14"/>
+			<Point x="14" y="0"/>
+			<Point x="-10" y="14"/>
+		</Polygon>
+	</Group>
+</Symbol>

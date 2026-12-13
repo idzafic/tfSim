@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DC generator (infinite capacity): circle with G and the DC mark. Connection at (0,0), body towards +x. -->
+<Symbol name="DCGenerator" type="OneConnectionOneGroup">
+	<Group name="G0" x="0" y="0">
+		<Line x1="0" y1="0" x2="6" y2="0" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Circle x="18" y="0" r="12" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Line x1="12" y1="3" x2="24" y2="3"/>
+			<Line x1="12" y1="6" x2="15" y2="6"/>
+			<Line x1="16.5" y1="6" x2="19.5" y2="6"/>
+			<Line x1="21" y1="6" x2="24" y2="6"/>
+		</Lines>
+		<Polyline lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Point x="22" y="-7"/>
+			<Point x="20" y="-8"/>
+			<Point x="16" y="-8"/>
+			<Point x="14" y="-6"/>
+			<Point x="14" y="-3"/>
+			<Point x="16" y="-1"/>
+			<Point x="20" y="-1"/>
+			<Point x="22" y="-2"/>
+			<Point x="22" y="-4.5"/>
+			<Point x="19" y="-4.5"/>
+		</Polyline>
+	</Group>
+</Symbol>

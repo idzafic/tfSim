@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Surge arrester (metal oxide) to ground. Connection at (0,0), body towards +x. -->
+<Symbol name="SurgeArrester" type="OneConnectionOneGroup">
+	<Group name="G0" x="0" y="0">
+		<Rect x="8" y="-6" w="22" h="12" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Polyline lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Point x="12" y="0"/>
+			<Point x="17" y="0"/>
+			<Point x="21" y="-4"/>
+			<Point x="21" y="4"/>
+			<Point x="25" y="0"/>
+			<Point x="30" y="0"/>
+		</Polyline>
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Line x1="0" y1="0" x2="8" y2="0"/>
+			<Line x1="30" y1="0" x2="38" y2="0"/>
+			<Line x1="38" y1="-7" x2="38" y2="7"/>
+			<Line x1="41" y1="-5" x2="41" y2="5"/>
+			<Line x1="44" y1="-2" x2="44" y2="2"/>
+		</Lines>
+	</Group>
+</Symbol>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Open switch: blade lifted from the fixed contact. Connections at (-11,0) and (11,0). -->
+<Symbol name="SwitchOpen" type="NConnectionsOneGroup">
+	<Connections>
+		<Point x="-11" y="0"/>
+		<Point x="11" y="0"/>
+	</Connections>
+	<Group name="G0">
+		<Lines lineWidth="1.5" lineStyle="Solid" lineColor="SysText">
+			<Line x1="-11" y1="0" x2="-6" y2="0"/>
+			<Line x1="-6" y1="0" x2="5" y2="-8"/>
+			<Line x1="6" y1="0" x2="11" y2="0"/>
+			<Line x1="6" y1="-4" x2="6" y2="4"/>
+		</Lines>
+		<Circle x="-6" y="0" r="2" lineWidth="1.5" lineStyle="Solid" lineColor="SysText"/>
+	</Group>
+</Symbol>

@@ -1,0 +1,63 @@
+{
+ "created": "2026-12-10 20:07:15 +0100",
+ "note": "om_smib.py: GENROU+SEXS+TGOV1 against OpenIPSL (OpenModelica 1.24.4, OpenIPSL master SHA 982f5ea), Vref step 0.05 pu at 1 s",
+ "source": "verification/out/smib",
+ "git_commit": "769c4567a52b866c44efdb8821e38f46ad8120e8",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "smib.json",
+   "bytes": 1209,
+   "sha256": "34ad344a7212bbf5c05bf25359eb820786123c27681bc279fb473655d4b8ece4",
+   "source_mtime": "2026-12-10 20:07:01"
+  },
+  {
+   "path": "smib.npz",
+   "bytes": 4058167,
+   "sha256": "d70b4200c58e62700ea40220898b9eacbcb30d963a0b01b544230aaf187addb4",
+   "source_mtime": "2026-12-10 20:07:01"
+  },
+  {
+   "path": "om/SMIB.log",
+   "bytes": 164,
+   "sha256": "5a85889a51668a4914b30b01757a9f0dd6aa37c67b5ee8ba869f384a5451b06a",
+   "source_mtime": "2026-12-10 20:06:44"
+  },
+  {
+   "path": "om/SMIB.mo",
+   "bytes": 2114,
+   "sha256": "869cb62314c011f934ffb6528074a2b5f812fad898055fc1f2e90d5cc108e29f",
+   "source_mtime": "2026-12-10 20:06:40"
+  },
+  {
+   "path": "om/SMIB_init.xml",
+   "bytes": 317407,
+   "sha256": "8b976d3432c1f4df162ab8423040ec3c458f7c1bb1ad64479e192040060ce9f4",
+   "source_mtime": "2026-12-10 20:06:43"
+  },
+  {
+   "path": "om/SMIB_res.csv.gz",
+   "bytes": 356886,
+   "sha256": "2930fcb59060005d833e6813e3200f240d406367ffdec223b0221df2747cfab5",
+   "source_mtime": "2026-12-10 20:06:44"
+  },
+  {
+   "path": "om/omc.log",
+   "bytes": 1820,
+   "sha256": "3fdde3271ae36f13dab85da4b15f7c619fda98ad59848e2c766f9014138bb8b3",
+   "source_mtime": "2026-12-10 20:06:44"
+  },
+  {
+   "path": "om/run.mos",
+   "bytes": 343,
+   "sha256": "c5c20835430f9425bb018751d90e45b9b2168c125c4e7ad0a9342d7e72212454",
+   "source_mtime": "2026-12-10 20:06:40"
+  }
+ ]
+}

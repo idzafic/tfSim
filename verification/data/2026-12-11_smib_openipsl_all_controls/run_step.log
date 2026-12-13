@@ -1,0 +1,36 @@
+== sexs_tgov1
+signal  initial tfsim   initial OM  max change   max diff      rel  rms rel
+Te           0.607246     0.607246   1.002e-02   1.09e-04 1.08e-02 3.60e-03
+Vt           1.000000     1.000000   5.528e-02   2.35e-05 4.24e-04 9.99e-05
+Efd          1.515290     1.515377   6.406e-01   2.68e-04 4.18e-04 1.25e-04
+speed        0.000000     0.000000   4.018e-04   2.28e-06 5.68e-03 1.83e-03
+delta        0.000000     1.010540   2.013e-01   2.34e-04 1.16e-03 3.20e-04
+Pm           0.607246     0.607246   1.846e-03   5.90e-06 3.20e-03 8.01e-04
+wall time tfsim 17.4 s, OpenModelica 4.0 s (with compilation)
+== st1a_pss2b_ieeeg1
+signal  initial tfsim   initial OM  max change   max diff      rel  rms rel
+Te           0.607246     0.607246   5.142e-02   2.90e-03 5.64e-02 5.90e-03
+Vt           1.000000     1.000000   5.776e-02   4.96e-04 8.59e-03 2.05e-03
+Efd          1.515290     1.515377   5.417e+00   3.82e-01 7.05e-02 7.07e-03
+speed        0.000000     0.000000   1.110e-03   1.83e-05 1.65e-02 4.22e-03
+delta        0.000000     1.010540   2.018e-01   1.76e-03 8.72e-03 2.02e-03
+Pm           0.607246     0.607246   4.873e-03   5.85e-05 1.20e-02 3.25e-03
+wall time tfsim 18.4 s, OpenModelica 4.1 s (with compilation)
+== ac1a_hygov
+signal  initial tfsim   initial OM  max change   max diff      rel  rms rel
+Te           0.607246     0.607246   2.345e-02   3.51e-04 1.50e-02 4.99e-03
+Vt           1.000000     1.000000   5.512e-02   5.75e-05 1.04e-03 2.48e-04
+Efd          1.515290     1.515377   1.339e+00   1.70e-03 1.27e-03 2.73e-04
+speed        0.000000     0.000000   9.146e-04   7.28e-06 7.96e-03 2.44e-03
+delta        0.000000     1.010540   2.046e-01   5.76e-04 2.81e-03 6.74e-04
+Pm           0.607246     0.607246   1.708e-03   1.46e-05 8.52e-03 2.15e-03
+wall time tfsim 17.9 s, OpenModelica 3.8 s (with compilation)
+== ieeet1_gast
+signal  initial tfsim   initial OM  max change   max diff      rel  rms rel
+Te           0.607246     0.607246   1.858e-02   2.21e-04 1.19e-02 4.76e-03
+Vt           1.000000     1.000000   5.602e-02   4.78e-05 8.53e-04 1.87e-04
+Efd          1.515290     1.515377   9.116e-01   9.50e-04 1.04e-03 2.29e-04
+speed        0.000000     0.000000   6.490e-04   4.89e-06 7.53e-03 2.74e-03
+delta        0.000000     1.010540   2.056e-01   3.90e-04 1.89e-03 4.98e-04
+Pm           0.607246     0.607246   7.221e-03   3.43e-05 4.75e-03 1.47e-03
+wall time tfsim 17.9 s, OpenModelica 3.9 s (with compilation)

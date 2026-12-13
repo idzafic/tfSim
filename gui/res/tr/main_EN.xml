@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DevRes>
+	<Translations>
+		<Res id="AT" tr="AT:"/>
+		<Res id="At" tr="At:"/>
+		<Res id="B0_uS" tr="B0_uS:"/>
+		<Res id="B1_uS" tr="B1_uS:"/>
+		<Res id="B_rated_T" tr="Rated flux density (T):"/>
+		<Res id="C1_nF" tr="C1 (nF):"/>
+		<Res id="C2_nF" tr="C2 (nF):"/>
+		<Res id="C_F_km" tr="C (F/km):"/>
+		<Res id="C_uF" tr="C_uF:"/>
+		<Res id="Cg_nF" tr="Capacitance to ground (nF):"/>
+		<Res id="CloseTab" tr="Close tab"/>
+		<Res id="Cs_nF" tr="Series capacitance (nF, 0 = none):"/>
+		<Res id="D_pu" tr="Damping D (pu):"/>
+		<Res id="Dt" tr="Dt:"/>
+		<Res id="Dturb" tr="Dturb:"/>
+		<Res id="E1" tr="E1:"/>
+		<Res id="E2" tr="E2:"/>
+		<Res id="E_max_kJ" tr="E_max_kJ:"/>
+		<Res id="Emax" tr="Emax:"/>
+		<Res id="Emin" tr="Emin:"/>
+		<Res id="File" tr="File"/>
+		<Res id="G_S_km" tr="G (S/km):"/>
+		<Res id="Gmax" tr="Gmax:"/>
+		<Res id="Gmin" tr="Gmin:"/>
+		<Res id="H_s" tr="Inertia H (s):"/>
+		<Res id="I_rated_A" tr="I_rated_A:"/>
+		<Res id="I_ref_A" tr="I_ref_A:"/>
+		<Res id="Imax_pu" tr="Current limit (pu):"/>
+		<Res id="K" tr="K:"/>
+		<Res id="K1" tr="K1:"/>
+		<Res id="K3" tr="K3:"/>
+		<Res id="K5" tr="K5:"/>
+		<Res id="K7" tr="K7:"/>
+		<Res id="KA" tr="KA:"/>
+		<Res id="KC" tr="KC:"/>
+		<Res id="KD" tr="KD:"/>
+		<Res id="KE" tr="KE:"/>
+		<Res id="KF" tr="KF:"/>
+		<Res id="KT" tr="KT:"/>
+		<Res id="Ks" tr="Ks:"/>
+		<Res id="Ks1" tr="Ks1:"/>
+		<Res id="Ks2" tr="Ks2:"/>
+		<Res id="Ks3" tr="Ks3:"/>
+		<Res id="L0_H" tr="Magnetizing L (H):"/>
+		<Res id="L_H_km" tr="L (H/km):"/>
+		<Res id="Lc_H" tr="Tuning reactor (H, 0 = tuned):"/>
+		<Res id="Lm_H" tr="Magnetizing inductance (H):"/>
+		<Res id="Ls_H" tr="Saturated L (H):"/>
+		<Res id="Lsat_H" tr="Saturated inductance (H):"/>
+		<Res id="Lw_H" tr="Leakage inductance (H):"/>
+		<Res id="M" tr="M:"/>
+		<Res id="Ms_Apm" tr="Ms, saturation (A/m):"/>
+		<Res id="N" tr="N:"/>
+		<Res id="NewSim" tr="New simulation"/>
+		<Res id="NewSimTT" tr="New network with the default configuration"/>
+		<Res id="Open" tr="Open"/>
+		<Res id="P0_W" tr="P0_W:"/>
+		<Res id="P_MW" tr="P_MW:"/>
+		<Res id="Pcu0_kW" tr="Pcu0, zero seq. (kW):"/>
+		<Res id="Pcu_kW" tr="Pcu, copper losses (kW):"/>
+		<Res id="Pcu_pct" tr="Pcu (% of S, used when Pcu kW = 0):"/>
+		<Res id="Pfe0_kW" tr="Pfe0, zero seq. (kW):"/>
+		<Res id="Pfe_kW" tr="Pfe, iron losses (kW):"/>
+		<Res id="Pmax" tr="Pmax:"/>
+		<Res id="Pmin" tr="Pmin:"/>
+		<Res id="PowerFlow" tr="Power flow"/>
+		<Res id="PowerFlowTT" tr="Run only the power flow and show it on the network"/>
+		<Res id="Properties" tr="Properties"/>
+		<Res id="Q" tr="Q:"/>
+		<Res id="Q_MVar" tr="Q_MVar:"/>
+		<Res id="Quit" tr="Quit"/>
+		<Res id="R" tr="R:"/>
+		<Res id="R0" tr="R0:"/>
+		<Res id="R1" tr="R1:"/>
+		<Res id="R2" tr="R2:"/>
+		<Res id="R_bypass_ohm" tr="R_bypass_ohm:"/>
+		<Res id="R_ohm" tr="R (Ohm):"/>
+		<Res id="R_ohm_km" tr="R (Ohm/km):"/>
+		<Res id="Ra_ohm" tr="Ra_ohm:"/>
+		<Res id="Rc_ohm" tr="Reactor R (Ohm):"/>
+		<Res id="Rfe_ohm" tr="Core loss resistance (Ohm):"/>
+		<Res id="Rn" tr="Rn:"/>
+		<Res id="Run" tr="Run"/>
+		<Res id="Rv_pu" tr="Virtual resistance (pu):"/>
+		<Res id="Rw_ohm" tr="Winding resistance (Ohm):"/>
+		<Res id="S10" tr="Saturation S(1.0):"/>
+		<Res id="S12" tr="Saturation S(1.2):"/>
+		<Res id="SE1" tr="SE1:"/>
+		<Res id="SE2" tr="SE2:"/>
+		<Res id="S_MVA" tr="S_MVA:"/>
+		<Res id="Save" tr="Save"/>
+		<Res id="SaveAs" tr="Save as..."/>
+		<Res id="SaveTT" tr="Save the configuration of the current tab"/>
+		<Res id="Solve" tr="Solve"/>
+		<Res id="SolveTT" tr="Save the configuration and run tfsim (Python). Plots both COMTRADE terminals."/>
+		<Res id="T1" tr="T1:"/>
+		<Res id="T10" tr="T10:"/>
+		<Res id="T11" tr="T11:"/>
+		<Res id="T2" tr="T2:"/>
+		<Res id="T3" tr="T3:"/>
+		<Res id="T4" tr="T4:"/>
+		<Res id="T5" tr="T5:"/>
+		<Res id="T6" tr="T6:"/>
+		<Res id="T7" tr="T7:"/>
+		<Res id="T8" tr="T8:"/>
+		<Res id="T9" tr="T9:"/>
+		<Res id="TA" tr="TA:"/>
+		<Res id="TA_TB" tr="TA_TB:"/>
+		<Res id="TB" tr="TB:"/>
+		<Res id="TB1" tr="TB1:"/>
+		<Res id="TC" tr="TC:"/>
+		<Res id="TC1" tr="TC1:"/>
+		<Res id="TE" tr="TE:"/>
+		<Res id="TF" tr="TF:"/>
+		<Res id="TR" tr="TR:"/>
+		<Res id="TW" tr="TW:"/>
+		<Res id="Tdo_p" tr="T'do (s):"/>
+		<Res id="Tdo_pp" tr="T''do (s):"/>
+		<Res id="Tf" tr="Tf:"/>
+		<Res id="Tg" tr="Tg:"/>
+		<Res id="Tqo_p" tr="T'qo (s):"/>
+		<Res id="Tqo_pp" tr="T''qo (s):"/>
+		<Res id="Tr" tr="Tr:"/>
+		<Res id="Tw" tr="Tw:"/>
+		<Res id="Tw1" tr="Tw1:"/>
+		<Res id="Tw2" tr="Tw2:"/>
+		<Res id="Tw3" tr="Tw3:"/>
+		<Res id="Tw4" tr="Tw4:"/>
+		<Res id="U0_V" tr="U0_V:"/>
+		<Res id="Uc" tr="Uc:"/>
+		<Res id="Uo" tr="Uo:"/>
+		<Res id="VAmax" tr="VAmax:"/>
+		<Res id="VAmin" tr="VAmin:"/>
+		<Res id="VELM" tr="VELM:"/>
+		<Res id="VImax" tr="VImax:"/>
+		<Res id="VImin" tr="VImin:"/>
+		<Res id="VMAX" tr="VMAX:"/>
+		<Res id="VMIN" tr="VMIN:"/>
+		<Res id="VRmax" tr="VRmax:"/>
+		<Res id="VRmin" tr="VRmin:"/>
+		<Res id="V_max_V" tr="Maximum DC voltage (V):"/>
+		<Res id="V_min_V" tr="Minimum DC voltage (V):"/>
+		<Res id="V_nom_V" tr="Nominal DC voltage (V):"/>
+		<Res id="V_phase_rms" tr="Phase voltage, V rms (0 = line):"/>
+		<Res id="V_pu" tr="V_pu:"/>
+		<Res id="V_ref_kV_peak" tr="V_ref_kV_peak:"/>
+		<Res id="Vdc" tr="DC voltage (V, 0 = DC source):"/>
+		<Res id="Vmax" tr="Vmax:"/>
+		<Res id="Vmin" tr="Vmin:"/>
+		<Res id="Vsmax" tr="Vsmax:"/>
+		<Res id="Vsmin" tr="Vsmin:"/>
+		<Res id="X0" tr="X0:"/>
+		<Res id="X1" tr="X1:"/>
+		<Res id="X2" tr="X2:"/>
+		<Res id="Xd" tr="Xd (pu):"/>
+		<Res id="Xdp" tr="X'd (pu):"/>
+		<Res id="Xl" tr="Leakage Xl (pu):"/>
+		<Res id="Xn" tr="Xn:"/>
+		<Res id="Xq" tr="Xq (pu):"/>
+		<Res id="Xqp" tr="X'q (pu):"/>
+		<Res id="aI" tr="Constant I share:"/>
+		<Res id="aP" tr="Constant P share:"/>
+		<Res id="aZ" tr="Constant Z share:"/>
+		<Res id="a_Apm" tr="a, shape (A/m):"/>
+		<Res id="aaMode" tr="Anti alias filter:"/>
+		<Res id="aaRatio" tr="Filter corner / fs:"/>
+		<Res id="afterEnd" tr="Toggle after the end of the simulation"/>
+		<Res id="alpha" tr="alpha:"/>
+		<Res id="angle_deg" tr="angle_deg:"/>
+		<Res id="appTitle" tr="TFSim - transmission line fault simulator"/>
+		<Res id="arcModel" tr="Arc model:"/>
+		<Res id="arrInstalled" tr="Surge arrester:"/>
+		<Res id="base_MVA" tr="Base (MVA):"/>
+		<Res id="beta" tr="beta:"/>
+		<Res id="bits" tr="Bits per sample:"/>
+		<Res id="burden_VA" tr="Burden (VA):"/>
+		<Res id="burden_ohm" tr="Burden R (Ohm):"/>
+		<Res id="busType" tr="Bus type:"/>
+		<Res id="capacity_MWh" tr="Capacity (MWh, 0 = infinite):"/>
+		<Res id="clock" tr="Clock number (0..11):"/>
+		<Res id="clock_ppm" tr="Clock offset (ppm):"/>
+		<Res id="comtradeFailed" tr="Cannot read the COMTRADE record"/>
+		<Res id="control_Ts_us" tr="Control step (us):"/>
+		<Res id="core_area_m2" tr="Core area (m2):"/>
+		<Res id="ctFormat" tr="COMTRADE format:"/>
+		<Res id="ctModel" tr="Model:"/>
+		<Res id="ctlType" tr="Model:"/>
+		<Res id="ctlUse" tr="In use:"/>
+		<Res id="ctl_alpha" tr="Current loop bandwidth (rad/s):"/>
+		<Res id="dcChemistry" tr="Battery type:"/>
+		<Res id="dcSource" tr="Source:"/>
+		<Res id="degree_pct" tr="degree_pct:"/>
+		<Res id="detuning_pct" tr="detuning_pct:"/>
+		<Res id="dt_us" tr="Time step (us):"/>
+		<Res id="duration_ms" tr="Duration (ms):"/>
+		<Res id="dx_km" tr="Space step (km):"/>
+		<Res id="dy_pu" tr="dy_pu:"/>
+		<Res id="emptyInfo" tr="Open a tfsim network configuration (File &gt; Open)"/>
+		<Res id="extinguish_A" tr="extinguish_A:"/>
+		<Res id="f_max_hz" tr="f_max_hz:"/>
+		<Res id="f_min_hz" tr="f_min_hz:"/>
+		<Res id="faultType" tr="Fault type:"/>
+		<Res id="fdModel" tr="Line parameters:"/>
+		<Res id="ff" tr="Voltage feed forward (0..1):"/>
+		<Res id="frequency_hz" tr="Frequency (Hz):"/>
+		<Res id="fs_hz" tr="Sample rate (Hz):"/>
+		<Res id="fsc_Ls_H" tr="Reactor saturated L (H):"/>
+		<Res id="fsc_R_ohm" tr="R (Ohm):"/>
+		<Res id="fsc_knee_pu" tr="Reactor knee (pu flux):"/>
+		<Res id="fsc_use" tr="In service:"/>
+		<Res id="g0_S" tr="g0_S:"/>
+		<Res id="g_min_S" tr="g_min_S:"/>
+		<Res id="gapUse" tr="Gap in service:"/>
+		<Res id="gap_V_kV_peak" tr="gap_V_kV_peak:"/>
+		<Res id="gap_delay_ms" tr="gap_delay_ms:"/>
+		<Res id="grounded" tr="Grounded:"/>
+		<Res id="grpAA" tr="Anti alias filter (4th order Butterworth)"/>
+		<Res id="grpAD" tr="A/D converter"/>
+		<Res id="grpAcq" tr="Acquisition (IED)"/>
+		<Res id="grpAcqShared" tr="Acquisition shared by both IEDs"/>
+		<Res id="grpArr" tr="Surge arrester"/>
+		<Res id="grpCT" tr="Current transformer"/>
+		<Res id="grpCVT" tr="Capacitor divider and tuning reactor"/>
+		<Res id="grpControl" tr="Converter control"/>
+		<Res id="grpCore" tr="Core"/>
+		<Res id="grpDC" tr="DC source"/>
+		<Res id="grpExciter" tr="Excitation system (AVR)"/>
+		<Res id="grpFD" tr="Frequency dependence"/>
+		<Res id="grpFSC" tr="Ferroresonance suppression circuit"/>
+		<Res id="grpFault" tr="Fault"/>
+		<Res id="grpFaultArc" tr="Arc branch"/>
+		<Res id="grpFaultR" tr="Resistor branch"/>
+		<Res id="grpFilter" tr="Filter (Ohm)"/>
+		<Res id="grpGap" tr="Bypass gap"/>
+		<Res id="grpGen" tr="Generator"/>
+		<Res id="grpGovernor" tr="Governor and turbine"/>
+		<Res id="grpIBR" tr="Inverter based resource"/>
+		<Res id="grpIED" tr="IED"/>
+		<Res id="grpIVT" tr="Inductive VT"/>
+		<Res id="grpIedShared" tr="Shared by the left and right IED"/>
+		<Res id="grpImp" tr="Impedance (Ohm)"/>
+		<Res id="grpJA" tr="Hysteresis (Jiles-Atherton)"/>
+		<Res id="grpLine" tr="Line"/>
+		<Res id="grpLoad" tr="Load"/>
+		<Res id="grpMOV" tr="MOV"/>
+		<Res id="grpMachine" tr="Machine model"/>
+		<Res id="grpPSS" tr="Power system stabilizer"/>
+		<Res id="grpParams" tr="Parameters (per unit, s)"/>
+		<Res id="grpPi" tr="Pi section"/>
+		<Res id="grpPython" tr="Python"/>
+		<Res id="grpRecord" tr="Record"/>
+		<Res id="grpSC" tr="Series capacitor"/>
+		<Res id="grpScenario" tr="Scenario"/>
+		<Res id="grpSeq0" tr="Zero sequence per km"/>
+		<Res id="grpSeq1" tr="Positive sequence per km"/>
+		<Res id="grpSim" tr="Simulation"/>
+		<Res id="grpStatorN" tr="Stator neutral"/>
+		<Res id="grpSwitch" tr="Switch"/>
+		<Res id="grpSystem" tr="System"/>
+		<Res id="grpVT" tr="Voltage transformer"/>
+		<Res id="grpVecGroup" tr="Vector group"/>
+		<Res id="grpVtCore" tr="Intermediate transformer core (ferroresonance)"/>
+		<Res id="grpXfmr" tr="Transformer"/>
+		<Res id="grpXfmrHyst" tr="Core hysteresis"/>
+		<Res id="grpXfmrN" tr="Transformer neutral"/>
+		<Res id="grpXfmrSeq0" tr="Zero sequence (0 = same as positive)"/>
+		<Res id="grpXfmrSeq1" tr="Positive sequence"/>
+		<Res id="grpZIP" tr="ZIP model shares"/>
+		<Res id="headroom" tr="Full scale headroom:"/>
+		<Res id="hvWinding" tr="HV winding:"/>
+		<Res id="hystModel" tr="Model:"/>
+		<Res id="i0_0_pct" tr="No load current i0, zero seq. (%):"/>
+		<Res id="i0_pct" tr="No load current i0 (%):"/>
+		<Res id="iFullScale" tr="Max A/D range, A peak (0 = auto):"/>
+		<Res id="i_neg_ref_pu" tr="Negative seq. current ref. (pu):"/>
+		<Res id="ibrMode" tr="Control:"/>
+		<Res id="id" tr="Id:"/>
+		<Res id="ignite_kV" tr="ignite_kV:"/>
+		<Res id="inService" tr="In service:"/>
+		<Res id="inputError" tr="Input error"/>
+		<Res id="ja_alpha" tr="alpha, coupling:"/>
+		<Res id="ja_c" tr="c, reversibility:"/>
+		<Res id="jitter_ns" tr="Clock jitter (ns rms):"/>
+		<Res id="kV_hv" tr="kV_hv:"/>
+		<Res id="kV_ll" tr="kV_ll:"/>
+		<Res id="kV_lv" tr="kV_lv:"/>
+		<Res id="k_Apm" tr="k, pinning (A/m):"/>
+		<Res id="k_frt" tr="FRT reactive current gain:"/>
+		<Res id="k_prot" tr="k_prot:"/>
+		<Res id="knee_pu" tr="Knee (pu flux):"/>
+		<Res id="l0_m" tr="l0_m:"/>
+		<Res id="length_km" tr="length_km:"/>
+		<Res id="lineModel" tr="Model:"/>
+		<Res id="loadModel" tr="Model:"/>
+		<Res id="location_km" tr="Location (km):"/>
+		<Res id="lvWinding" tr="LV winding:"/>
+		<Res id="machineModel" tr="Model:"/>
+		<Res id="mp_pu" tr="P-f droop (pu):"/>
+		<Res id="nSide" tr="Winding:"/>
+		<Res id="nType" tr="Grounding:"/>
+		<Res id="n_poles" tr="n_poles:"/>
+		<Res id="neg_seq" tr="Negative sequence control:"/>
+		<Res id="newSimName" tr="Simulation"/>
+		<Res id="noConfig" tr="No configuration"/>
+		<Res id="noConfigInfo" tr="Open a network configuration first."/>
+		<Res id="noise_lsb" tr="Input noise (LSB rms):"/>
+		<Res id="notInService" tr="Switch of an element that is not in service"/>
+		<Res id="nq_pu" tr="Q-V droop (pu):"/>
+		<Res id="openF" tr="Open network configuration"/>
+		<Res id="openFailed" tr="Cannot open the configuration"/>
+		<Res id="openTT" tr="Open a tfsim network configuration (XML)"/>
+		<Res id="outDir" tr="Output folder:"/>
+		<Res id="outDirTT" tr="COMTRADE records are written here"/>
+		<Res id="ownAcq" tr="Settings (shared: see General):"/>
+		<Res id="path_length_m" tr="Magnetic path (m):"/>
+		<Res id="peArrester" tr="Surge arrester"/>
+		<Res id="peCT" tr="Current transformer"/>
+		<Res id="peDC" tr="DC source"/>
+		<Res id="peExciter" tr="Excitation system (AVR)"/>
+		<Res id="peFault" tr="Fault"/>
+		<Res id="peGeneral" tr="General settings"/>
+		<Res id="peGenerator" tr="Generator"/>
+		<Res id="peGovernor" tr="Governor and turbine"/>
+		<Res id="peIBR" tr="Inverter based resource"/>
+		<Res id="peIED" tr="IED (protection relay, recorder)"/>
+		<Res id="peLine" tr="Line"/>
+		<Res id="peLoad" tr="Load"/>
+		<Res id="pePSS" tr="Power system stabilizer (PSS)"/>
+		<Res id="peSC" tr="Series compensation"/>
+		<Res id="peSwitch" tr="Switch"/>
+		<Res id="peTransformer" tr="Transformer"/>
+		<Res id="peVT" tr="Voltage transformer"/>
+		<Res id="period_s" tr="period_s:"/>
+		<Res id="pfDone" tr="Power flow"/>
+		<Res id="piModel" tr="Bus connection:"/>
+		<Res id="pll_hz" tr="PLL bandwidth (Hz):"/>
+		<Res id="position_km" tr="position_km:"/>
+		<Res id="primary_A" tr="Primary (A):"/>
+		<Res id="pyExe" tr="Python:"/>
+		<Res id="pyExeTT" tr="Python interpreter with numpy and scipy"/>
+		<Res id="pySrc" tr="tfsim src:"/>
+		<Res id="pySrcTT" tr="Folder that contains the tfsim package (PYTHONPATH). Empty if tfsim is installed."/>
+		<Res id="qNL" tr="qNL:"/>
+		<Res id="q_exp" tr="Saturation exponent:"/>
+		<Res id="r" tr="r:"/>
+		<Res id="r0_ohm_m" tr="r0_ohm_m:"/>
+		<Res id="ready" tr="Ready"/>
+		<Res id="recovery_kV_ms" tr="recovery_kV_ms:"/>
+		<Res id="reignite_kV" tr="reignite_kV:"/>
+		<Res id="reinsert_ms" tr="reinsert_ms:"/>
+		<Res id="remanence_pu" tr="Remanence (pu of Bsat):"/>
+		<Res id="residual_B_T" tr="Residual flux a b c (T):"/>
+		<Res id="rho_earth" tr="rho_earth:"/>
+		<Res id="sat" tr="Saturation:"/>
+		<Res id="saveAsF" tr="Save network configuration"/>
+		<Res id="saveFailed" tr="Cannot save the configuration"/>
+		<Res id="saved" tr="Saved"/>
+		<Res id="scInstalled" tr="Series capacitor:"/>
+		<Res id="secondary_A" tr="Secondary (A):"/>
+		<Res id="share" tr="share:"/>
+		<Res id="side" tr="Side:"/>
+		<Res id="soc_min_pct" tr="Minimum state of charge (%):"/>
+		<Res id="soc_pct" tr="State of charge (%):"/>
+		<Res id="solveFailed" tr="tfsim failed"/>
+		<Res id="solveProgressTT" tr="Progress of the tfsim run"/>
+		<Res id="solved" tr="Solved"/>
+		<Res id="solver" tr="Solver:"/>
+		<Res id="solving" tr="Solving"/>
+		<Res id="startupSolver" tr="Startup solver:"/>
+		<Res id="startupSteps" tr="Startup steps:"/>
+		<Res id="step_us" tr="Integration step (us):"/>
+		<Res id="swCount" tr="Toggles:"/>
+		<Res id="swFinal" tr="Final state:"/>
+		<Res id="swId" tr="Switch:"/>
+		<Res id="swInService" tr="In service:"/>
+		<Res id="swInServiceTT" tr='Element of this switch in service (use="true")'/>
+		<Res id="swInitial" tr="Initial state:"/>
+		<Res id="swInitialTT" tr="State at t = 0 (double click on the switch flips it)"/>
+		<Res id="swOwner" tr="Connects:"/>
+		<Res id="swTimes" tr="Toggle times (ms):"/>
+		<Res id="swTimesTT" tr="Exact times when the switch changes state, for example 20; 80; 120.5"/>
+		<Res id="switch" tr="Switch:"/>
+		<Res id="t_start_ms" tr="t_start_ms:"/>
+		<Res id="tau_ff_ms" tr="Feed forward filter (ms):"/>
+		<Res id="tau_meas_ms" tr="Measurement filter (ms):"/>
+		<Res id="tau_pq_ms" tr="Power filter (ms):"/>
+		<Res id="tau_s" tr="tau_s:"/>
+		<Res id="tau_v_ms" tr="Voltage filter (ms):"/>
+		<Res id="tfsimXML" tr="tfsim network XML"/>
+		<Res id="timeScrollTT" tr="Scroll the time window (also two finger scroll on the timeline)"/>
+		<Res id="timelineHelp" tr="click adds, drag moves, right click deletes; scroll or pinch to pan and zoom"/>
+		<Res id="toggleList" tr="Toggle list:"/>
+		<Res id="toggleListTT" tr="Switch and time in ms, for example S4 20; S4 80. On the timeline: click adds, drag moves, right click deletes; scroll or pinch to pan and zoom"/>
+		<Res id="transposed" tr="Transposed:"/>
+		<Res id="tripsAll" tr="Toggle list:"/>
+		<Res id="tripsAllTT" tr="All toggles, for example S4 20; S4 80 (switch and time in ms)"/>
+		<Res id="u0_V_m" tr="u0_V_m:"/>
+		<Res id="uk0_pct" tr="uk0 (%):"/>
+		<Res id="uk_pct" tr="uk (%):"/>
+		<Res id="vFullScale" tr="Max A/D range, V peak (0 = auto):"/>
+		<Res id="v_db" tr="FRT dead band (pu):"/>
+		<Res id="v_el_m_s" tr="v_el_m_s:"/>
+		<Res id="vecGroup" tr="Vector group:"/>
+		<Res id="viewTime" tr="Network at t ="/>
+		<Res id="vtModel" tr="Model:"/>
+		<Res id="vtUse" tr="Transformer:"/>
+		<Res id="winding_ohm" tr="Winding R (Ohm):"/>
+		<Res id="zoomFit" tr="Fit"/>
+		<Res id="zoomFitTT" tr="Show the whole simulation"/>
+		<Res id="zoomInTT" tr="Zoom in: show a shorter time window"/>
+		<Res id="zoomOutTT" tr="Zoom out: show a longer time window"/>
+	</Translations>
+</DevRes>

@@ -1,0 +1,242 @@
+[
+ {
+  "tool": "tfsim",
+  "method": "GL4",
+  "dt_us": 2.5,
+  "tol": null,
+  "energy_ratio": 0.9999999999999707,
+  "err": 0.06251872568897877,
+  "wall_s": 0.3108649253845215,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "GL4",
+  "dt_us": 10.0,
+  "tol": null,
+  "energy_ratio": 1.0000000000000124,
+  "err": 0.3587622672587151,
+  "wall_s": 0.07902908325195312,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "GL6",
+  "dt_us": 2.5,
+  "tol": null,
+  "energy_ratio": 1.000000000000056,
+  "err": 0.0006288905490543124,
+  "wall_s": 0.3932938575744629,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "GL6",
+  "dt_us": 10.0,
+  "tol": null,
+  "energy_ratio": 1.0000000000000224,
+  "err": 0.16777044193865703,
+  "wall_s": 0.10140490531921387,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "RADAU5",
+  "dt_us": 2.5,
+  "tol": null,
+  "energy_ratio": 0.9916762843929818,
+  "err": 0.008297807743946672,
+  "wall_s": 0.3919229507446289,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "RADAU5",
+  "dt_us": 10.0,
+  "tol": null,
+  "energy_ratio": 0.6709759238766078,
+  "err": 0.19109455682661186,
+  "wall_s": 0.10044002532958984,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIA6",
+  "dt_us": 2.5,
+  "tol": null,
+  "energy_ratio": 1.000000000000056,
+  "err": 0.0006288905490508048,
+  "wall_s": 0.4754009246826172,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIA6",
+  "dt_us": 10.0,
+  "tol": null,
+  "energy_ratio": 1.0000000000001283,
+  "err": 0.16777044193868051,
+  "wall_s": 0.11958003044128418,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIC6",
+  "dt_us": 2.5,
+  "tol": null,
+  "energy_ratio": 0.9998785077966904,
+  "err": 0.0008073658927151561,
+  "wall_s": 0.48039793968200684,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIC6",
+  "dt_us": 10.0,
+  "tol": null,
+  "energy_ratio": 0.8682486179534118,
+  "err": 0.08972449091377396,
+  "wall_s": 0.11868906021118164,
+  "ok": true
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "dassl",
+  "dt_us": null,
+  "tol": 0.0001,
+  "wall_s": 5.561655044555664,
+  "ok": true,
+  "energy_ratio": 0.9980891333842992,
+  "err": 0.006118392252053628
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "dassl",
+  "dt_us": null,
+  "tol": 1e-06,
+  "wall_s": 5.502700090408325,
+  "ok": true,
+  "energy_ratio": 0.9996861391313429,
+  "err": 0.0004311454680434035
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "dassl",
+  "dt_us": null,
+  "tol": 1e-08,
+  "wall_s": 6.729893207550049,
+  "ok": true,
+  "energy_ratio": 0.9993633988643826,
+  "err": 0.0006536817196445277
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "ida",
+  "dt_us": null,
+  "tol": 1e-06,
+  "wall_s": 2.7619822025299072,
+  "ok": true,
+  "energy_ratio": 0.9996749446341594,
+  "err": 0.00043532987804489887
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "trapezoid",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 3.741349935531616,
+  "ok": true,
+  "energy_ratio": 1.0000000001589096,
+  "err": 0.43126357995400233
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "trapezoid",
+  "dt_us": 10.0,
+  "tol": 1e-06,
+  "wall_s": 2.4929237365722656,
+  "ok": true,
+  "energy_ratio": 1.000000000000146,
+  "err": 0.39482676800558414
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "impl_euler",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 3.7808709144592285,
+  "ok": true,
+  "energy_ratio": 0.07089815903591885,
+  "err": 0.2791531883318863
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "impl_euler",
+  "dt_us": 10.0,
+  "tol": 1e-06,
+  "wall_s": 2.613032817840576,
+  "ok": true,
+  "energy_ratio": 0.07089815403622061,
+  "err": 0.2791697961342201
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "gauss2",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 13.159728288650513,
+  "ok": true,
+  "energy_ratio": 1.0000000000000848,
+  "err": 0.06251872568786408
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "gauss2",
+  "dt_us": 10.0,
+  "tol": 1e-06,
+  "wall_s": 4.597968101501465,
+  "ok": true,
+  "energy_ratio": 1.000000000000361,
+  "err": 0.35876226725537963
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "gauss3",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 11.864521980285645,
+  "ok": true,
+  "energy_ratio": 1.0000000000046168,
+  "err": 0.0006288905631658855
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "gauss3",
+  "dt_us": 10.0,
+  "tol": 1e-06,
+  "wall_s": 6.675121068954468,
+  "ok": true,
+  "energy_ratio": 0.9999999999999554,
+  "err": 0.1677704419385468
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "radauIIA3",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 12.926240921020508,
+  "ok": true,
+  "energy_ratio": 0.9916762843945531,
+  "err": 0.008297807744027691
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "radauIIA3",
+  "dt_us": 10.0,
+  "tol": 1e-06,
+  "wall_s": 6.460409879684448,
+  "ok": true,
+  "energy_ratio": 0.6709759238766557,
+  "err": 0.19109455682662166
+ }
+]

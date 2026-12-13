@@ -1,0 +1,3 @@
+loadFile("E1.mo"); getErrorString();
+res := simulate(E1, stopTime=0.02, numberOfIntervals=200, tolerance=1e-08, method="dassl", outputFormat="csv", fileNamePrefix="E1_dassl_1em08_0", variableFilter="time|energy|v.*"); getErrorString();
+print(res.messages);

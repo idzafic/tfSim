@@ -1,0 +1,166 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TFSim version="2">
+  <System frequency_hz="50.0" base_MVA="100.0" />
+
+  <!-- Time integration. solver: gl2 gl4 gl6 radau3 radau5 liiia2 liiia4 liiic2 liiic4 liiib2 liiib4.
+       Default radau5 (A and L stable). startup_solver and startup_steps: L stable steps after every switching event,
+       used when solver is not L stable (for example gl4 with 6 radau5 steps). -->
+  <Simulation duration_ms="450" dt_us="10" dx_km="0.5" solver="radau5" startup_solver="radau5" startup_steps="6" control_Ts_us="100" />
+
+  <!-- Line. model="sequence": per km values for the positive (1) and zero (0) sequence (Sequence1, Sequence0).
+       model="phase": full 3x3 per km matrices in PhaseMatrices (row by row).
+       model="geometry": conductors and shield wires on the tower (x, y in m, y = average height above ground,
+       radii in mm, DC resistance in Ohm/km, n_bundle sub conductors at d_bundle_m), earth resistivity rho_earth
+       in Ohm m. transposed="true" averages the phases. FrequencyDependence use="true" adds the skin effect and
+       the frequency dependent earth return (fit from f_min_hz to f_max_hz with n_poles, exact at the power
+       frequency). Example: 220 kV horizontal tower, ACSR 490/65, two steel shield wires. -->
+  <Line id="LINE" kV_ll="220" length_km="200" model="sequence" transposed="true" rho_earth="100">
+    <Sequence1 R="0.035" L="0.00092" G="1.0e-7" C="12.5e-9" />
+    <Sequence0 R="0.280" L="0.00310" G="1.0e-7" C="8.2e-9" />
+    <Conductor phase="A" x="-7" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <Conductor phase="B" x="0" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <Conductor phase="C" x="7" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <ShieldWire x="-4" y="22" r_out_mm="5.5" R_dc_ohm_per_km="3.5" />
+    <ShieldWire x="4" y="22" r_out_mm="5.5" R_dc_ohm_per_km="3.5" />
+    <FrequencyDependence use="false" f_min_hz="20" f_max_hz="1e5" n_poles="10" />
+  </Line>
+
+  <!-- Generators. kV_ll is the stator voltage. bus_type SLACK (V_pu, angle_deg at the stator terminal; several
+       generators may be SLACK, each with its own voltage and angle)
+       or PV (V_pu, P_MW at the stator terminal). Negative P_MW absorbs power (equivalent of a receiving grid). Impedance: R1 X1 R2 X2 R0 X0 in Ohm at kV_ll.
+       The classical model needs X2 = X1. The chain is generator, Transformer, Pi, Switch, bus.
+       Dynamics (optional, per generator; see scenarios/generators_dynamic.xml):
+         <Machine model="genrou|sixth|fourth|classical" H D Xd Xq Xdp Xqp Xl Tdo_p Tqo_p Tdo_pp Tqo_pp S10 S12 />
+             per unit on S_MVA. genrou is the PSS/E round rotor model with quadratic saturation, sixth the Anderson and
+             Fouad model. X''d = X''q is the Impedance X1. Without Machine and controls the EMF is constant.
+         <Exciter type="SEXS|IEEET1|DC1A|AC1A|ST1A" ... />   IEEE 421.5 parameters; sat="quadratic" (PSS/E, default) or "exp"
+         <PSS type="PSS1A|PSS2B" ... />
+         <Governor type="TGOV1|IEEEG1|HYGOV|GAST" ... />
+       Set point changes go into the trip list: "G1.Vref+0.05 500; G1.Pref-0.1 800" (time in ms). -->
+  <Generator id="G1" side="left" use="true" kV_ll="6" S_MVA="200" bus_type="SLACK" V_pu="1.0" angle_deg="0">
+    <Impedance R1="0.0036" X1="0.054" R2="0.0036" X2="0.054" R0="0.0018" X0="0.018" />
+    <Neutral grounded="true" Rn="0" Xn="0" />
+    <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="YNd5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5">
+      <Neutral side="hv" Rn="0" Xn="0" />
+    </Transformer>
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Switch id="S2" />
+  </Generator>
+  <Generator id="G2" side="right" use="true" kV_ll="6" S_MVA="200" bus_type="PV" V_pu="1.0" P_MW="-100">
+    <Impedance R1="0.0036" X1="0.054" R2="0.0036" X2="0.054" R0="0.0018" X0="0.018" />
+    <Neutral grounded="true" Rn="0" Xn="0" />
+    <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="YNd5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5">
+      <Neutral side="hv" Rn="0" Xn="0" />
+    </Transformer>
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Switch id="S7" />
+  </Generator>
+
+  <!-- Transformer (of every element): kV_hv kV_lv S_MVA connection (IEC vector group with the clock number,
+       for example YNd5, Dyn11, YNyn0) and the test data of both sequences:
+         uk_pct  uk0_pct (default uk_pct)       short circuit voltage, positive and zero sequence
+         Pcu_kW  Pcu0_kW (default Pcu_kW)       copper loss at rated current (older form: Pcu_pct)
+         i0_pct  i0_0_pct (default i0_pct)      no load current
+         Pfe_kW  Pfe0_kW (default Pfe_kW)       no load (core) loss, a resistance in parallel with the magnetizing
+                                                inductance; 0 = none
+       The leakage is split in equal halves on both sides of the magnetizing branch. A delta winding carries the
+       zero sequence current of the other side, so YNd seen from YN has the zero sequence impedance uk0.
+       <Neutral side="hv|lv" type="solid|isolated|impedance|petersen" Rn Xn detuning_pct Q share/> grounds a star.
+       <Hysteresis use Ms_Apm a_Apm k_Apm c alpha B_rated_T bin_ratio update_us residual_B_T="0 0 0" min_L_ratio/>
+       replaces the linear magnetizing inductance by a Jiles-Atherton core per phase (residual flux density per
+       phase in T, for inrush). -->
+  <!-- Inverter based resources. mode: gfl (grid following) or gfm (grid forming) or a registered control.
+       kV_ll is the converter AC voltage. P_MW, Q_MVar: set point (gfl at the line bus).
+       Filter 0.15 pu. DC: battery 1200 V nominal (range 1100 to 1350 V), PV 1500 V maximum. Filter R1 X1 in Ohm at kV_ll.
+       <DC source="battery|dc_generator|pv" V_nom_V V_min_V V_max_V chemistry capacity_MWh soc_pct soc_min_pct />:
+       V_nom_V is the converter DC voltage (unless Control Vdc is given). dc_generator is a DC source of infinite
+       capacity. A battery with capacity_MWh > 0 integrates its energy from soc_pct (default 100): it stops
+       discharging at soc_min_pct (default 0) and charging at 100. capacity_MWh = 0 is infinite. chemistry is free text.
+       <Control Imax_pu alpha ff pll_hz tau_v_ms k_frt v_db mp_pu nq_pu tau_pq_ms Rv_pu tau_ff_ms tau_meas_ms
+                neg_seq i_neg_ref_pu Vdc S_MVA />: converter control (machines.DEFAULT_IBR). gfl: current limit
+       Imax_pu, current loop bandwidth alpha (rad/s), PLL bandwidth pll_hz, reactive current gain k_frt below v_db.
+       gfm: droops mp_pu and nq_pu, power filter tau_pq_ms, virtual resistance Rv_pu of the current limiter. -->
+  <IBR id="I1" side="left" use="false" kV_ll="0.69" S_MVA="50" mode="gfl" P_MW="20" Q_MVar="0" V_pu="1.0">
+    <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
+    <Filter R1="0.000048" X1="0.00143" />
+    <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S1" />
+  </IBR>
+  <IBR id="I2" side="right" use="false" kV_ll="0.69" S_MVA="50" mode="gfl" P_MW="20" Q_MVar="0" V_pu="1.0">
+    <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
+    <Filter R1="0.000048" X1="0.00143" />
+    <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S8" />
+  </IBR>
+
+  <!-- Loads. model: admittance (constant, P and Q at V_pu = 1) or square (y0 for T/2, y0 + dy for T/2).
+       dy_pu is relative to y0. period_s is T (default 10 s). zip: aZ aI aP. -->
+  <Load id="L1" side="left" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
+    <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S3" />
+  </Load>
+  <Load id="L2" side="right" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
+    <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S6" />
+  </Load>
+
+  <!-- Fault branch at location_km from the left terminal. S4 closes the resistor, S5 the arc.
+       With both closed the branches are in parallel. type: A-G B-G C-G AB BC CA AB-G BC-G CA-G ABC ABC-G. -->
+  <Fault type="BC-G" location_km="120">
+    <!-- Each branch conducts when its switch is closed and it is ignited. Hysteresis: ignition above ignite_kV
+         (0 = at once), extinction at a current zero after a half cycle below extinguish_A (0 = never),
+         re-ignition above reignite_kV + recovery_kV_per_ms * time since extinction (dielectric recovery).
+         Opening S4: interrupt="current_zero" (default) clears each phase at its next current zero, forced after
+         max_wait_ms (default 100); interrupt="instant" chops the current (overvoltage of a few pu on the line). -->
+    <Resistor id="S4" use="true" R_ohm="2">
+      <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="0" recovery_kV_per_ms="0" />
+    </Resistor>
+    <!-- Arc models: mayr (tau_s, P0_W), cassie (tau_s, U0_V), schwarz (tau_s, alpha, P0_W, beta),
+         kizilcay (tau_s, u0_V_per_m, r0_ohm_per_m, l0_m, alpha, v_el_m_per_s). The arc goes out when its conductance
+         falls below g_min_S. Ra_ohm is a series resistance (for example the tower footing). -->
+    <Arc id="S5" use="false" model="kizilcay" g0_S="20" g_min_S="1e-4" Ra_ohm="0" tau_s="1e-4" u0_V_per_m="900" r0_ohm_per_m="0.04" l0_m="2.0" alpha="0" v_el_m_per_s="0">
+      <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="20" recovery_kV_per_ms="5" />
+    </Arc>
+  </Fault>
+
+  <!-- Scenario. Initial switch states (closed or open) and a toggle list "S1 40; S4 50": each named switch
+       changes its state at the given time in ms. These are defaults: the command line and the Python API
+       override them. -->
+  <Scenario>
+    <Switches S1="closed" S2="closed" S3="closed" S4="open" S5="open" S6="closed" S7="closed" S8="closed" />
+    <Trips>S4 20; S4 80; S4 300; S4 360; S7 380</Trips>
+  </Scenario>
+
+  <Devices>
+    <SurgeArrester side="left" use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+    <SurgeArrester side="right" use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+    <!-- Series capacitor with MOV and bypass gap. 40 percent of the line X1 at mid line:
+         Xc = 23.1 Ohm, C = 138 uF, rated 1500 A, protective level k_prot times the rated peak voltage. -->
+    <SeriesCompensation use="false" position_km="100" degree_pct="40" C_uF="0" I_rated_A="1500" k_prot="2.3" V_ref_kV_peak="0" I_ref_A="1500" alpha="25" gap_use="true" gap_V_kV_peak="0" E_max_kJ="30000" gap_delay_ms="1" R_bypass_ohm="0.05" reinsert_ms="0" />
+    <!-- Instrument transformers at the line terminals; they change the recorded signals (COMTRADE), the truth file
+         keeps the primary values. use="false" is ideal.
+         CurrentTransformer: Jiles-Atherton core, ratio primary_A/secondary_A, winding_ohm + burden_ohm, core_area_m2,
+         path_length_m, Ms_Apm a_Apm k_Apm c alpha, remanence_pu, integration step step_us.
+         VoltageTransformer model="cvt": C1_nF C2_nF, tuning reactor Lc_H (0 = tuned) and Rc_ohm, burden_VA, saturable
+         intermediate transformer L0_H knee_pu Ls_H q, ferroresonance suppression fsc_use fsc_R_ohm fsc_knee_pu fsc_Ls_H.
+         model="inductive": primary referred Rw_ohm Lw_H, magnetizing Lm_H, saturated Lsat_H, knee_pu, q, core loss
+         Rfe_ohm, burden_VA; Cs_nF in series (grading capacitor, 0 = none) and Cg_nF to ground at the VT give the
+         ferroresonance circuit. V_phase_rms 0 = rated line voltage / sqrt(3). -->
+    <CurrentTransformer side="left" use="false" primary_A="1200" secondary_A="5" burden_ohm="1" />
+    <CurrentTransformer side="right" use="false" primary_A="1200" secondary_A="5" burden_ohm="1" />
+    <VoltageTransformer side="left" use="false" model="cvt" />
+    <VoltageTransformer side="right" use="false" model="cvt" />
+  </Devices>
+
+  <!-- IED at each line terminal: anti alias filter (4th order Butterworth, corner aa_cutoff_ratio x sample rate,
+       zerophase, causal or none), A/D converter (sampling clock with offset and jitter, input noise, signed
+       bits_per_sample quantizer with a full scale range, 0 = headroom x the largest peak) and COMTRADE C37.111-2013
+       files. format: ascii, binary (16 bit), binary32, float32, or auto (ascii for 16 bit, binary32 for 24 bit). -->
+  <!-- <Acquisition side="left|right" .../> with any of these attributes gives that terminal its own IED; the
+       missing ones come from this shared block. -->
+  <Acquisition sample_rate_hz="14000" bits_per_sample="24" aa_cutoff_ratio="0.25" aa_mode="causal" format="auto" timing_jitter_rms_ns="0" clock_offset_ppm="0" input_noise_lsb_rms="0" voltage_fullscale_peak_V="0" current_fullscale_peak_A="0" fullscale_headroom="1.2" />
+</TFSim>

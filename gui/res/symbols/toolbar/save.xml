@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: Save (floppy disk). -->
+<Symbol name="TbSave" type="NoConnections">
+	<Group name="G0">
+		<Polyline lineWidth="1.5" lineStyle="Solid" lineColor="SysText">
+			<Point x="-13" y="-13"/>
+			<Point x="8" y="-13"/>
+			<Point x="13" y="-8"/>
+			<Point x="13" y="13"/>
+			<Point x="-13" y="13"/>
+			<Point x="-13" y="-13"/>
+		</Polyline>
+		<Polygon lineWidth="1" lineStyle="Solid" lineColor="SysText" fillColor="SysText" drawLine="true">
+			<Point x="-7" y="-13"/>
+			<Point x="6" y="-13"/>
+			<Point x="6" y="-4"/>
+			<Point x="-7" y="-4"/>
+		</Polygon>
+		<Rect x="-8" y="3" w="16" h="10" lineWidth="1.5" lineStyle="Solid" lineColor="SysText"/>
+	</Group>
+</Symbol>

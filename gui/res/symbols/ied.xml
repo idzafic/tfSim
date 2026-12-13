@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- IED (COMTRADE recorder) at a line terminal. Centred at (0,0). -->
+<Symbol name="IED" type="NoConnections">
+	<Group name="G0">
+		<Rect x="-12" y="-8" w="24" h="16" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Polyline lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Point x="-9" y="0"/>
+			<Point x="-7" y="-4"/>
+			<Point x="-5" y="-4"/>
+			<Point x="-3" y="0"/>
+			<Point x="-1" y="4"/>
+			<Point x="1" y="4"/>
+			<Point x="3" y="0"/>
+			<Point x="5" y="-4"/>
+			<Point x="7" y="-4"/>
+			<Point x="9" y="0"/>
+		</Polyline>
+	</Group>
+</Symbol>

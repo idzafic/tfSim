@@ -1,0 +1,28 @@
+true
+true
+true
+"Notification: OpenIPSL requested package Complex of version 4.0.0. Complex 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Notification: OpenIPSL requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+"
+true
+""
+record SimulationResult
+    resultFile = "/work/SMIB_res.csv",
+    simulationOptions = "startTime = 0.0, stopTime = 10.0, numberOfIntervals = 10000, tolerance = 1e-8, method = 'dassl', fileNamePrefix = 'SMIB', options = '', outputFormat = 'csv', variableFilter = 'time|gen.Te|gen.ETERM|gen.EFD|gen.SPEED|gen.delta|gen.PMECH|gen.Q|gen.P', cflags = '', simflags = ''",
+    messages = "LOG_SUCCESS       | info    | The initialization finished successfully with 3 homotopy steps.
+LOG_SUCCESS       | info    | The simulation finished successfully.
+",
+    timeFrontend = 0.286321625,
+    timeBackend = 0.12960475000000002,
+    timeSimCode = 0.018435667000000003,
+    timeTemplates = 0.052665000000000003,
+    timeCompile = 0.43381974999999995,
+    timeSimulation = 0.243772708,
+    timeTotal = 1.164809376
+end SimulationResult;
+"Notification: OpenIPSL requested package Complex of version 4.0.0. Complex 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Notification: OpenIPSL requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+Warning: The initial conditions are not fully specified. For more information set -d=initialization. In OMEdit Tools->Options->Simulation->Show additional information from the initialization process, in OMNotebook call setCommandLineOptions(\"-d=initialization\").
+"
+

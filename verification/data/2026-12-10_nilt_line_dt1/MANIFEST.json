@@ -1,0 +1,27 @@
+{
+ "created": "2026-12-10 20:07:15 +0100",
+ "note": "nilt_line.py, dt 1 us, dx 0.25 and 0.125 km",
+ "source": "verification/out/nilt_dt1",
+ "git_commit": "769c4567a52b866c44efdb8821e38f46ad8120e8",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "nilt_line.json",
+   "bytes": 1742,
+   "sha256": "1828882b662091734e757c165931c33e6aceec44e601fb7dff537ed231e67c84",
+   "source_mtime": "2026-12-10 20:05:51"
+  },
+  {
+   "path": "nilt_line.npz",
+   "bytes": 12060567,
+   "sha256": "e4589ef0e3a8b1caec32df80b182b764a265475ae2e119a7d2e352f803badd35",
+   "source_mtime": "2026-12-10 20:05:51"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: New (page with a folded corner and a plus). -->
+<Symbol name="TbNew" type="NoConnections">
+	<Group name="G0">
+		<Polyline lineWidth="1.5" lineStyle="Solid" lineColor="SysText">
+			<Point x="4" y="-14"/>
+			<Point x="-10" y="-14"/>
+			<Point x="-10" y="14"/>
+			<Point x="10" y="14"/>
+			<Point x="10" y="-8"/>
+			<Point x="4" y="-14"/>
+			<Point x="4" y="-8"/>
+			<Point x="10" y="-8"/>
+		</Polyline>
+		<Lines lineWidth="2" lineStyle="Solid" lineColor="SysText">
+			<Line x1="0" y1="-2" x2="0" y2="10"/>
+			<Line x1="-6" y1="4" x2="6" y2="4"/>
+		</Lines>
+	</Group>
+</Symbol>

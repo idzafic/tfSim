@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Arc fault branch: two electrodes with an arc, then ground. Connection at (0,0), body towards +x. -->
+<Symbol name="ArcBranch" type="OneConnectionOneGroup">
+	<Group name="G0" x="0" y="0">
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Line x1="0" y1="0" x2="10" y2="0"/>
+			<Line x1="10" y1="-5" x2="10" y2="5"/>
+			<Line x1="24" y1="-5" x2="24" y2="5"/>
+			<Line x1="24" y1="0" x2="34" y2="0"/>
+			<Line x1="34" y1="-7" x2="34" y2="7"/>
+			<Line x1="37" y1="-5" x2="37" y2="5"/>
+			<Line x1="40" y1="-2" x2="40" y2="2"/>
+		</Lines>
+		<Polyline lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Point x="10" y="0"/>
+			<Point x="13" y="-4"/>
+			<Point x="15" y="2"/>
+			<Point x="18" y="-3"/>
+			<Point x="20" y="3"/>
+			<Point x="22" y="-2"/>
+			<Point x="24" y="0"/>
+		</Polyline>
+	</Group>
+</Symbol>

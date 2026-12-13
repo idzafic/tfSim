@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inverter based resource: converter box. Connection to the grid at (0,0), body towards +x.
+     AC side (sine) towards the grid, DC side (=) away from it: energy flows from the DC source to AC.
+     The DC terminal is at (40,0). Pins: 0 = AC (grid), 1 = DC. -->
+<Symbol name="IBR" type="NConnectionsOneGroup">
+	<Connections>
+		<Point x="0" y="0"/>
+		<Point x="40" y="0"/>
+	</Connections>
+	<Group name="G0">
+		<Line x1="0" y1="0" x2="8" y2="0" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Rect x="8" y="-12" w="24" h="24" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Line x1="8" y1="12" x2="32" y2="-12"/>
+			<Line x1="22" y1="4" x2="29" y2="4"/>
+			<Line x1="22" y1="7" x2="29" y2="7"/>
+			<Line x1="32" y1="0" x2="40" y2="0"/>
+		</Lines>
+		<Polyline lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Point x="10" y="-6"/>
+			<Point x="11.5" y="-8.5"/>
+			<Point x="13.5" y="-8.5"/>
+			<Point x="15" y="-6"/>
+			<Point x="16.5" y="-3.5"/>
+			<Point x="18.5" y="-3.5"/>
+			<Point x="20" y="-6"/>
+		</Polyline>
+	</Group>
+</Symbol>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: Power flow (arrow through a bus). -->
+<Symbol name="TbPowerFlow" type="NoConnections">
+	<Group name="G0">
+		<Lines lineWidth="2" lineStyle="Solid" lineColor="SysText">
+			<Line x1="-4" y1="-14" x2="-4" y2="14"/>
+			<Line x1="-14" y1="0" x2="6" y2="0"/>
+		</Lines>
+		<Polygon lineWidth="1" lineStyle="Solid" lineColor="SysText" fillColor="SysText" drawLine="true">
+			<Point x="4" y="-6"/>
+			<Point x="14" y="0"/>
+			<Point x="4" y="6"/>
+		</Polygon>
+	</Group>
+</Symbol>

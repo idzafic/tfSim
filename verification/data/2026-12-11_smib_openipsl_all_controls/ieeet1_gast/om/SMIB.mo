@@ -1,0 +1,38 @@
+model SMIB
+  inner OpenIPSL.Electrical.SystemBase SysData(S_b = 100000000.0, fn = 50);
+  OpenIPSL.Electrical.Buses.Bus B1(V_b = 6e3, v_0 = 1.0000000000000004, angle_0 = 0.2243329146417938);
+  OpenIPSL.Electrical.Buses.Bus B2(V_b = 220e3, v_0 = 1.0082980002965238, angle_0 = 0.15286266104805693);
+  OpenIPSL.Electrical.Buses.Bus BF(V_b = 220e3, v_0 = 1.0016729239269615, angle_0 = 0.0827555950165291);
+  OpenIPSL.Electrical.Buses.Bus B3(V_b = 220e3, v_0 = 1.0000221523857415, angle_0 = 0.0120673821256048);
+  OpenIPSL.Electrical.Machines.PSSE.GENROU gen(V_b = 6e3, M_b = 200000000.0, P_0 = 120000000.0, Q_0 = -9581163.35943469, v_0 = 1.0000000000000004, angle_0 = 0.2243329146417938, Tpd0 = 8.0, Tppd0 = 0.03, Tpq0 = 0.4, Tppq0 = 0.05, H = 4.0, D = 0.0, Xd = 1.8, Xq = 1.7, Xpd = 0.4, Xpq = 0.6, Xppd = 0.30000000000000004, Xppq = 0.30000000000000004, Xl = 0.15, S10 = 0.1, S12 = 0.4, R_a = 0.02);
+  OpenIPSL.Electrical.Controls.PSSE.ES.IEEET1 exc(T_R = 0.02, K_A = 200, T_A = 0.02, V_RMAX = 6, V_RMIN = -6, K_E = 1, T_E = 0.5, K_F = 0.05, T_F = 1, E_1 = 3.0, S_EE_1 = 0.3, E_2 = 2.25, S_EE_2 = 0.1);
+  OpenIPSL.Electrical.Controls.PSSE.TG.GAST gov(R = 0.05, T_1 = 0.4, T_2 = 0.1, T_3 = 3.0, AT = 1.0, K_T = 2.0, V_MAX = 1.0, V_MIN = 0.0, D_turb = 0.0);
+  OpenIPSL.Electrical.Branches.PwLine tr(R = 2.066115702479339e-05, X = 0.06, G = 0, B = 0);
+  OpenIPSL.Electrical.Branches.PwLine lna(R = 0.007201237894749418, X = 0.05960567362614729, G = 0.002435488022480454, B = 0.09512254957751379);
+  OpenIPSL.Electrical.Branches.PwLine lnb(R = 0.007201237894749418, X = 0.05960567362614729, G = 0.002435488022480454, B = 0.09512254957751379);
+  OpenIPSL.Electrical.Branches.PwLine src(R = 0.0010537190082644627, X = 0.010330578512396695, G = 0, B = 0);
+  OpenIPSL.Electrical.Buses.InfiniteBus inf(V_b = 220e3, v_0 = 0.9984954950694304, angle_0 = 0);
+  Modelica.Blocks.Sources.Step vstep(height = 0.05, startTime = 1.0);
+  Modelica.Blocks.Sources.Constant cVOEL(k = 0);
+  Modelica.Blocks.Sources.Constant cVUEL(k = 0);
+equation
+  connect(gen.p, B1.p);
+  connect(B1.p, tr.p);
+  connect(tr.n, B2.p);
+  connect(B2.p, lna.p);
+  connect(lna.n, BF.p);
+  connect(BF.p, lnb.p);
+  connect(lnb.n, B3.p);
+  connect(B3.p, src.p);
+  connect(src.n, inf.p);
+  connect(exc.EFD, gen.EFD);
+  connect(gen.EFD0, exc.EFD0);
+  connect(gen.ETERM, exc.ECOMP);
+  connect(gen.XADIFD, exc.XADIFD);
+  connect(cVOEL.y, exc.VOEL);
+  connect(cVUEL.y, exc.VUEL);
+  connect(vstep.y, exc.VOTHSG);
+  connect(gov.PMECH, gen.PMECH);
+  connect(gen.SPEED, gov.SPEED);
+  connect(gen.PMECH0, gov.PMECH0);
+end SMIB;

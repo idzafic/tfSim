@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Series capacitor with MOV in parallel. Two connections, centred at (0,0). -->
+<Symbol name="SeriesCapacitor" type="NConnectionsOneGroup">
+	<Connections>
+		<Point x="-20" y="0"/>
+		<Point x="20" y="0"/>
+	</Connections>
+	<Group name="G0">
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Line x1="-20" y1="0" x2="-3" y2="0"/>
+			<Line x1="-3" y1="-9" x2="-3" y2="9"/>
+			<Line x1="3" y1="-9" x2="3" y2="9"/>
+			<Line x1="3" y1="0" x2="20" y2="0"/>
+			<Line x1="-14" y1="0" x2="-14" y2="-16"/>
+			<Line x1="14" y1="0" x2="14" y2="-16"/>
+			<Line x1="-14" y1="-16" x2="-7" y2="-16"/>
+			<Line x1="7" y1="-16" x2="14" y2="-16"/>
+		</Lines>
+		<Rect x="-7" y="-20" w="14" h="8" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+		<Line x1="-5" y1="-13" x2="5" y2="-19" lineWidth="1" lineStyle="Solid" lineColor="SysText"/>
+	</Group>
+</Symbol>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fault marker: lightning arrow from the line (0,0) downwards. -->
+<Symbol name="Fault" type="NoConnections">
+	<Group name="G0">
+		<Polygon lineWidth="1" lineStyle="Solid" lineColor="DarkRed" fillColor="Red" fixFillColor="true" fixLineColor="true" drawLine="true">
+			<Point x="-1" y="0"/>
+			<Point x="7" y="12"/>
+			<Point x="1" y="13"/>
+			<Point x="8" y="26"/>
+			<Point x="-4" y="11"/>
+			<Point x="2" y="10"/>
+			<Point x="-6" y="0"/>
+		</Polygon>
+	</Group>
+</Symbol>

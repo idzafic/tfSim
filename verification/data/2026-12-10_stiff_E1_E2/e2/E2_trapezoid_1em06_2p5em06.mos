@@ -1,0 +1,3 @@
+loadFile("E2.mo"); getErrorString();
+res := simulate(E2, stopTime=0.03, numberOfIntervals=12000, tolerance=1e-06, method="gbode", outputFormat="csv", fileNamePrefix="E2_trapezoid_1em06_2p5em06", variableFilter="time|ifault|iterm", simflags="-gbm=trapezoid -gbctrl=const -initialStepSize=2.5e-06"); getErrorString();
+print(res.messages);

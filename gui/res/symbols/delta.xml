@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Delta winding (D). -->
+<Symbol name="Delta" type="NoConnections">
+	<Group name="G0">
+		<Polyline lineWidth="1" lineStyle="Solid" lineColor="SysText" fixLineWidth="true">
+			<Point x="-4" y="-4"/>
+			<Point x="4" y="-4"/>
+			<Point x="0" y="4"/>
+			<Point x="-4" y="-4"/>
+		</Polyline>
+	</Group>
+</Symbol>

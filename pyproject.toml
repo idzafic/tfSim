@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tfSim"
+dynamic = ["version"]
+description = "tfSim (Transient Fault Simulation): electromagnetic transient simulator for faults on two terminal lines, with power flow initialisation, implicit Runge Kutta solvers and COMTRADE output"
+readme = "README_wheel.md"
+requires-python = ">=3.10"
+license = "GPL-3.0-or-later"
+dependencies = ["numpy>=1.23", "scipy>=1.9", "matplotlib>=3.6"]
+keywords = ["transmission line", "fault transients", "telegrapher equations", "COMTRADE", "fault location"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Intended Audience :: Science/Research",
+    "Topic :: Scientific/Engineering",
+    "Operating System :: OS Independent",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "build"]
+
+[project.scripts]
+tfSim = "tfsim.cli:main"
+tfsim = "tfsim.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/idzafic/tfSim"
+
+[tool.setuptools.dynamic]
+version = {attr = "tfsim.__version__"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+tfsim = ["data/*.xml", "data/scenarios/*.xml", "data/*.xsd", "matlab/*.m"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

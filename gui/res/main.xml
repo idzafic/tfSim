@@ -1,0 +1,38 @@
+<?xml version='1.0'?>
+<DevRes>
+	<Images>
+		<Res id="imgPlot" path="Common/Icons/Formula/plot_color.png"/>
+		<Res id="settings" path="Common/Icons/SettingsBlue48.png"/>
+	</Images>
+	<Symbols>
+		<Res id="gen" path="Common/Symbols/PSA/generator.xml"/>
+		<Res id="asGen" path="Common/Symbols/PSA/ASGen.xml"/>
+		<Res id="xfmr" path="Common/Symbols/PSA/TwoWindingTransformer.xml"/>
+		<Res id="wyeGnd" path=":symbols/wye_gnd.xml"/>
+		<Res id="wye" path=":symbols/wye.xml"/>
+		<Res id="delta" path=":symbols/delta.xml"/>
+		<Res id="brkClosed" path=":symbols/switch_closed.xml"/>
+		<Res id="brkOpen" path=":symbols/switch_open.xml"/>
+		<Res id="load" path="Common/Symbols/PSA/load.xml"/>
+		<Res id="resistor" path=":symbols/resistor.xml"/>
+		<Res id="ibr" path=":symbols/ibr.xml"/>
+		<Res id="tbNew" path=":symbols/toolbar/new.xml"/>
+		<Res id="tbOpen" path=":symbols/toolbar/open.xml"/>
+		<Res id="tbSave" path=":symbols/toolbar/save.xml"/>
+		<Res id="tbSolve" path=":symbols/toolbar/solve.xml"/>
+		<Res id="tbPowerFlow" path=":symbols/toolbar/powerflow.xml"/>
+		<Res id="battery" path=":symbols/battery.xml"/>
+		<Res id="dcGen" path=":symbols/dc_gen.xml"/>
+		<Res id="pv" path=":symbols/pv.xml"/>
+		<Res id="arrester" path=":symbols/arrester.xml"/>
+		<Res id="seriesCap" path=":symbols/series_cap.xml"/>
+		<Res id="fault" path=":symbols/fault.xml"/>
+		<Res id="arc" path=":symbols/arc.xml"/>
+		<Res id="ied" path=":symbols/ied.xml"/>
+		<Res id="ct" path=":symbols/ct.xml"/>
+		<Res id="vt" path=":symbols/vt.xml"/>
+		<Res id="cvt" path=":symbols/cvt.xml"/>
+		<Res id="vtM" path=":symbols/vt_m.xml"/>
+		<Res id="cvtM" path=":symbols/cvt_m.xml"/>
+	</Symbols>
+</DevRes>

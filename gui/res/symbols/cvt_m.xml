@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Capacitor voltage transformer: C1 from the line tap, C2 to ground, the intermediate VT at the C1/C2 junction; its secondary is not grounded. Pin 0 line tap, pin 1 secondary (mirrored, secondary towards -x) -->
+<Symbol name="CapacitorVoltageTransformer" type="NConnectionsOneGroup">
+	<Connections>
+		<Point x="0" y="0"/>
+		<Point x="-34" y="16"/>
+	</Connections>
+	<Group name="G0" x="0" y="0">
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText">
+			<Line x1="0" y1="0" x2="0" y2="6"/>
+			<Line x1="6" y1="6" x2="-6" y2="6"/>
+			<Line x1="6" y1="9" x2="-6" y2="9"/>
+			<Line x1="0" y1="9" x2="0" y2="22"/>
+			<Line x1="6" y1="22" x2="-6" y2="22"/>
+			<Line x1="6" y1="25" x2="-6" y2="25"/>
+			<Line x1="0" y1="25" x2="0" y2="30"/>
+			<Line x1="6" y1="30" x2="-6" y2="30"/>
+			<Line x1="4" y1="33" x2="-4" y2="33"/>
+			<Line x1="2" y1="36" x2="-2" y2="36"/>
+			<Line x1="0" y1="16" x2="-10" y2="16"/>
+			<Line x1="-15" y1="21" x2="-15" y2="28"/>
+			<Line x1="-15" y1="28" x2="0" y2="28"/>
+			<Line x1="-28" y1="16" x2="-34" y2="16"/>
+		</Lines>
+		<Circle x="-15" y="16" r="5" lineWidth="1.2" lineStyle="Solid" lineColor="SysText"/>
+		<Circle x="-23" y="16" r="5" lineWidth="1.2" lineStyle="Solid" lineColor="SysText"/>
+	</Group>
+</Symbol>

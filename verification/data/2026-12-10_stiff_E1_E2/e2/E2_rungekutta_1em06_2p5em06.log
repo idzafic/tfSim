@@ -1,0 +1,5 @@
+LOG_SUCCESS       | info    | The initialization finished successfully without homotopy method.
+LOG_ASSERT        | debug   | division leads to inf or nan at time 3.875e-05, (a=1.29335e+302) / (b=3.125e-09), where divisor b is: wn[1] * C
+LOG_STDOUT        | warning | Integrator attempt to handle a problem with a called assert.
+LOG_ASSERT        | debug   | division leads to inf or nan at time 3.8125e-05, (a=6.46669e+301) / (b=3.125e-09), where divisor b is: wn[1] * C
+LOG_STDOUT        | info    | model terminate | Simulation terminated by an assert at time: 3.8125e-05

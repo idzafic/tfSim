@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Toolbar: Open (folder). -->
+<Symbol name="TbOpen" type="NoConnections">
+	<Group name="G0">
+		<Polyline lineWidth="1.5" lineStyle="Solid" lineColor="SysText">
+			<Point x="-14" y="11"/>
+			<Point x="-14" y="-10"/>
+			<Point x="-5" y="-10"/>
+			<Point x="-2" y="-6"/>
+			<Point x="11" y="-6"/>
+			<Point x="11" y="-1"/>
+		</Polyline>
+		<Polygon lineWidth="1.5" lineStyle="Solid" lineColor="SysText" fillColor="SysText" drawLine="true">
+			<Point x="-14" y="11"/>
+			<Point x="-9" y="-1"/>
+			<Point x="15" y="-1"/>
+			<Point x="10" y="11"/>
+		</Polygon>
+	</Group>
+</Symbol>

@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DevRes>
+	<Translations>
+		<Res id="AT" tr="AT:"/>
+		<Res id="At" tr="At:"/>
+		<Res id="B0_uS" tr="B0_uS:"/>
+		<Res id="B1_uS" tr="B1_uS:"/>
+		<Res id="B_rated_T" tr="Nazivna indukcija (T):"/>
+		<Res id="C1_nF" tr="C1 (nF):"/>
+		<Res id="C2_nF" tr="C2 (nF):"/>
+		<Res id="C_F_km" tr="C (F/km):"/>
+		<Res id="C_uF" tr="C_uF:"/>
+		<Res id="Cg_nF" tr="Kapacitet prema zemlji (nF):"/>
+		<Res id="CloseTab" tr="Zatvori tab"/>
+		<Res id="Cs_nF" tr="Serijski kapacitet (nF, 0 = nema):"/>
+		<Res id="D_pu" tr="Prigušenje D (r.j.):"/>
+		<Res id="Dt" tr="Dt:"/>
+		<Res id="Dturb" tr="Dturb:"/>
+		<Res id="E1" tr="E1:"/>
+		<Res id="E2" tr="E2:"/>
+		<Res id="E_max_kJ" tr="E_max_kJ:"/>
+		<Res id="Emax" tr="Emax:"/>
+		<Res id="Emin" tr="Emin:"/>
+		<Res id="File" tr="Fajl"/>
+		<Res id="G_S_km" tr="G (S/km):"/>
+		<Res id="Gmax" tr="Gmax:"/>
+		<Res id="Gmin" tr="Gmin:"/>
+		<Res id="H_s" tr="Inercija H (s):"/>
+		<Res id="I_rated_A" tr="I_rated_A:"/>
+		<Res id="I_ref_A" tr="I_ref_A:"/>
+		<Res id="Imax_pu" tr="Strujno ograničenje (r.j.):"/>
+		<Res id="K" tr="K:"/>
+		<Res id="K1" tr="K1:"/>
+		<Res id="K3" tr="K3:"/>
+		<Res id="K5" tr="K5:"/>
+		<Res id="K7" tr="K7:"/>
+		<Res id="KA" tr="KA:"/>
+		<Res id="KC" tr="KC:"/>
+		<Res id="KD" tr="KD:"/>
+		<Res id="KE" tr="KE:"/>
+		<Res id="KF" tr="KF:"/>
+		<Res id="KT" tr="KT:"/>
+		<Res id="Ks" tr="Ks:"/>
+		<Res id="Ks1" tr="Ks1:"/>
+		<Res id="Ks2" tr="Ks2:"/>
+		<Res id="Ks3" tr="Ks3:"/>
+		<Res id="L0_H" tr="Induktivnost magnetiziranja (H):"/>
+		<Res id="L_H_km" tr="L (H/km):"/>
+		<Res id="Lc_H" tr="Prigušnica (H, 0 = podešena):"/>
+		<Res id="Lm_H" tr="Induktivitet magnećenja (H):"/>
+		<Res id="Ls_H" tr="Induktivnost u zasićenju (H):"/>
+		<Res id="Lsat_H" tr="Induktivitet u zasićenju (H):"/>
+		<Res id="Lw_H" tr="Rasipni induktivitet (H):"/>
+		<Res id="M" tr="M:"/>
+		<Res id="Ms_Apm" tr="Ms, zasićenje (A/m):"/>
+		<Res id="N" tr="N:"/>
+		<Res id="NewSim" tr="Nova simulacija"/>
+		<Res id="NewSimTT" tr="Nova mreža sa podrazumijevanom konfiguracijom"/>
+		<Res id="Open" tr="Otvori"/>
+		<Res id="P0_W" tr="P0_W:"/>
+		<Res id="P_MW" tr="P_MW:"/>
+		<Res id="Pcu0_kW" tr="Pcu0, nulti (kW):"/>
+		<Res id="Pcu_kW" tr="Pcu, gubici u bakru (kW):"/>
+		<Res id="Pcu_pct" tr="Pcu (% od S, kad je Pcu kW = 0):"/>
+		<Res id="Pfe0_kW" tr="Pfe0, nulti (kW):"/>
+		<Res id="Pfe_kW" tr="Pfe, gubici u željezu (kW):"/>
+		<Res id="Pmax" tr="Pmax:"/>
+		<Res id="Pmin" tr="Pmin:"/>
+		<Res id="PowerFlow" tr="Tokovi snaga"/>
+		<Res id="PowerFlowTT" tr="Pokreni samo tokove snaga i prikaži ih na mreži"/>
+		<Res id="Properties" tr="Osobine"/>
+		<Res id="Q" tr="Q:"/>
+		<Res id="Q_MVar" tr="Q_MVar:"/>
+		<Res id="Quit" tr="Izlaz"/>
+		<Res id="R" tr="R:"/>
+		<Res id="R0" tr="R0:"/>
+		<Res id="R1" tr="R1:"/>
+		<Res id="R2" tr="R2:"/>
+		<Res id="R_bypass_ohm" tr="R_bypass_ohm:"/>
+		<Res id="R_ohm" tr="R (Ohm):"/>
+		<Res id="R_ohm_km" tr="R (Ohm/km):"/>
+		<Res id="Ra_ohm" tr="Ra_ohm:"/>
+		<Res id="Rc_ohm" tr="R prigušnice (Ohm):"/>
+		<Res id="Rfe_ohm" tr="Otpor gubitaka u jezgru (Ohm):"/>
+		<Res id="Rn" tr="Rn:"/>
+		<Res id="Run" tr="Pokreni"/>
+		<Res id="Rv_pu" tr="Virtuelni otpor (r.j.):"/>
+		<Res id="Rw_ohm" tr="Otpor namotaja (Ohm):"/>
+		<Res id="S10" tr="Zasićenje S(1.0):"/>
+		<Res id="S12" tr="Zasićenje S(1.2):"/>
+		<Res id="SE1" tr="SE1:"/>
+		<Res id="SE2" tr="SE2:"/>
+		<Res id="S_MVA" tr="S_MVA:"/>
+		<Res id="Save" tr="Snimi"/>
+		<Res id="SaveAs" tr="Snimi kao..."/>
+		<Res id="SaveTT" tr="Snimi konfiguraciju trenutnog taba"/>
+		<Res id="Solve" tr="Riješi"/>
+		<Res id="SolveTT" tr="Snimi konfiguraciju i pokreni tfsim (Python). Prikazuje oba COMTRADE terminala."/>
+		<Res id="T1" tr="T1:"/>
+		<Res id="T10" tr="T10:"/>
+		<Res id="T11" tr="T11:"/>
+		<Res id="T2" tr="T2:"/>
+		<Res id="T3" tr="T3:"/>
+		<Res id="T4" tr="T4:"/>
+		<Res id="T5" tr="T5:"/>
+		<Res id="T6" tr="T6:"/>
+		<Res id="T7" tr="T7:"/>
+		<Res id="T8" tr="T8:"/>
+		<Res id="T9" tr="T9:"/>
+		<Res id="TA" tr="TA:"/>
+		<Res id="TA_TB" tr="TA_TB:"/>
+		<Res id="TB" tr="TB:"/>
+		<Res id="TB1" tr="TB1:"/>
+		<Res id="TC" tr="TC:"/>
+		<Res id="TC1" tr="TC1:"/>
+		<Res id="TE" tr="TE:"/>
+		<Res id="TF" tr="TF:"/>
+		<Res id="TR" tr="TR:"/>
+		<Res id="TW" tr="TW:"/>
+		<Res id="Tdo_p" tr="T'do (s):"/>
+		<Res id="Tdo_pp" tr="T''do (s):"/>
+		<Res id="Tf" tr="Tf:"/>
+		<Res id="Tg" tr="Tg:"/>
+		<Res id="Tqo_p" tr="T'qo (s):"/>
+		<Res id="Tqo_pp" tr="T''qo (s):"/>
+		<Res id="Tr" tr="Tr:"/>
+		<Res id="Tw" tr="Tw:"/>
+		<Res id="Tw1" tr="Tw1:"/>
+		<Res id="Tw2" tr="Tw2:"/>
+		<Res id="Tw3" tr="Tw3:"/>
+		<Res id="Tw4" tr="Tw4:"/>
+		<Res id="U0_V" tr="U0_V:"/>
+		<Res id="Uc" tr="Uc:"/>
+		<Res id="Uo" tr="Uo:"/>
+		<Res id="VAmax" tr="VAmax:"/>
+		<Res id="VAmin" tr="VAmin:"/>
+		<Res id="VELM" tr="VELM:"/>
+		<Res id="VImax" tr="VImax:"/>
+		<Res id="VImin" tr="VImin:"/>
+		<Res id="VMAX" tr="VMAX:"/>
+		<Res id="VMIN" tr="VMIN:"/>
+		<Res id="VRmax" tr="VRmax:"/>
+		<Res id="VRmin" tr="VRmin:"/>
+		<Res id="V_max_V" tr="Maksimalni DC napon (V):"/>
+		<Res id="V_min_V" tr="Minimalni DC napon (V):"/>
+		<Res id="V_nom_V" tr="Nazivni DC napon (V):"/>
+		<Res id="V_phase_rms" tr="Fazni napon, V eff (0 = vod):"/>
+		<Res id="V_pu" tr="V_pu:"/>
+		<Res id="V_ref_kV_peak" tr="V_ref_kV_peak:"/>
+		<Res id="Vdc" tr="DC napon (V, 0 = iz DC izvora):"/>
+		<Res id="Vmax" tr="Vmax:"/>
+		<Res id="Vmin" tr="Vmin:"/>
+		<Res id="Vsmax" tr="Vsmax:"/>
+		<Res id="Vsmin" tr="Vsmin:"/>
+		<Res id="X0" tr="X0:"/>
+		<Res id="X1" tr="X1:"/>
+		<Res id="X2" tr="X2:"/>
+		<Res id="Xd" tr="Xd (r.j.):"/>
+		<Res id="Xdp" tr="X'd (r.j.):"/>
+		<Res id="Xl" tr="Rasipna Xl (r.j.):"/>
+		<Res id="Xn" tr="Xn:"/>
+		<Res id="Xq" tr="Xq (r.j.):"/>
+		<Res id="Xqp" tr="X'q (r.j.):"/>
+		<Res id="aI" tr="Udio konstantne I:"/>
+		<Res id="aP" tr="Udio konstantne P:"/>
+		<Res id="aZ" tr="Udio konstantne Z:"/>
+		<Res id="a_Apm" tr="a, oblik (A/m):"/>
+		<Res id="aaMode" tr="Anti alias filter:"/>
+		<Res id="aaRatio" tr="Granična frekv. / fs:"/>
+		<Res id="afterEnd" tr="Promjena nakon kraja simulacije"/>
+		<Res id="alpha" tr="alpha:"/>
+		<Res id="angle_deg" tr="angle_deg:"/>
+		<Res id="appTitle" tr="TFSim - simulator kvarova na vodu"/>
+		<Res id="arcModel" tr="Model luka:"/>
+		<Res id="arrInstalled" tr="Odvodnik prenapona:"/>
+		<Res id="base_MVA" tr="Baza (MVA):"/>
+		<Res id="beta" tr="beta:"/>
+		<Res id="bits" tr="Bita po uzorku:"/>
+		<Res id="burden_VA" tr="Teret (VA):"/>
+		<Res id="burden_ohm" tr="Teret R (Ohm):"/>
+		<Res id="busType" tr="Tip čvora:"/>
+		<Res id="capacity_MWh" tr="Kapacitet (MWh, 0 = beskonačan):"/>
+		<Res id="clock" tr="Satni broj (0..11):"/>
+		<Res id="clock_ppm" tr="Odstupanje takta (ppm):"/>
+		<Res id="comtradeFailed" tr="Ne mogu pročitati COMTRADE zapis"/>
+		<Res id="control_Ts_us" tr="Korak upravljanja (us):"/>
+		<Res id="core_area_m2" tr="Presjek jezgra (m2):"/>
+		<Res id="ctFormat" tr="COMTRADE format:"/>
+		<Res id="ctModel" tr="Model:"/>
+		<Res id="ctlType" tr="Model:"/>
+		<Res id="ctlUse" tr="U upotrebi:"/>
+		<Res id="ctl_alpha" tr="Propusni opseg strujne petlje (rad/s):"/>
+		<Res id="dcChemistry" tr="Tip baterije:"/>
+		<Res id="dcSource" tr="Izvor:"/>
+		<Res id="degree_pct" tr="degree_pct:"/>
+		<Res id="detuning_pct" tr="detuning_pct:"/>
+		<Res id="dt_us" tr="Vremenski korak (us):"/>
+		<Res id="duration_ms" tr="Trajanje (ms):"/>
+		<Res id="dx_km" tr="Prostorni korak (km):"/>
+		<Res id="dy_pu" tr="dy_pu:"/>
+		<Res id="emptyInfo" tr="Otvorite tfsim konfiguraciju mreže (Fajl &gt; Otvori)"/>
+		<Res id="extinguish_A" tr="extinguish_A:"/>
+		<Res id="f_max_hz" tr="f_max_hz:"/>
+		<Res id="f_min_hz" tr="f_min_hz:"/>
+		<Res id="faultType" tr="Tip kvara:"/>
+		<Res id="fdModel" tr="Parametri voda:"/>
+		<Res id="ff" tr="Unaprijedna veza napona (0..1):"/>
+		<Res id="frequency_hz" tr="Frekvencija (Hz):"/>
+		<Res id="fs_hz" tr="Frekvencija uzorkovanja (Hz):"/>
+		<Res id="fsc_Ls_H" tr="Induktivnost prigušnice u zasićenju (H):"/>
+		<Res id="fsc_R_ohm" tr="R (Ohm):"/>
+		<Res id="fsc_knee_pu" tr="Koljeno prigušnice (pu fluksa):"/>
+		<Res id="fsc_use" tr="U pogonu:"/>
+		<Res id="g0_S" tr="g0_S:"/>
+		<Res id="g_min_S" tr="g_min_S:"/>
+		<Res id="gapUse" tr="Iskrište u pogonu:"/>
+		<Res id="gap_V_kV_peak" tr="gap_V_kV_peak:"/>
+		<Res id="gap_delay_ms" tr="gap_delay_ms:"/>
+		<Res id="grounded" tr="Uzemljeno:"/>
+		<Res id="grpAA" tr="Anti alias filter (Butterworth 4. reda)"/>
+		<Res id="grpAD" tr="A/D konvertor"/>
+		<Res id="grpAcq" tr="Akvizicija (IED)"/>
+		<Res id="grpAcqShared" tr="Akvizicija zajednička za oba IED-a"/>
+		<Res id="grpArr" tr="Odvodnik prenapona"/>
+		<Res id="grpCT" tr="Strujni transformator"/>
+		<Res id="grpCVT" tr="Kapacitivni djelitelj i prigušnica"/>
+		<Res id="grpControl" tr="Upravljanje pretvaračem"/>
+		<Res id="grpCore" tr="Jezgro"/>
+		<Res id="grpDC" tr="DC izvor"/>
+		<Res id="grpExciter" tr="Sistem pobude (AVR)"/>
+		<Res id="grpFD" tr="Frekventna zavisnost"/>
+		<Res id="grpFSC" tr="Kolo za prigušenje feroresonancije"/>
+		<Res id="grpFault" tr="Kvar"/>
+		<Res id="grpFaultArc" tr="Grana luka"/>
+		<Res id="grpFaultR" tr="Otporna grana"/>
+		<Res id="grpFilter" tr="Filter (Ohm)"/>
+		<Res id="grpGap" tr="Premosni iskrište"/>
+		<Res id="grpGen" tr="Generator"/>
+		<Res id="grpGovernor" tr="Turbinski regulator i turbina"/>
+		<Res id="grpIBR" tr="Invertorski izvor"/>
+		<Res id="grpIED" tr="IED"/>
+		<Res id="grpIVT" tr="Induktivni NT"/>
+		<Res id="grpIedShared" tr="Zajedničko za lijevi i desni IED"/>
+		<Res id="grpImp" tr="Impedansa (Ohm)"/>
+		<Res id="grpJA" tr="Histereza (Jiles-Atherton)"/>
+		<Res id="grpLine" tr="Vod"/>
+		<Res id="grpLoad" tr="Potrošač"/>
+		<Res id="grpMOV" tr="MOV"/>
+		<Res id="grpMachine" tr="Model mašine"/>
+		<Res id="grpPSS" tr="Stabilizator (PSS)"/>
+		<Res id="grpParams" tr="Parametri (r.j., s)"/>
+		<Res id="grpPi" tr="Pi ekvivalent"/>
+		<Res id="grpPython" tr="Python"/>
+		<Res id="grpRecord" tr="Zapis"/>
+		<Res id="grpSC" tr="Serijski kondenzator"/>
+		<Res id="grpScenario" tr="Scenarij"/>
+		<Res id="grpSeq0" tr="Nulti redoslijed po km"/>
+		<Res id="grpSeq1" tr="Direktni redoslijed po km"/>
+		<Res id="grpSim" tr="Simulacija"/>
+		<Res id="grpStatorN" tr="Zvjezdište statora"/>
+		<Res id="grpSwitch" tr="Prekidač"/>
+		<Res id="grpSystem" tr="Sistem"/>
+		<Res id="grpVT" tr="Naponski transformator"/>
+		<Res id="grpVecGroup" tr="Grupa spoja"/>
+		<Res id="grpVtCore" tr="Jezgro međutransformatora (feroresonancija)"/>
+		<Res id="grpXfmr" tr="Transformator"/>
+		<Res id="grpXfmrHyst" tr="Histereza jezgra"/>
+		<Res id="grpXfmrN" tr="Zvjezdište transformatora"/>
+		<Res id="grpXfmrSeq0" tr="Nulti redoslijed (0 = kao direktni)"/>
+		<Res id="grpXfmrSeq1" tr="Direktni redoslijed"/>
+		<Res id="grpZIP" tr="Udjeli ZIP modela"/>
+		<Res id="headroom" tr="Rezerva opsega:"/>
+		<Res id="hvWinding" tr="VN namotaj:"/>
+		<Res id="hystModel" tr="Model:"/>
+		<Res id="i0_0_pct" tr="Struja praznog hoda i0, nulti (%):"/>
+		<Res id="i0_pct" tr="Struja praznog hoda i0 (%):"/>
+		<Res id="iFullScale" tr="Maks. A/D opseg, A vršno (0 = auto):"/>
+		<Res id="i_neg_ref_pu" tr="Referenca inverzne struje (r.j.):"/>
+		<Res id="ibrMode" tr="Upravljanje:"/>
+		<Res id="id" tr="Oznaka:"/>
+		<Res id="ignite_kV" tr="ignite_kV:"/>
+		<Res id="inService" tr="U pogonu:"/>
+		<Res id="inputError" tr="Greška u unosu"/>
+		<Res id="ja_alpha" tr="alfa, sprega:"/>
+		<Res id="ja_c" tr="c, reverzibilnost:"/>
+		<Res id="jitter_ns" tr="Jitter takta (ns rms):"/>
+		<Res id="kV_hv" tr="kV_hv:"/>
+		<Res id="kV_ll" tr="kV_ll:"/>
+		<Res id="kV_lv" tr="kV_lv:"/>
+		<Res id="k_Apm" tr="k, pinning (A/m):"/>
+		<Res id="k_frt" tr="Pojačanje reaktivne struje (FRT):"/>
+		<Res id="k_prot" tr="k_prot:"/>
+		<Res id="knee_pu" tr="Koljeno (pu fluksa):"/>
+		<Res id="l0_m" tr="l0_m:"/>
+		<Res id="length_km" tr="length_km:"/>
+		<Res id="lineModel" tr="Model:"/>
+		<Res id="loadModel" tr="Model:"/>
+		<Res id="location_km" tr="Lokacija (km):"/>
+		<Res id="lvWinding" tr="NN namotaj:"/>
+		<Res id="machineModel" tr="Model:"/>
+		<Res id="mp_pu" tr="Statizam P-f (r.j.):"/>
+		<Res id="nSide" tr="Namotaj:"/>
+		<Res id="nType" tr="Uzemljenje:"/>
+		<Res id="n_poles" tr="n_poles:"/>
+		<Res id="neg_seq" tr="Upravljanje inverznim redoslijedom:"/>
+		<Res id="newSimName" tr="Simulacija"/>
+		<Res id="noConfig" tr="Nema konfiguracije"/>
+		<Res id="noConfigInfo" tr="Prvo otvorite konfiguraciju mreže."/>
+		<Res id="noise_lsb" tr="Šum ulaza (LSB rms):"/>
+		<Res id="notInService" tr="Prekidač elementa koji nije u pogonu"/>
+		<Res id="nq_pu" tr="Statizam Q-V (r.j.):"/>
+		<Res id="openF" tr="Otvori konfiguraciju mreže"/>
+		<Res id="openFailed" tr="Ne mogu otvoriti konfiguraciju"/>
+		<Res id="openTT" tr="Otvori tfsim konfiguraciju mreže (XML)"/>
+		<Res id="outDir" tr="Izlazni folder:"/>
+		<Res id="outDirTT" tr="COMTRADE zapisi se snimaju ovdje"/>
+		<Res id="ownAcq" tr="Postavke (zajedničke: vidi Opće):"/>
+		<Res id="path_length_m" tr="Magnetni put (m):"/>
+		<Res id="peArrester" tr="Odvodnik prenapona"/>
+		<Res id="peCT" tr="Strujni transformator"/>
+		<Res id="peDC" tr="DC izvor"/>
+		<Res id="peExciter" tr="Sistem pobude (AVR)"/>
+		<Res id="peFault" tr="Kvar"/>
+		<Res id="peGeneral" tr="Opće postavke"/>
+		<Res id="peGenerator" tr="Generator"/>
+		<Res id="peGovernor" tr="Turbinski regulator i turbina"/>
+		<Res id="peIBR" tr="Invertorski izvor"/>
+		<Res id="peIED" tr="IED (zaštitni relej, registrator)"/>
+		<Res id="peLine" tr="Vod"/>
+		<Res id="peLoad" tr="Potrošač"/>
+		<Res id="pePSS" tr="Stabilizator elektroenergetskog sistema (PSS)"/>
+		<Res id="peSC" tr="Serijska kompenzacija"/>
+		<Res id="peSwitch" tr="Prekidač"/>
+		<Res id="peTransformer" tr="Transformator"/>
+		<Res id="peVT" tr="Naponski transformator"/>
+		<Res id="period_s" tr="period_s:"/>
+		<Res id="pfDone" tr="Tokovi snaga"/>
+		<Res id="piModel" tr="Priključak na sabirnice:"/>
+		<Res id="pll_hz" tr="Propusni opseg PLL (Hz):"/>
+		<Res id="position_km" tr="position_km:"/>
+		<Res id="primary_A" tr="Primar (A):"/>
+		<Res id="pyExe" tr="Python:"/>
+		<Res id="pyExeTT" tr="Python interpreter sa numpy i scipy"/>
+		<Res id="pySrc" tr="tfsim src:"/>
+		<Res id="pySrcTT" tr="Folder sa tfsim paketom (PYTHONPATH). Prazno ako je tfsim instaliran."/>
+		<Res id="qNL" tr="qNL:"/>
+		<Res id="q_exp" tr="Eksponent zasićenja:"/>
+		<Res id="r" tr="r:"/>
+		<Res id="r0_ohm_m" tr="r0_ohm_m:"/>
+		<Res id="ready" tr="Spremno"/>
+		<Res id="recovery_kV_ms" tr="recovery_kV_ms:"/>
+		<Res id="reignite_kV" tr="reignite_kV:"/>
+		<Res id="reinsert_ms" tr="reinsert_ms:"/>
+		<Res id="remanence_pu" tr="Remanencija (pu od Bsat):"/>
+		<Res id="residual_B_T" tr="Remanentna indukcija a b c (T):"/>
+		<Res id="rho_earth" tr="rho_earth:"/>
+		<Res id="sat" tr="Zasićenje:"/>
+		<Res id="saveAsF" tr="Snimi konfiguraciju mreže"/>
+		<Res id="saveFailed" tr="Ne mogu snimiti konfiguraciju"/>
+		<Res id="saved" tr="Snimljeno"/>
+		<Res id="scInstalled" tr="Serijski kondenzator:"/>
+		<Res id="secondary_A" tr="Sekundar (A):"/>
+		<Res id="share" tr="share:"/>
+		<Res id="side" tr="Strana:"/>
+		<Res id="soc_min_pct" tr="Minimalno stanje napunjenosti (%):"/>
+		<Res id="soc_pct" tr="Stanje napunjenosti (%):"/>
+		<Res id="solveFailed" tr="tfsim nije uspio"/>
+		<Res id="solveProgressTT" tr="Napredak tfsim proračuna"/>
+		<Res id="solved" tr="Riješeno"/>
+		<Res id="solver" tr="Rješavač:"/>
+		<Res id="solving" tr="Rješavam"/>
+		<Res id="startupSolver" tr="Početni rješavač:"/>
+		<Res id="startupSteps" tr="Početni koraci:"/>
+		<Res id="step_us" tr="Korak integracije (us):"/>
+		<Res id="swCount" tr="Broj promjena:"/>
+		<Res id="swFinal" tr="Konačno stanje:"/>
+		<Res id="swId" tr="Prekidač:"/>
+		<Res id="swInService" tr="U pogonu:"/>
+		<Res id="swInServiceTT" tr='Element ovog prekidača u pogonu (use="true")'/>
+		<Res id="swInitial" tr="Početno stanje:"/>
+		<Res id="swInitialTT" tr="Stanje u t = 0 (dupli klik na prekidač ga mijenja)"/>
+		<Res id="swOwner" tr="Povezuje:"/>
+		<Res id="swTimes" tr="Vremena promjena (ms):"/>
+		<Res id="swTimesTT" tr="Tačna vremena promjene stanja, npr. 20; 80; 120.5"/>
+		<Res id="switch" tr="Prekidač:"/>
+		<Res id="t_start_ms" tr="t_start_ms:"/>
+		<Res id="tau_ff_ms" tr="Filter unaprijedne veze (ms):"/>
+		<Res id="tau_meas_ms" tr="Mjerni filter (ms):"/>
+		<Res id="tau_pq_ms" tr="Filter snage (ms):"/>
+		<Res id="tau_s" tr="tau_s:"/>
+		<Res id="tau_v_ms" tr="Filter napona (ms):"/>
+		<Res id="tfsimXML" tr="tfsim XML mreže"/>
+		<Res id="timeScrollTT" tr="Pomjeri vremenski interval (ili skrolanje sa dva prsta na vremenskoj liniji)"/>
+		<Res id="timelineHelp" tr="klik dodaje, prevlačenje pomjera, desni klik briše; skrolanje i štipanje pomjera i uvećava"/>
+		<Res id="toggleList" tr="Lista promjena:"/>
+		<Res id="toggleListTT" tr="Prekidač i vrijeme u ms, npr. S4 20; S4 80. Na vremenskoj liniji: klik dodaje, prevlačenje pomjera, desni klik briše; skrolanje i štipanje pomjera i uvećava"/>
+		<Res id="transposed" tr="Transponovan:"/>
+		<Res id="tripsAll" tr="Lista promjena:"/>
+		<Res id="tripsAllTT" tr="Sve promjene, npr. S4 20; S4 80 (prekidač i vrijeme u ms)"/>
+		<Res id="u0_V_m" tr="u0_V_m:"/>
+		<Res id="uk0_pct" tr="uk0 (%):"/>
+		<Res id="uk_pct" tr="uk (%):"/>
+		<Res id="vFullScale" tr="Maks. A/D opseg, V vršno (0 = auto):"/>
+		<Res id="v_db" tr="Mrtva zona FRT (r.j.):"/>
+		<Res id="v_el_m_s" tr="v_el_m_s:"/>
+		<Res id="vecGroup" tr="Sprega:"/>
+		<Res id="viewTime" tr="Mreža u t ="/>
+		<Res id="vtModel" tr="Model:"/>
+		<Res id="vtUse" tr="Transformator:"/>
+		<Res id="winding_ohm" tr="R namotaja (Ohm):"/>
+		<Res id="zoomFit" tr="Cijelo"/>
+		<Res id="zoomFitTT" tr="Prikaži cijelu simulaciju"/>
+		<Res id="zoomInTT" tr="Uvećaj: prikaži kraći vremenski interval"/>
+		<Res id="zoomOutTT" tr="Umanji: prikaži duži vremenski interval"/>
+	</Translations>
+</DevRes>

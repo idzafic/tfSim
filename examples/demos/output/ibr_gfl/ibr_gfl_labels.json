@@ -1,0 +1,22 @@
+{
+ "fault_type": "A-G",
+ "location_km": 50.0,
+ "R_ohm": 1.0,
+ "events": [
+  {
+   "t_ms": 20.0,
+   "target": "S4",
+   "state": "closed"
+  },
+  {
+   "t_ms": 100.0,
+   "target": "S4",
+   "state": "open"
+  }
+ ],
+ "solver": "radau5",
+ "dt_us": 10.0,
+ "dx_km": 0.5,
+ "line_km": 200.0,
+ "line_kV": 220.0
+}

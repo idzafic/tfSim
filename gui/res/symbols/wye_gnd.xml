@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Star winding with grounded neutral (YN). -->
+<Symbol name="WyeGrounded" type="NoConnections">
+	<Group name="G0">
+		<Lines lineWidth="1" lineStyle="Solid" lineColor="SysText" fixLineWidth="true">
+			<Line x1="0" y1="0" x2="-4" y2="-4"/>
+			<Line x1="0" y1="0" x2="4" y2="-4"/>
+			<Line x1="0" y1="0" x2="0" y2="6"/>
+			<Line x1="-3" y1="6" x2="3" y2="6"/>
+			<Line x1="-1.5" y1="8" x2="1.5" y2="8"/>
+		</Lines>
+	</Group>
+</Symbol>

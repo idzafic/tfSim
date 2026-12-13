@@ -1,0 +1,51 @@
+{
+ "created": "2026-12-10 19:40:37 +0100",
+ "note": "grounding_check.py: grounding scenarios, last cycle of the time domain against network.faulted_phasors; A-G 4 Ohm at 38 km, dt 20 us",
+ "source": "verification/out/grounding",
+ "git_commit": "e41826fbaad5e2631bcca3a3e8babf661efcb72b",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "grounding_check.json",
+   "bytes": 7555,
+   "sha256": "4bb60e7c88f8bd7531b364835668e2ef00ad2b6a5f4b0dbed0a3b9fc9fcd6036",
+   "source_mtime": "2026-12-10 19:40:26"
+  },
+  {
+   "path": "impedance_grounded.npz",
+   "bytes": 2328219,
+   "sha256": "1f4492a1201e8832661b4977454a62b2f2f8a494cc477bd6a0ac8afda05e9cc8",
+   "source_mtime": "2026-12-10 19:39:44"
+  },
+  {
+   "path": "isolated_delta.npz",
+   "bytes": 2333345,
+   "sha256": "9d193c5f00c210c0e1cf253f67e77ecfe8168bd30a7faeb19762519b81424001",
+   "source_mtime": "2026-12-10 19:39:49"
+  },
+  {
+   "path": "isolated_star.npz",
+   "bytes": 2333345,
+   "sha256": "9d193c5f00c210c0e1cf253f67e77ecfe8168bd30a7faeb19762519b81424001",
+   "source_mtime": "2026-12-10 19:39:55"
+  },
+  {
+   "path": "petersen.npz",
+   "bytes": 10930515,
+   "sha256": "dc987d882e94abbd356697ebcfe2b904fb64fadd7321c6aa938ab054a98ade00",
+   "source_mtime": "2026-12-10 19:40:21"
+  },
+  {
+   "path": "series_compensated.npz",
+   "bytes": 2334802,
+   "sha256": "c06cb736c55d3cd8be642dcafddc9a7e38f7e484c9990cea768eec0cd0c27b49",
+   "source_mtime": "2026-12-10 19:40:26"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "created": "2026-12-10 19:35:48 +0100",
+ "note": "om_network.py, 6 kV generators with YNd5 transformers, settle 0.2 s, dx 2 km",
+ "source": "verification/out/om",
+ "git_commit": "6d7cd7398ab468ff722ae06e8e3b6fe1a0cefa12",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "TFSimCheck.log",
+   "bytes": 164,
+   "sha256": "5a85889a51668a4914b30b01757a9f0dd6aa37c67b5ee8ba869f384a5451b06a",
+   "source_mtime": "2026-12-10 18:47:51"
+  },
+  {
+   "path": "TFSimCheck.mo",
+   "bytes": 9253,
+   "sha256": "c119f5a5bf409661945db3a7a08a8d2a452afbe6fc8a4d2092f86f86891fe0f0",
+   "source_mtime": "2026-12-10 18:48:10"
+  },
+  {
+   "path": "TFSimCheck_init.xml",
+   "bytes": 896906,
+   "sha256": "3377ba32d62c62f1cc46f437e5276a4df539322c212ff93bd71b62227b9fcca0",
+   "source_mtime": "2026-12-10 18:44:49"
+  },
+  {
+   "path": "TFSimCheck_res.csv.gz",
+   "bytes": 1663886,
+   "sha256": "8684ed45e4c32b88e43c585c50df4a847da15b3b400f9dfdfacd976056e331be",
+   "source_mtime": "2026-12-10 18:47:51"
+  },
+  {
+   "path": "om_compare.npz",
+   "bytes": 2215291,
+   "sha256": "b7c4ebb974bc23951288f20fefdd9dc9b9e3dd9361e622bef894fd60fe60a6f3",
+   "source_mtime": "2026-12-10 18:48:10"
+  },
+  {
+   "path": "run.mos",
+   "bytes": 257,
+   "sha256": "248e1ac24cfef3180d75f12c465fb44bf26a73ba94f4ebb4a115ec196bec83df",
+   "source_mtime": "2026-12-10 18:48:10"
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+[
+ {
+  "tool": "tfsim",
+  "method": "GL4",
+  "dt_us": 2.5,
+  "err_fault": 0.12884610458562432,
+  "err_term": 0.00011391795179163143,
+  "wall_s": 0.48162198066711426,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "GL4+6 Radau steps",
+  "dt_us": 2.5,
+  "err_fault": 4.0875651056138394e-05,
+  "err_term": 0.00011200549000088145,
+  "wall_s": 0.4845743179321289,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "GL2",
+  "dt_us": 2.5,
+  "err_fault": 0.24151352992705055,
+  "err_term": 0.00013592350225908126,
+  "wall_s": 0.21020007133483887,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "RADAU5",
+  "dt_us": 2.5,
+  "err_fault": 1.6665121789962217e-05,
+  "err_term": 6.59118828427441e-05,
+  "wall_s": 0.6291050910949707,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIC4",
+  "dt_us": 2.5,
+  "err_fault": 3.2959853485213216e-05,
+  "err_term": 8.159446144896055e-05,
+  "wall_s": 0.6100988388061523,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIC6",
+  "dt_us": 2.5,
+  "err_fault": 1.1686748166899747e-05,
+  "err_term": 5.762353106307903e-05,
+  "wall_s": 0.7406010627746582,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "LIIIA6",
+  "dt_us": 2.5,
+  "err_fault": 0.08092662266436822,
+  "err_term": 7.884529846887893e-05,
+  "wall_s": 0.7317380905151367,
+  "ok": true
+ },
+ {
+  "tool": "tfsim",
+  "method": "GL6+6 Radau steps",
+  "dt_us": 2.5,
+  "err_fault": 1.47663873707529e-05,
+  "err_term": 7.637632677909276e-05,
+  "wall_s": 0.5885272026062012,
+  "ok": true
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "dassl",
+  "dt_us": null,
+  "tol": 1e-06,
+  "wall_s": 32.11817288398743,
+  "ok": true,
+  "err_fault": 3.2136816690221105e-07,
+  "err_term": 0.00040533367815077405
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "dassl",
+  "dt_us": null,
+  "tol": 1e-08,
+  "wall_s": 61.01099610328674,
+  "ok": true,
+  "err_fault": 1.9739492428823002e-09,
+  "err_term": 4.89103672737591e-06
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "ida",
+  "dt_us": null,
+  "tol": 1e-06,
+  "wall_s": 7.799644947052002,
+  "ok": true,
+  "err_fault": 3.1910525681622684e-07,
+  "err_term": 0.00036935697835721755
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "expl_euler",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 1.8290259838104248,
+  "ok": false,
+  "msg": "    | warning | Integrator attempt to handle a problem with a called assert. LOG_ASSERT        | debug   | division leads to inf or nan at time 0.000140625, (a=2.75296e+300) / (b=3.125e-09), where divisor b is: wn[1] * C LOG_STDOUT        | info    | model terminate | Simulation terminated by an assert at time: 0.000140625 \",     timeFrontend = 0.012177416,     timeBackend = 0.13812925,     timeSimCode = 0.029666416999999938,     timeTemplates = 0.050836041000000005,     timeCompile = 1.356048584,     timeSimulation = 0.018259583000000003,     timeTotal = 1.605423209 end SimulationResult; \"\"  "
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "rungekutta",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 1.8324618339538574,
+  "ok": false,
+  "msg": "     | warning | Integrator attempt to handle a problem with a called assert. LOG_ASSERT        | debug   | division leads to inf or nan at time 3.8125e-05, (a=6.46669e+301) / (b=3.125e-09), where divisor b is: wn[1] * C LOG_STDOUT        | info    | model terminate | Simulation terminated by an assert at time: 3.8125e-05 \",     timeFrontend = 0.012774541,     timeBackend = 0.149267208,     timeSimCode = 0.030648250000000002,     timeTemplates = 0.051216250000000005,     timeCompile = 1.352609293,     timeSimulation = 0.017478333000000002,     timeTotal = 1.614345084 end SimulationResult; \"\"  "
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "trapezoid",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 2.6122288703918457,
+  "ok": true,
+  "err_fault": 0.24130248946444888,
+  "err_term": 0.0001359332134887337
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "impl_euler",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 2.47416615486145,
+  "ok": true,
+  "err_fault": 0.00021329762069437468,
+  "err_term": 0.0007861065429717187
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "gauss2",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 17.590293169021606,
+  "ok": true,
+  "err_fault": 0.12847630812212865,
+  "err_term": 0.0009925036916347246
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "gauss3",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 28.762723684310913,
+  "ok": true,
+  "err_fault": 0.08045262445673683,
+  "err_term": 7.91092158983141e-05
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "radauIIA3",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 28.181350231170654,
+  "ok": true,
+  "err_fault": 1.6666801136070575e-05,
+  "err_term": 6.591995460825711e-05
+ },
+ {
+  "tool": "OpenModelica",
+  "method": "lobattoIIIC3",
+  "dt_us": 2.5,
+  "tol": 1e-06,
+  "wall_s": 28.764183044433594,
+  "ok": true,
+  "err_fault": 3.29630761005464e-05,
+  "err_term": 8.160515173538644e-05
+ }
+]

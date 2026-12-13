@@ -1,0 +1,3 @@
+loadFile("E1.mo"); getErrorString();
+res := simulate(E1, stopTime=0.02, numberOfIntervals=8000, tolerance=1e-06, method="gbode", outputFormat="csv", fileNamePrefix="E1_gauss2_1em06_2p5em06", variableFilter="time|energy|v.*", simflags="-gbm=gauss2 -gbctrl=const -initialStepSize=2.5e-06"); getErrorString();
+print(res.messages);

@@ -1,0 +1,23 @@
+{
+ "tfsim_version": "0.2.0",
+ "source_revision": "23ec6f2b5bdb602c4cf24f7e9ad807ff6ae994a2",
+ "python": "3.13.11",
+ "numpy": "2.5.5",
+ "scipy": "1.17.0",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "machine": "arm64",
+ "utc_time": "2026-12-13T05:55:00+00:00",
+ "tool": "tfsim.network.write_record",
+ "scenario_file": "ibr_gfl_14000Hz_24bit_scenario.json",
+ "solver": {
+  "dt_s": 9.999999999999593e-06,
+  "dx_km": 0.5,
+  "n_state": 2439
+ },
+ "dataset": {
+  "fs_hz": 14000.0,
+  "bits": 24,
+  "aa": "causal",
+  "trigger_s": 3.469446951953614e-18
+ }
+}

@@ -1,0 +1,102 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<TFSim version="2">
+  <System frequency_hz="50.0" base_MVA="100.0" />
+
+  
+  <Simulation duration_ms="200" dt_us="2.5" dx_km="0.5" solver="radau5" startup_solver="radau5" startup_steps="6" control_Ts_us="100" />
+
+  
+  <Line id="LINE" kV_ll="220" length_km="200" model="sequence" transposed="true" rho_earth="100">
+    <Sequence1 R="0.035" L="0.00092" G="1.0e-7" C="12.5e-9" />
+    <Sequence0 R="0.280" L="0.00310" G="1.0e-7" C="8.2e-9" />
+    <Conductor phase="A" x="-7" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <Conductor phase="B" x="0" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <Conductor phase="C" x="7" y="15" r_out_mm="15.3" r_in_mm="5.2" R_dc_ohm_per_km="0.059" />
+    <ShieldWire x="-4" y="22" r_out_mm="5.5" R_dc_ohm_per_km="3.5" />
+    <ShieldWire x="4" y="22" r_out_mm="5.5" R_dc_ohm_per_km="3.5" />
+    <FrequencyDependence use="false" f_min_hz="20" f_max_hz="1e5" n_poles="10" />
+  </Line>
+
+  
+  <Generator id="G1" side="left" use="true" kV_ll="6" S_MVA="200" bus_type="SLACK" V_pu="1.0" angle_deg="0">
+    <Impedance R1="0.0036" X1="0.054" R2="0.0036" X2="0.054" R0="0.0018" X0="0.018" />
+    <Neutral grounded="true" Rn="0" Xn="0" />
+    <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="YNd5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5">
+      <Neutral side="hv" Rn="0" Xn="0" />
+    </Transformer>
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Switch id="S2" />
+  </Generator>
+  <Generator id="G2" side="right" use="false" kV_ll="6" S_MVA="200" bus_type="PV" V_pu="1.0" P_MW="-100">
+    <Impedance R1="0.0036" X1="0.054" R2="0.0036" X2="0.054" R0="0.0018" X0="0.018" />
+    <Neutral grounded="true" Rn="0" Xn="0" />
+    <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="YNd5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5">
+      <Neutral side="hv" Rn="0" Xn="0" />
+    </Transformer>
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Switch id="S7" />
+  </Generator>
+
+  
+  
+  <IBR id="I1" side="left" use="false" kV_ll="0.69" S_MVA="50" mode="gfl" P_MW="20" Q_MVar="0" V_pu="1.0">
+    <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
+    <Filter R1="0.000048" X1="0.00143" />
+    <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S1" />
+  </IBR>
+  <IBR id="I2" side="right" use="true" kV_ll="0.69" S_MVA="60" mode="gfl" P_MW="40" Q_MVar="0" V_pu="1.0">
+    <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
+    <Filter R1="0.000048" X1="0.00143" />
+    <Transformer kV_hv="220" kV_lv="0.69" S_MVA="60" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S8" />
+  <Control /></IBR>
+
+  
+  <Load id="L1" side="left" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
+    <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S3" />
+  </Load>
+  <Load id="L2" side="right" use="true" kV_ll="20" P_MW="80" Q_MVar="20" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
+    <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Switch id="S6" />
+  </Load>
+
+  
+  <Fault type="A-G" location_km="38">
+    
+    <Resistor id="S4" use="true" R_ohm="4">
+      <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="0" recovery_kV_per_ms="0" />
+    </Resistor>
+    
+    <Arc id="S5" use="false" model="kizilcay" g0_S="20" g_min_S="1e-4" Ra_ohm="0" tau_s="1e-4" u0_V_per_m="900" r0_ohm_per_m="0.04" l0_m="2.0" alpha="0" v_el_m_per_s="0">
+      <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="20" recovery_kV_per_ms="5" />
+    </Arc>
+  </Fault>
+
+  
+  <Scenario>
+    <Switches S1="closed" S2="closed" S3="closed" S4="open" S5="open" S6="closed" S7="closed" S8="closed" />
+    <Trips>S4 20</Trips>
+  </Scenario>
+
+  <Devices>
+    <SurgeArrester side="left" use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+    <SurgeArrester side="right" use="false" V_ref_kV_peak="450" I_ref_A="10000" alpha="30" />
+    
+    <SeriesCompensation use="true" position_km="0" degree_pct="40" C_uF="0" I_rated_A="1500" k_prot="2.3" V_ref_kV_peak="0" I_ref_A="1500" alpha="25" gap_use="false" gap_V_kV_peak="0" E_max_kJ="1e9" gap_delay_ms="1" R_bypass_ohm="0.05" reinsert_ms="0" />
+    
+    <CurrentTransformer side="left" use="false" primary_A="1200" secondary_A="5" burden_ohm="1" />
+    <CurrentTransformer side="right" use="false" primary_A="1200" secondary_A="5" burden_ohm="1" />
+    <VoltageTransformer side="left" use="false" model="cvt" />
+    <VoltageTransformer side="right" use="false" model="cvt" />
+  </Devices>
+
+  
+  
+  <Acquisition sample_rate_hz="14000" bits_per_sample="24" aa_cutoff_ratio="0.25" aa_mode="causal" format="auto" timing_jitter_rms_ns="0" clock_offset_ppm="0" input_noise_lsb_rms="0" voltage_fullscale_peak_V="0" current_fullscale_peak_A="0" fullscale_headroom="1.2" />
+</TFSim>

@@ -1,0 +1,86 @@
+true
+true
+true
+"Notification: OpenIPSL requested package Complex of version 4.0.0. Complex 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Notification: OpenIPSL requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+"
+true
+""
+record SimulationResult
+    resultFile = "",
+    simulationOptions = "startTime = 0.0, stopTime = 10.0, numberOfIntervals = 10000, tolerance = 1e-8, method = 'dassl', fileNamePrefix = 'SMIB', options = '', outputFormat = 'csv', variableFilter = 'time|gen.Te|gen.ETERM|gen.EFD|gen.SPEED|gen.delta|gen.PMECH|gen.Q|gen.P', cflags = '', simflags = ''",
+    messages = "Failed to build model: SMIB",
+    timeFrontend = 0.0,
+    timeBackend = 0.0,
+    timeSimCode = 0.0,
+    timeTemplates = 0.0,
+    timeCompile = 0.0,
+    timeSimulation = 0.0,
+    timeTotal = 0.0
+end SimulationResult;
+"Notification: OpenIPSL requested package Complex of version 4.0.0. Complex 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Notification: OpenIPSL requested package Modelica of version 4.0.0. Modelica 4.1.0 is used instead which states that it is fully compatible without conversion script needed.
+Warning: The model contains alias variables with redundant start and/or conflicting nominal values. It is recommended to resolve the conflicts, because otherwise the system could be hard to solve. To print the conflicting alias sets and the chosen candidates please use -d=aliasConflicts.
+Warning: The linear system: 
+1 : exc.ECOMP = sqrt(tr.vs.re ^ 2.0 + tr.vs.im ^ 2.0)
+2 : $START.exc.ECOMP = exc.imSimpleLag.y_start
+3 : exc.imSimpleLag.y_start = exc.ECOMP0
+4 : exc.ECOMP0 = exc.ECOMP
+[
+  1.0 , 0.0 , 0.0 , 0.0 ;
+  0.0 , 0.0 , -1.0 , 0.0 ;
+  0.0 , -1.0 , 1.0 , 0.0 ;
+  -1.0 , 1.0 , 0.0 , 0.0
+]
+  *
+[
+  exc.ECOMP ;
+  exc.ECOMP0 ;
+  exc.imSimpleLag.y_start ;
+  $START.exc.ECOMP
+]
+  =
+[
+  sqrt(tr.vs.re ^ 2.0 + tr.vs.im ^ 2.0) ;
+  0.0 ;
+  0.0 ;
+  0.0
+]
+ might be structurally or numerically singular for variable $START.exc.ECOMP since U(4,4) = 0.0. It might be hard to solve. Compilation continues anyway.
+Error: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.
+Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!
+Warning: The linear system: 
+1 : exc.ECOMP = sqrt(tr.vs.re ^ 2.0 + tr.vs.im ^ 2.0)
+2 : $START.exc.ECOMP = exc.imSimpleLag.y_start
+3 : exc.imSimpleLag.y_start = exc.ECOMP0
+4 : exc.ECOMP0 = exc.ECOMP
+[
+  1.0 , 0.0 , 0.0 , 0.0 ;
+  0.0 , 0.0 , -1.0 , 0.0 ;
+  0.0 , -1.0 , 1.0 , 0.0 ;
+  -1.0 , 1.0 , 0.0 , 0.0
+]
+  *
+[
+  exc.ECOMP ;
+  exc.ECOMP0 ;
+  exc.imSimpleLag.y_start ;
+  $START.exc.ECOMP
+]
+  =
+[
+  sqrt(tr.vs.re ^ 2.0 + tr.vs.im ^ 2.0) ;
+  0.0 ;
+  0.0 ;
+  0.0
+]
+ might be structurally or numerically singular for variable $START.exc.ECOMP since U(4,4) = 0.0. It might be hard to solve. Compilation continues anyway.
+Error: Internal error IndexReduction.pantelidesIndexReduction failed! Found empty set of continuous equations. Use -d=bltdump to get more information.
+Error: Internal error Transformation Module PFPlusExt index Reduction Method Pantelides failed!
+Error: A torn linear system has no symbolic jacobian and currently there are no means to solve that numerically. Please compile with the module \"calculateStrongComponentJacobians\" to provide symbolic jacobians for torn linear systems.
+[/var/lib/jenkins/ws/LINUX_BUILDS/tmp.build/openmodelica-1.24.4/OMCompiler/Compiler/SimCode/SimCodeUtil.mo:3537:9-3537:50:writable] Error: Internal error function createOdeSystem failed for component torn linear Equationsystem{{{116:47}, {27:148}, {162:149}},
+{17:46} Size: 1
+[/var/lib/jenkins/ws/LINUX_BUILDS/tmp.build/openmodelica-1.24.4/OMCompiler/Compiler/SimCode/SimCodeUtil.mo:1564:5-1564:72:writable] Error: Internal error SimCodeUtil.createEquationsForSystems failed
+[/var/lib/jenkins/ws/LINUX_BUILDS/tmp.build/openmodelica-1.24.4/OMCompiler/Compiler/SimCode/SimCodeUtil.mo:818:5-818:146:writable] Error: Internal error function createSimCode failed [Transformation from optimised DAE to simulation code structure failed]
+"
+

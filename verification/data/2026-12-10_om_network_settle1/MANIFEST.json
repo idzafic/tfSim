@@ -1,0 +1,51 @@
+{
+ "created": "2026-12-10 19:35:48 +0100",
+ "note": "om_network.py, settle 1 s, window 60 ms, dx 2 km, dassl tol 1e-8 (results quoted in the progress report)",
+ "source": "verification/out/om_settle1",
+ "git_commit": "6d7cd7398ab468ff722ae06e8e3b6fe1a0cefa12",
+ "git_dirty": true,
+ "python": "3.13.11",
+ "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+ "ngspice": [
+  "** ngspice-47 : Circuit level simulation program"
+ ],
+ "openmodelica_image": "openmodelica/openmodelica:v1.24.4-minimal",
+ "files": [
+  {
+   "path": "TFSimCheck.log",
+   "bytes": 164,
+   "sha256": "5a85889a51668a4914b30b01757a9f0dd6aa37c67b5ee8ba869f384a5451b06a",
+   "source_mtime": "2026-12-10 18:59:05"
+  },
+  {
+   "path": "TFSimCheck.mo",
+   "bytes": 9253,
+   "sha256": "11eb419b3ceaad55be76e945a12e09b2d52fa3947ef138c6b8c4562a4e3f3956",
+   "source_mtime": "2026-12-10 19:07:26"
+  },
+  {
+   "path": "TFSimCheck_init.xml",
+   "bytes": 896906,
+   "sha256": "bfe8eba67cc47db3e401aadc4e5b7f54ed3f5cddc8b5d69adff99f5e3919e2e0",
+   "source_mtime": "2026-12-10 18:49:19"
+  },
+  {
+   "path": "TFSimCheck_res.csv.gz",
+   "bytes": 7668540,
+   "sha256": "ff8a2ff7eca6f4b26a431703d731d836c6bb54d6e727ec404228a50b7a0d5094",
+   "source_mtime": "2026-12-10 18:59:05"
+  },
+  {
+   "path": "om_compare.npz",
+   "bytes": 7108346,
+   "sha256": "f79a015e0c55fd4c64f7b156c787415095778bbf3a5bfe8f57fc07156b782b60",
+   "source_mtime": "2026-12-10 19:07:27"
+  },
+  {
+   "path": "run.mos",
+   "bytes": 257,
+   "sha256": "c6e8e25e0594aa65a783dfa9356f6028211ae75fee3cd6c4de26ae5900632ddd",
+   "source_mtime": "2026-12-10 19:07:26"
+  }
+ ]
+}

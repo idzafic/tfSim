@@ -1,0 +1,2 @@
+loadFile("TFSimCheck.mo"); getErrorString();
+simulate(TFSimCheck, startTime=0, stopTime=1.06, numberOfIntervals=53000, tolerance=1e-08, method="dassl", outputFormat="csv", variableFilter="v.1,.*|v.20,.*|iswL.*|iswR.*|ifault|time|vEnd.*"); getErrorString();
