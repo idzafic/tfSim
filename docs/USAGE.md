@@ -17,7 +17,6 @@ Contents:
 * [Reading the output](#reading-the-output)
 * [Running from the sources](#running-from-the-sources)
 * [Extending tfSim](#extending-tfsim)
-* [Building the wheel](#building-the-wheel)
 * [Tests](#tests)
 
 ## Installing the wheel
@@ -359,44 +358,6 @@ The result arrays are plain numpy arrays. Own algorithms (protection functions, 
 estimators, machine learning) are applied to `res.v_left`, `res.i_left` and the other arrays, or to the
 COMTRADE records. The records include the anti-alias filter and the A/D converter, so the algorithm sees what a
 real device would see.
-
-## Building the wheel
-
-The wheel is built with the scripts in `scripts/`. A virtual environment with `build` is created in a build
-folder. The sources are copied there first, so no build files are written into the repository.
-
-macOS and Linux:
-
-```bash
-scripts/build_wheel.sh
-```
-
-Windows:
-
-```bat
-scripts\build_wheel.bat
-```
-
-The folders are chosen with environment variables:
-
-| Variable | Meaning | Default |
-|---|---|---|
-| `BUILD_DIR` | build virtual environment and temporary files | `<repo>/build` |
-| `DIST_DIR` | wheel and source archive | `<repo>/dist` |
-| `PYTHON` | Python used for the build | `python3` (Windows: `python`) |
-| `COPY_TO_WHEELS` | `1` copies the wheel to `wheels/` | `0` |
-
-Example with the build on a RAM disk:
-
-```bash
-BUILD_DIR=/Volumes/RAMDisk/tfSim DIST_DIR=/Volumes/RAMDisk/tfSim/dist COPY_TO_WHEELS=1 scripts/build_wheel.sh
-```
-
-Two files are produced: `tfsim-<version>-py3-none-any.whl` and `tfsim-<version>.tar.gz`. The version is read from
-`src/tfsim/__init__.py`. The description shown by pip and PyPI is `README_wheel.md`. The bundled network files
-in `src/tfsim/data` are included in the wheel.
-
-The wheel is also built directly with `pip wheel . -w dist` or `python -m build`.
 
 ## Tests
 

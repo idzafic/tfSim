@@ -116,8 +116,6 @@ tfsim --help
 python -c "import tfsim; print(tfsim.__version__)"
 ```
 
-Building the wheel is described in [docs/USAGE.md](docs/USAGE.md#building-the-wheel).
-
 ## Quick start
 
 The bundled network is run with one command. It has a 220 kV, 200 km line, two 6 kV generators with step-up
@@ -159,7 +157,7 @@ Each run writes these files:
 
 | Document | Content |
 |---|---|
-| [docs/USAGE.md](docs/USAGE.md) | Detailed instructions: command line, Python API, batch runs, extending the code, plugins, building and installing the wheel, tests |
+| [docs/USAGE.md](docs/USAGE.md) | Detailed instructions: command line, Python API, batch runs, extending the code, plugins, installing the wheel, tests |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | All configuration options: general settings and every element |
 | [docs/GUI.md](docs/GUI.md) | Desktop application tfSimGUI (built on natID): editing, switch toggling, scenarios, plots |
 | [docs/VALIDATION.md](docs/VALIDATION.md) | Verification and validation against OpenModelica, OpenIPSL, DPsim and exact solutions, with tables |
