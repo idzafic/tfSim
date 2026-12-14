@@ -114,10 +114,10 @@ def main():
     rows, save = [], {}
     for dx in a.dx_km:
         t0 = time.time()
-        res = sim.run(trips="S4 20", duration_ms=20 + a.window_ms, dt_us=a.dt_us, solver=a.solver, dx_km=dx, verbose=False)
+        res = sim.run(trips="S7 20", duration_ms=20 + a.window_ms, dt_us=a.dt_us, solver=a.solver, dx_km=dx, verbose=False)
         base = sim.run(trips="", duration_ms=20 + a.window_ms, dt_us=a.dt_us, solver=a.solver, dx_km=dx, verbose=False)
         wall = time.time() - t0
-        scen = sim.scenario(trips="S4 20", duration_ms=20 + a.window_ms)
+        scen = sim.scenario(trips="S7 20", duration_ms=20 + a.window_ms)
         fn = N.ScenarioNetwork(sim.cfg, scen, dx).fault_node
         k0 = int(round(0.020 / (a.dt_us * 1e-6)))
         tt = res.t[k0:] - res.t[k0]

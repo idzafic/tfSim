@@ -113,8 +113,8 @@ def main(argv=None):
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     a = ap.parse_args(argv)
     sim = api.Simulator(a.config)
-    scen = sim.scenario(fault=a.fault, x_km=a.x_km, rf=a.rf, trips="S4 20", duration_ms=a.window_ms)
-    res = sim.run(fault=a.fault, x_km=a.x_km, rf=a.rf, trips="S4 20", duration_ms=a.window_ms, dt_us=a.dt_us,
+    scen = sim.scenario(fault=a.fault, x_km=a.x_km, rf=a.rf, trips="S7 20", duration_ms=a.window_ms)
+    res = sim.run(fault=a.fault, x_km=a.x_km, rf=a.rf, trips="S7 20", duration_ms=a.window_ms, dt_us=a.dt_us,
                   solver=a.solver, dx_km=a.dx_km)
     pf = res.power_flow
     base = sim.run(fault=a.fault, x_km=a.x_km, rf=a.rf, trips="", duration_ms=a.window_ms, dt_us=a.dt_us,

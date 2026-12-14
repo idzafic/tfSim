@@ -12,7 +12,7 @@ DT, DX = 1e-5, 1.0
 def scen(cfg, dur=60.0, events=None):
     sc = N.default_scenario(cfg)
     sc["duration_ms"] = dur
-    sc["events"] = events if events is not None else [{"t_ms": 10.0, "target": "S4", "state": "closed"}]
+    sc["events"] = events if events is not None else [{"t_ms": 10.0, "target": "S7", "state": "closed"}]
     return sc
 
 
@@ -36,11 +36,11 @@ def test_default_scenario_has_S1_to_S8_and_device_ids(cfg):
 
 
 def test_event_by_identifier_equals_event_by_path(cfg):
-    a = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "S4", "state": "closed"}]))
+    a = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "S7", "state": "closed"}]))
     b = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "fault.resistor", "state": "closed"}]))
     assert np.array_equal(a["abc"], b["abc"])
-    c = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "S4", "state": "closed"}, {"t_ms": 20.0, "target": "S2", "state": "open"}]))
-    d = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "S4", "state": "closed"}, {"t_ms": 20.0, "target": "left.gen", "state": "open"}]))
+    c = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "S7", "state": "closed"}, {"t_ms": 20.0, "target": "S2", "state": "open"}]))
+    d = run(cfg, scen(cfg, 30.0, [{"t_ms": 10.0, "target": "S7", "state": "closed"}, {"t_ms": 20.0, "target": "left.gen", "state": "open"}]))
     assert np.array_equal(c["abc"], d["abc"])
     assert not np.array_equal(a["abc"], c["abc"])
 
@@ -73,7 +73,7 @@ def test_generator_saturation_function_hits_both_points():
 
 
 def test_dynamic_generator_is_stationary_and_matches_constant_emf(cfg):
-    sc = scen(cfg, 40.0, [{"t_ms": 10.0, "target": "S4", "state": "open"}])
+    sc = scen(cfg, 40.0, [{"t_ms": 10.0, "target": "S7", "state": "open"}])
     sc["fault"]["resistor"]["closed"] = False
     for side in ("left", "right"):
         feeder(sc, side, "gen")["gen"] = {"dynamic": True, "governor": {"use": True}, "pss": {"use": True}}
@@ -91,7 +91,7 @@ def test_dynamic_generator_is_stationary_and_matches_constant_emf(cfg):
 
 
 def test_avr_and_swing_respond_to_a_fault_and_regulator_limits_hold(cfg):
-    sc = scen(cfg, 200.0, [{"t_ms": 10.0, "target": "S4", "state": "closed"}, {"t_ms": 110.0, "target": "S4", "state": "open"}])
+    sc = scen(cfg, 200.0, [{"t_ms": 10.0, "target": "S7", "state": "closed"}, {"t_ms": 110.0, "target": "S7", "state": "open"}])
     feeder(sc, "left", "gen")["gen"] = {"dynamic": True}
     r = run(cfg, sc)
     c = r["ctl"]["left.gen"]
@@ -107,7 +107,7 @@ def test_avr_and_swing_respond_to_a_fault_and_regulator_limits_hold(cfg):
 
 
 def test_governor_and_pss_change_the_response(cfg):
-    ev = [{"t_ms": 10.0, "target": "S4", "state": "closed"}, {"t_ms": 60.0, "target": "S4", "state": "open"}]
+    ev = [{"t_ms": 10.0, "target": "S7", "state": "closed"}, {"t_ms": 60.0, "target": "S7", "state": "open"}]
     base = feeder(scen(cfg), "left", "gen")
     out = {}
     for tag, extra in (("plain", {}), ("gov", {"governor": {"use": True, "Tg": 0.05}}), ("pss", {"pss": {"use": True}})):
@@ -131,7 +131,7 @@ def ibr_scen(cfg, dur=60.0, events=None, P=40.0, Q=5.0, mode="gfl"):
 
 
 def test_ibr_prefault_injects_the_specified_power_at_the_bus(cfg):
-    sc = ibr_scen(cfg, events=[{"t_ms": 10.0, "target": "S4", "state": "open"}])
+    sc = ibr_scen(cfg, events=[{"t_ms": 10.0, "target": "S7", "state": "open"}])
     sc["fault"]["resistor"]["closed"] = False
     r = run(cfg, sc)
     sol = r["pf"]["sol"]
@@ -153,7 +153,7 @@ def test_gfl_ibr_is_stationary_and_tracks_a_power_step(cfg):
 
 
 def test_gfl_ibr_stationary_without_event(cfg):
-    sc = ibr_scen(cfg, 60.0, [{"t_ms": 10.0, "target": "S4", "state": "open"}])
+    sc = ibr_scen(cfg, 60.0, [{"t_ms": 10.0, "target": "S7", "state": "open"}])
     sc["fault"]["resistor"]["closed"] = False
     c = run(cfg, sc)["ctl"]["left.ibr"]
     assert np.abs(c["id"] - c["id"][0]).max() < 1e-3 * abs(c["id"][0])
@@ -180,7 +180,7 @@ def test_gfm_ibr_is_stationary_and_limits_fault_current(cfg):
     sc["sides"]["left"]["feeders"][2]["use"] = False
     sc["sides"]["right"]["feeders"][0]["use"] = True
     sc2 = copy.deepcopy(sc)
-    sc2["events"] = [{"t_ms": 10.0, "target": "S4", "state": "open"}]
+    sc2["events"] = [{"t_ms": 10.0, "target": "S7", "state": "open"}]
     sc2["fault"]["resistor"]["closed"] = False
     sc2["duration_ms"] = 40.0
     c = run(cfg, sc2)["ctl"]["left.ibr"]
@@ -192,7 +192,7 @@ def test_gfm_ibr_is_stationary_and_limits_fault_current(cfg):
 
 def realistic_ibr_scen(cfg, neg_seq):
     """Converter of 50 MVA with the filter at 0.10 pu and the transformer at 0.06 pu on the converter rating, delta winding on the converter side."""
-    sc = ibr_scen(cfg, 70.0, [{"t_ms": 20.0, "target": "S4", "state": "closed"}], P=40.0, Q=0.0)
+    sc = ibr_scen(cfg, 70.0, [{"t_ms": 20.0, "target": "S7", "state": "closed"}], P=40.0, Q=0.0)
     sc["fault"]["resistor"]["closed"] = False
     f = feeder(sc, "left", "ibr")
     Zb = (cfg["base_kV_ll"] * 1e3) ** 2 / 50e6
@@ -273,7 +273,7 @@ def test_waveforms():
 
 
 def load_wave_scen(cfg, y1, y0=None, dur=60.0):
-    sc = scen(cfg, dur, [{"t_ms": 10.0, "target": "S4", "state": "open"}])
+    sc = scen(cfg, dur, [{"t_ms": 10.0, "target": "S7", "state": "open"}])
     sc["fault"]["resistor"]["closed"] = False
     f = feeder(sc, "left", "load")
     f["use"] = True
@@ -287,7 +287,7 @@ def nominal_Y(f):
 
 
 def test_constant_admittance_equals_the_constant_impedance_zip_load(cfg):
-    sc0 = scen(cfg, 40.0, [{"t_ms": 10.0, "target": "S4", "state": "open"}])
+    sc0 = scen(cfg, 40.0, [{"t_ms": 10.0, "target": "S7", "state": "open"}])
     sc0["fault"]["resistor"]["closed"] = False
     feeder(sc0, "left", "load")["use"] = True
     Y = nominal_Y(feeder(sc0, "left", "load"))
@@ -336,7 +336,7 @@ def test_capacitive_admittance_and_unequal_Y2_are_rejected(cfg):
 
 
 def test_zip_constant_power_load_increases_its_admittance_during_a_dip(cfg):
-    sc = scen(cfg, 60.0, [{"t_ms": 10.0, "target": "S4", "state": "closed"}])
+    sc = scen(cfg, 60.0, [{"t_ms": 10.0, "target": "S7", "state": "closed"}])
     f = feeder(sc, "left", "load"); f["use"] = True
     f["load_model"] = {"mode": "zip", "aZ": 0.0, "aI": 0.0, "aP": 1.0, "update_ms": 1.0, "tau_ms": 3.0}
     r = run(cfg, sc)

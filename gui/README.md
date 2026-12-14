@@ -43,10 +43,10 @@ are rewritten.
 
 ### The default network (New simulation)
 
-* G1 and G2 are connected (S2 and S7 closed). Both are SLACK sources with their own voltage and angle:
+* G1 and G2 are connected (S2 and S5 closed). Both are SLACK sources with their own voltage and angle:
   G1 at 1.0 pu and 0°, G2 at 1.0 pu and −10°.
-* Loads L1 and L2 are connected (S3 and S6 closed).
-* The IBRs (S1, S8) and both fault switches (S4 resistor, S5 arc) are open, and there are no trips yet.
+* Loads L1 and L2 are connected (S3 and S4 closed).
+* The IBRs (S1, S6) and both fault switches (S7 resistor, S8 arc) are open, and there are no trips yet.
 
 ## Editing the network
 
@@ -75,7 +75,7 @@ it in the IBR properties under DC.
   and its trips are dropped. *In use* remains only for the AVR, PSS, governor and the transformer core
   hysteresis. The series capacitor, the surge arresters, the pi sections and the line frequency dependence are
   model choices (none / installed, and so on).
-  A switch has the same checkbox, which acts on the element it connects. For S4 and S5 that is the fault
+  A switch has the same checkbox, which acts on the element it connects. For S7 and S8 that is the fault
   resistor or arc branch.
 * **Click on empty space** for the general settings: solver and start-up solver, **Duration (ms)**, time
   step, space step, fault type and location, the fault resistance, acquisition (sample rate, bits, format),
@@ -121,10 +121,10 @@ a time in ms. At that time the switch changes state: closed becomes open, and op
 
 | Switch | Element | Switch | Element |
 |---|---|---|---|
-| S1 | IBR left (I1) | S5 | fault arc branch |
-| S2 | generator left (G1) | S6 | load right (L2) |
-| S3 | load left (L1) | S7 | generator right (G2) |
-| S4 | fault resistor branch | S8 | IBR right (I2) |
+| S1 | IBR left (I1), XFMR1 | S4 | load right (L2), XFMR4 |
+| S2 | generator left (G1), XFMR2 | S5 | generator right (G2), XFMR5 |
+| S3 | load left (L1), XFMR3 | S6 | IBR right (I2), XFMR6 |
+| S7 | fault resistor branch | S8 | fault arc branch |
 
 Steps:
 
@@ -146,16 +146,16 @@ the timeline. Type the times in **Toggle times (ms)**, separated by `;` or `,`:
 20; 80; 120.5
 ```
 
-With S4 initially open, this closes the fault at 20 ms, clears it at 80 ms and closes it again at 120.5 ms.
+With S7 initially open, this closes the fault at 20 ms, clears it at 80 ms and closes it again at 120.5 ms.
 Use this for exact values.
 
 **2. The whole list as text.** The box under the timeline holds every trip of the scenario:
 
 ```
-S4 20; S4 80; S1 40; S5 100; S5 160
+S7 20; S7 80; S1 40; S8 100; S8 160
 ```
 
-`S4 20 80` (one switch, several times) also works. Press Enter to apply.
+`S7 20 80` (one switch, several times) also works. Press Enter to apply.
 
 **3. The timeline, with the mouse.**
 
@@ -200,7 +200,7 @@ If tfsim fails, the app shows the end of its output.
 `examples/` has copies of the tfsim scenarios. Open several at once with ⌘O, or list them on the command line:
 `network.xml` (base network), `petersen.xml`, `series_compensated.xml`, `impedance_grounded.xml`,
 `isolated_delta.xml`, `isolated_star.xml` and `generators_dynamic.xml`. Each one applies an A-G fault at
-20 ms (`S4 20`).
+20 ms (`S7 20`).
 
 ---
 

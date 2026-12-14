@@ -188,7 +188,7 @@ void NetworkModel::build()
                 continue;
             Element es;
             es.kind = Kind::Switch;
-            es.id = _doc.attr(b, "id", k == 0 ? "S4" : "S5");
+            es.id = _doc.attr(b, "id", k == 0 ? "S7" : "S8");
             es.owner = "FAULT";
             es.slot = k;
             _elems.push_back(es);
@@ -555,7 +555,7 @@ static bool parseTogglesText(const std::string& txt, std::vector<Toggle>& out, s
         std::string part = trim(s.substr(b, e == std::string::npos ? std::string::npos : e - b));
         if (!part.empty())
         {
-            //"S4 20" or "S4 20 80 120" (several toggles of one switch)
+            //"S7 20" or "S7 20 80 120" (several toggles of one switch)
             size_t sp = part.find_first_of(" \t");
             if (sp == std::string::npos)
             {

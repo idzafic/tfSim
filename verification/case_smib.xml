@@ -61,7 +61,7 @@
   <Generator id="G2" side="right" use="true" kV_ll="220" S_MVA="5000" bus_type="SLACK" V_pu="1.0" angle_deg="0">
     <Impedance R1="0.5" X1="5.0" R2="0.5" X2="5.0" R0="0.5" X0="5.0" />
     <Neutral grounded="true" Rn="0" Xn="0" />
-    <Switch id="S7" />
+    <Switch id="S5" />
   </Generator>
 
   <!-- Inverter based resources. mode: gfl (grid following) or gfm (grid forming) or a registered control.
@@ -79,7 +79,7 @@
     <Filter R1="0.000048" X1="0.00143" />
     <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
     <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
-    <Switch id="S8" />
+    <Switch id="S6" />
   </IBR>
 
   <!-- Loads. model: admittance (constant, P and Q at V_pu = 1) or square (y0 for T/2, y0 + dy for T/2).
@@ -92,34 +92,34 @@
   <Load id="L2" side="right" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
     <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
     <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
-    <Switch id="S6" />
+    <Switch id="S4" />
   </Load>
 
-  <!-- Fault branch at location_km from the left terminal. S4 closes the resistor, S5 the arc.
+  <!-- Fault branch at location_km from the left terminal. S7 closes the resistor, S8 the arc.
        With both closed the branches are in parallel. type: A-G B-G C-G AB BC CA AB-G BC-G CA-G ABC ABC-G. -->
   <Fault type="A-G" location_km="38" >
     <!-- Each branch conducts when its switch is closed and it is ignited. Hysteresis: ignition above ignite_kV
          (0 = at once), extinction at a current zero after a half cycle below extinguish_A (0 = never),
          re-ignition above reignite_kV + recovery_kV_per_ms * time since extinction (dielectric recovery).
-         Opening S4: interrupt="current_zero" (default) clears each phase at its next current zero, forced after
+         Opening S7: interrupt="current_zero" (default) clears each phase at its next current zero, forced after
          max_wait_ms (default 100); interrupt="instant" chops the current (overvoltage of a few pu on the line). -->
-    <Resistor id="S4" use="true" R_ohm="4">
+    <Resistor id="S7" use="true" R_ohm="4">
       <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="0" recovery_kV_per_ms="0" />
     </Resistor>
     <!-- Arc models: mayr (tau_s, P0_W), cassie (tau_s, U0_V), schwarz (tau_s, alpha, P0_W, beta),
          kizilcay (tau_s, u0_V_per_m, r0_ohm_per_m, l0_m, alpha, v_el_m_per_s). The arc goes out when its conductance
          falls below g_min_S. Ra_ohm is a series resistance (for example the tower footing). -->
-    <Arc id="S5" use="false" model="kizilcay" g0_S="20" g_min_S="1e-4" Ra_ohm="0"
+    <Arc id="S8" use="false" model="kizilcay" g0_S="20" g_min_S="1e-4" Ra_ohm="0"
          tau_s="1e-4" u0_V_per_m="900" r0_ohm_per_m="0.04" l0_m="2.0" alpha="0" v_el_m_per_s="0">
       <Hysteresis ignite_kV="0" extinguish_A="0" reignite_kV="20" recovery_kV_per_ms="5" />
     </Arc>
   </Fault>
 
-  <!-- Scenario. Initial switch states (closed or open) and a toggle list "S1 40; S4 50": each named switch
+  <!-- Scenario. Initial switch states (closed or open) and a toggle list "S1 40; S7 50": each named switch
        changes its state at the given time in ms. These are defaults: the command line and the Python API
        override them. -->
   <Scenario>
-    <Switches S1="closed" S2="closed" S3="closed" S4="open" S5="open" S6="closed" S7="closed" S8="closed" />
+    <Switches S1="closed" S2="closed" S3="closed" S4="closed" S5="closed" S6="closed" S7="open" S8="open" />
     <Trips>G1.Vref+0.05 1000</Trips>
   </Scenario>
 

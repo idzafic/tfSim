@@ -15,7 +15,7 @@ enum class Kind : unsigned char {General = 0, Generator, IBR, Load, Line, Fault,
 struct Element
 {
     Kind kind = Kind::General;
-    std::string id;       //G1, I2, L1, LINE, FAULT, SC, SA_left, IED_left, CT_left, VT_left, S4 ...
+    std::string id;       //G1, I2, L1, LINE, FAULT, SC, SA_left, IED_left, CT_left, VT_left, S7 ...
     std::string side;     //left, right or empty
     std::string owner;    //switch, transformer, DC source, exciter, PSS, governor: id of their source (G1, FAULT ...)
     int slot = 0;         //row on the bus (0 generator, 1 IBR, 2 load)

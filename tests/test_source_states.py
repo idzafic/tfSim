@@ -12,7 +12,7 @@ from tfsim import api
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SIM3 = os.path.join(HERE, "data_sim3.xml")
-SOURCES = {"G1": "S2", "G2": "S7", "I1": "S1", "I2": "S8"}
+SOURCES = {"G1": "S2", "G2": "S5", "I1": "S1", "I2": "S6"}
 
 
 def variant(states, mode="gfl"):

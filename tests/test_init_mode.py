@@ -22,7 +22,7 @@ def _case(tmp_path, devices="", sim_attr=""):
     return api.Simulator(str(p))
 
 
-KW = dict(fault="A-G", x_km=38, rf=4, trips="S4 20", duration_ms=40, dt_us=10, dx_km=2.0)
+KW = dict(fault="A-G", x_km=38, rf=4, trips="S7 20", duration_ms=40, dt_us=10, dx_km=2.0)
 
 
 def test_linear_network_is_rotated_and_equals_full_integration(tmp_path):
@@ -47,7 +47,7 @@ def test_nonlinear_elements_select_the_initial_value_start(tmp_path):
 
 def test_rectifier_fundamental_power_and_prefault_harmonics(tmp_path):
     sim = _case(tmp_path, RECT, 'settle_ms="200"')
-    r = sim.run(**dict(KW, trips="S4 50", duration_ms=60))
+    r = sim.run(**dict(KW, trips="S7 50", duration_ms=60))
     rb = r.raw["rect"].items[0]
     V = r.power_flow["sol"]["V_R"][0]
     S = 1.5 * V * np.conj(rb["I1"])
@@ -64,7 +64,7 @@ def test_interharmonic_emission(tmp_path):
     dev = ('<HarmonicLoad side="left" use="true" I1_A_peak="100" h5="0" h7="0" h11="0" h13="0" ih1_hz="125" ih1="0.2" '
            'ramp_ms="0.01" />')
     sim = _case(tmp_path, dev)
-    r = sim.run(fault="A-G", x_km=38, rf=4, trips="S4 80", duration_ms=80, dt_us=10, dx_km=2.0, settle_ms=0.0)
+    r = sim.run(fault="A-G", x_km=38, rf=4, trips="S7 80", duration_ms=80, dt_us=10, dx_km=2.0, settle_ms=0.0)
     assert r.raw["init_mode"] == "ivp"
     t, i = r.raw["hload_log"]["left"]
     m = t >= 0.0
@@ -78,7 +78,7 @@ def test_terminal_current_excludes_harmonic_source(tmp_path):
     """KCL at the bus: current into the line = feeder currents - current drawn by the harmonic source."""
     dev = '<HarmonicLoad side="left" use="true" I1_A_peak="100" ih1_hz="125" ih1="0.2" ramp_ms="0.01" />'
     sim = _case(tmp_path, dev)
-    r = sim.run(fault="A-G", x_km=38, rf=4, trips="S4 30", duration_ms=30, dt_us=10, dx_km=2.0, settle_ms=0.0)
+    r = sim.run(fault="A-G", x_km=38, rf=4, trips="S7 30", duration_ms=30, dt_us=10, dx_km=2.0, settle_ms=0.0)
     feed = sum(v for k, v in r.feeder_currents.items() if k.startswith("left."))
     t, i = r.raw["hload_log"]["left"]
     ih = np.vstack([np.interp(r.t, t, i[:, k]) for k in range(3)])

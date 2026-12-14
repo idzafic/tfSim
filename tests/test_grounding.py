@@ -12,7 +12,7 @@ SC = os.path.join(os.path.dirname(api.__file__), "data", "scenarios")
 
 def _run(name, ms=300, dt=20):
     sim = api.Simulator(os.path.join(SC, name + ".xml"))
-    r = sim.run(trips="S4 20", duration_ms=ms, dt_us=dt, verbose=False)
+    r = sim.run(trips="S7 20", duration_ms=ms, dt_us=dt, verbose=False)
     late = r.t > r.t[-1] - 0.04
     return sim, r, float(np.max(np.abs(r.fault_current[0][late])))
 

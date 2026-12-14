@@ -278,10 +278,10 @@ def _chain(el, kv_end, kv_bus, w, ident, init_states):
 
 
 # ----------------------------------------------------------------------------
-# trips: "S1 40; S4 50"
+# trips: "S1 40; S7 50"
 # ----------------------------------------------------------------------------
 def parse_trips(text) -> list:
-    """'S1 40; S4 50' -> [('S1', 40.0), ('S4', 50.0)]. Separators ';' or ','. A list of pairs is returned as is."""
+    """'S1 40; S7 50' -> [('S1', 40.0), ('S7', 50.0)]. Separators ';' or ','. A list of pairs is returned as is."""
     if text is None:
         return []
     if not isinstance(text, str):
@@ -489,7 +489,7 @@ def read(path: str) -> dict:
     fa = fe.attrib
     rr = fe.find("Resistor").attrib if fe.find("Resistor") is not None else {"use": "false"}
     ar = fe.find("Arc").attrib if fe.find("Arc") is not None else {"use": "false"}
-    r_id, a_id = rr.get("id", "S4"), ar.get("id", "S5")
+    r_id, a_id = rr.get("id", "S7"), ar.get("id", "S8")
     def hyst(el):
         """Ignition and extinction thresholds: attributes of the branch or of a Hysteresis child."""
         src = dict(el.attrib) if el is not None else {}

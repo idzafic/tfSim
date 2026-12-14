@@ -327,7 +327,7 @@ def main():
         if a.fault:
             xk, rf, t1, t2 = (float(q) for q in a.fault.split(","))
             fault, step_v = (xk, rf / nw["zb"], t1, t2), 0.0
-            trips, t_from = f"S4 {t1 * 1e3}; S4 {t2 * 1e3}", t2 + 0.1
+            trips, t_from = f"S7 {t1 * 1e3}; S7 {t2 * 1e3}", t2 + 0.1
         mo = modelica(nw, V, S1, E2, m, var, Pm0, a.step_t, step_v, fault)
         om, wall_om = run_om(os.path.join(out, "om"), mo, a.duration)
         t0 = time.time()

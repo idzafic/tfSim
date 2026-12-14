@@ -297,7 +297,7 @@ public:
             return;
         }
         NetworkModel& m = cv->getModel();
-        //toggles on switches of elements that are not in service (for example S5 with the arc branch off)
+        //toggles on switches of elements that are not in service (for example S8 with the arc branch off)
         auto bad = m.unusableToggledSwitches();
         if (!bad.empty())
         {

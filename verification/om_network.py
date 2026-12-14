@@ -135,8 +135,8 @@ def main(argv=None):
     a.out = os.path.abspath(a.out)
     cfgpath = a.config or os.path.join(HERE, "case_om_6kV.xml")
     sim = api.Simulator(cfgpath)
-    scen = sim.scenario(fault="A-G", x_km=a.x_km, rf=a.rf, trips="S4 20", duration_ms=a.window_ms)
-    res = sim.run(fault="A-G", x_km=a.x_km, rf=a.rf, trips="S4 20", duration_ms=a.window_ms, dt_us=a.dt_us,
+    scen = sim.scenario(fault="A-G", x_km=a.x_km, rf=a.rf, trips="S7 20", duration_ms=a.window_ms)
+    res = sim.run(fault="A-G", x_km=a.x_km, rf=a.rf, trips="S7 20", duration_ms=a.window_ms, dt_us=a.dt_us,
                   dx_km=a.dx_km, solver=a.solver)
     os.makedirs(a.out, exist_ok=True)
     mo, nf = modelica(sim, res.power_flow, scen, a.settle, a.dx_km)

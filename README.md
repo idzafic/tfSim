@@ -7,7 +7,7 @@ fault location, protection and monitoring in smart grids.
 
 ![Two terminal network of tfSim](docs/images/network_scheme.png)
 
-*Figure 1. The two terminal network of tfSim. Generators G1 and G2 with AVR, governor and PSS, IBRs I1 and I2 with grid forming (GFM) or grid following (GFL) control and loads L1 and L2 are connected at both line terminals through transformers, pi sections and switches S1 to S8. The line can be series compensated and is protected by surge arresters. The fault at x is applied by S4 (resistor) and S5 (arc). CTs, CVTs and an IED at each terminal write the COMTRADE records. The records are read for analysis or published as IEC 61850 9 2 sampled values.*
+*Figure 1. The two terminal network of tfSim. Generators G1 and G2 with AVR, governor and PSS, IBRs I1 and I2 with grid forming (GFM) or grid following (GFL) control and loads L1 and L2 are connected at both line terminals through the transformers XFMR1 to XFMR6, pi sections and the switches S1 to S6, so each transformer has the index of its switch. The loads are ZIP, Y(t), rectifier or harmonic sources. The line can be series compensated and is protected by surge arresters. The fault at x is applied by S7 (resistor) and S8 (arc). CTs, CVTs and an IED at each terminal write the COMTRADE records. The records are read for analysis or published as IEC 61850 9 2 sampled values.*
 
 ## Why tfSim
 
@@ -48,7 +48,7 @@ Both long and short lines are simulated.
 | Synchronous generators | GENROU (PSS/E), sixth and fourth order models, classical model. Exciters SEXS, IEEET1/DC1A, AC1A, ST1A. Stabilizers PSS1A, PSS2B. Governors TGOV1, IEEEG1, HYGOV, GAST. |
 | IBR | Grid-following (PLL, current control, current limit, reactive current support, optional dual sequence control) and grid-forming (droop, virtual resistance current limiter). A virtual synchronous machine is added as a plugin. DC side: battery with state of charge, DC generator or PV. |
 | Loads | Constant admittance, ZIP, square wave (time varying), six pulse rectifier, harmonic and interharmonic current sources. |
-| Fault | Resistor branch (switch S4) and arc branch (switch S5). Arc models Mayr, Cassie, Schwarz and Kizilcay with ignition, extinction and re-ignition. Interruption at current zero. All fault types from A-G to ABC-G. |
+| Fault | Resistor branch (switch S7) and arc branch (switch S8). Arc models Mayr, Cassie, Schwarz and Kizilcay with ignition, extinction and re-ignition. Interruption at current zero. All fault types from A-G to ABC-G. |
 | Devices | Series capacitor with MOV and bypass gap. Surge arresters. |
 | Instrument transformers | CT with a Jiles-Atherton core and remanence. Capacitive VT (CVT) and inductive VT with ferroresonance. |
 | Initial state | A power flow with the exact line model gives the steady state. A linear network is started directly in the steady state, so no start-up transient is seen. A network with hysteresis or nonlinear loads is started from the power flow and settled. |
@@ -129,7 +129,7 @@ The fault, the switches and the timing are given on the command line. The values
 defaults.
 
 ```bash
-tfsim run network.xml --fault BC-G --x-km 120 --rf 2 --trips "S4 20; S4 100" --duration-ms 200 --out-dir out --tag case1
+tfsim run network.xml --fault BC-G --x-km 120 --rf 2 --trips "S7 20; S7 100" --duration-ms 200 --out-dir out --tag case1
 ```
 
 The same run in Python:
@@ -138,7 +138,7 @@ The same run in Python:
 import tfsim
 
 sim = tfsim.Simulator("network.xml")
-res = sim.run(fault="BC-G", x_km=120, rf=2, trips="S4 20; S4 100", duration_ms=200)
+res = sim.run(fault="BC-G", x_km=120, rf=2, trips="S7 20; S7 100", duration_ms=200)
 res.v_left, res.i_left, res.v_right, res.i_right    # 3 x n arrays in V and A
 res.save("out", tag="case1")                        # COMTRADE, labels, power flow, waveforms
 ```

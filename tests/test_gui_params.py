@@ -103,7 +103,7 @@ def test_ibr_control_is_used(tmp_path):
     assert ib["Imax_pu"] == 1.1 and ib["pll_hz"] == 15.0 and ib["Vdc"] == 1200.0
     peaks = []
     for s in sims:
-        r = s.run(fault="ABC", x_km=20, rf=0.5, trips="S4 20", duration_ms=60, dt_us=10, dx_km=4)
+        r = s.run(fault="ABC", x_km=20, rf=0.5, trips="S7 20", duration_ms=60, dt_us=10, dx_km=4)
         peaks.append(np.max(np.abs(r.raw["ctl"]["left.I1"]["i_pk"])))
     assert peaks[1] > 1.2 * peaks[0]
     with pytest.raises(ValueError):
@@ -128,7 +128,7 @@ def test_ct_vt_and_ied_per_terminal(tmp_path):
     xml = zp.replace("</Devices>", dev, 1).replace("</TFSim>", '  <Acquisition side="right" sample_rate_hz="4800" bits_per_sample="16"/>\n</TFSim>')
     sim = sim_of(tmp_path, xml)
     assert sim.cfg["acq_sides"]["right"]["fs_hz"] == 4800 and sim.cfg["acq_sides"]["right"]["aa_mode"] == "zerophase"
-    res = sim.run(trips="S4 20", duration_ms=60, dt_us=10, dx_km=4)
+    res = sim.run(trips="S7 20", duration_ms=60, dt_us=10, dx_km=4)
     res.save(str(tmp_path / "o"), tag="c")
     files = sorted(os.listdir(tmp_path / "o"))
     assert "c_14000Hz_24bit_LEFT.cfg" in files and "c_4800Hz_16bit_RIGHT.cfg" in files
@@ -139,7 +139,7 @@ def test_ct_vt_and_ied_per_terminal(tmp_path):
     err_ct = np.max(np.abs(L["data"][3, k] - ideal))
     # without devices the record follows the ideal signal
     sim2 = sim_of(tmp_path, zp, "plain.xml")
-    r2 = sim2.run(trips="S4 20", duration_ms=60, dt_us=10, dx_km=4)
+    r2 = sim2.run(trips="S7 20", duration_ms=60, dt_us=10, dx_km=4)
     r2.save(str(tmp_path / "p"), tag="c")
     P = read_comtrade(str(tmp_path / "p" / "c_14000Hz_24bit_LEFT"))
     err_plain = np.max(np.abs(P["data"][3, k] - np.interp(t[k], r2.t, r2.i_left[0])))

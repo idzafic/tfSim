@@ -183,10 +183,16 @@ protected:
         //bus dot
         gui::Shape::drawRect(gui::Rect(xb - 3, y - 3, xb + 3, y + 3), busWire);
 
-        //switch
+        //switch, and the transformer label XFMRn that carries the index of its switch Sn
+        std::string xfmrLbl = "XFMR";
         for (const Element& s : _model->elements())
             if (s.kind == Kind::Switch && s.owner == e.id)
+            {
                 drawSwitch(s, xSw, y, 0);
+                if (s.id.size() > 1 && s.id[0] == 'S')
+                    xfmrLbl += s.id.substr(1);
+            }
+        textCentered(xfmrLbl, xTr, y - 34, en ? td::ColorID::SysText : td::ColorID::Gray);
 
         //transformer with winding connections (hv towards the bus)
         std::string hv, lv;
@@ -523,7 +529,7 @@ protected:
             }
         }
 
-        //fault: marker, resistor branch (S4) and arc branch (S5)
+        //fault: marker, resistor branch (S7) and arc branch (S8)
         const Element* fe = _model->findElement("FAULT");
         if (fe)
         {

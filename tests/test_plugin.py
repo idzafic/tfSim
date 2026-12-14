@@ -14,7 +14,7 @@ def _vsm_scen(cfg, H):
         if f["kind"] == "ibr":
             f["ibr"].update({"H_s": H, "D_pu": 20.0})
     sc["fault"]["resistor"]["closed"] = False
-    sc["events"] = [{"t_ms": 10.0, "target": "S4", "state": "open"}]
+    sc["events"] = [{"t_ms": 10.0, "target": "S7", "state": "open"}]
     return sc
 
 

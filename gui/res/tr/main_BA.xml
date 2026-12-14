@@ -393,10 +393,10 @@
 		<Res id="timeScrollTT" tr="Pomjeri vremenski interval (ili skrolanje sa dva prsta na vremenskoj liniji)"/>
 		<Res id="timelineHelp" tr="klik dodaje, prevlačenje pomjera, desni klik briše; skrolanje i štipanje pomjera i uvećava"/>
 		<Res id="toggleList" tr="Lista promjena:"/>
-		<Res id="toggleListTT" tr="Prekidač i vrijeme u ms, npr. S4 20; S4 80. Na vremenskoj liniji: klik dodaje, prevlačenje pomjera, desni klik briše; skrolanje i štipanje pomjera i uvećava"/>
+		<Res id="toggleListTT" tr="Prekidač i vrijeme u ms, npr. S7 20; S7 80. Na vremenskoj liniji: klik dodaje, prevlačenje pomjera, desni klik briše; skrolanje i štipanje pomjera i uvećava"/>
 		<Res id="transposed" tr="Transponovan:"/>
 		<Res id="tripsAll" tr="Lista promjena:"/>
-		<Res id="tripsAllTT" tr="Sve promjene, npr. S4 20; S4 80 (prekidač i vrijeme u ms)"/>
+		<Res id="tripsAllTT" tr="Sve promjene, npr. S7 20; S7 80 (prekidač i vrijeme u ms)"/>
 		<Res id="u0_V_m" tr="u0_V_m:"/>
 		<Res id="uk0_pct" tr="uk0 (%):"/>
 		<Res id="uk_pct" tr="uk (%):"/>

@@ -181,7 +181,7 @@ def compare(a, out):
     from tfsim import api
     from scipy.signal import butter, sosfiltfilt
     sim = api.Simulator(a.config)
-    res = sim.run(fault="A-G", x_km=a.x_km, rf=a.rf, trips="S4 20", duration_ms=a.window_ms, dt_us=a.tfsim_dt_us,
+    res = sim.run(fault="A-G", x_km=a.x_km, rf=a.rf, trips="S7 20", duration_ms=a.window_ms, dt_us=a.tfsim_dt_us,
                   dx_km=a.dx_km, solver=a.solver, startup_steps=a.startup_steps)
     d = np.genfromtxt(os.path.join(out, "logs", "dpsim_ag.csv"), delimiter=",", names=True)
     ts = d["time"]

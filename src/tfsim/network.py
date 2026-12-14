@@ -376,16 +376,16 @@ def _pi(with_tp):
     return {"use": with_tp, "R1": 0.175, "L1": 4.6e-3, "C1": 6.25e-8, "R0": 1.4, "L0": 15.5e-3, "C0": 4.1e-8}
 
 
-# Device and switch identifiers of the default schematic. Left terminal: S1 I1, S2 G1, S3 L1. Fault: S4, S5.
-# Right terminal: S6 L2, S7 G2, S8 I2.
+# Device and switch identifiers of the default schematic. Left terminal: S1 I1, S2 G1, S3 L1.
+# Right terminal: S4 L2, S5 G2, S6 I2. Fault: S7 resistor, S8 arc. The transformer XFMRn is in the feeder of Sn.
 DEVICE_IDS = {"left": {"ibr": ("I1", "S1"), "gen": ("G1", "S2"), "load": ("L1", "S3")},
-              "right": {"ibr": ("I2", "S8"), "gen": ("G2", "S7"), "load": ("L2", "S6")}}
+              "right": {"ibr": ("I2", "S6"), "gen": ("G2", "S5"), "load": ("L2", "S4")}}
 
 
 def default_scenario(cfg: dict, with_transformer_pi: bool = True) -> dict:
     """Default scenario: the present two generator network (G1, G2), plus a transformer and a pi equivalent
     between each generator and its terminal. An IBR (I1, I2) and a load (L1, L2) feeder exist on each side with
-    use = false. The fault resistor switch S4 closes at the prefault time. The arc switch S5 is unused."""
+    use = false. The fault resistor switch S7 closes at the prefault time. The arc switch S8 is unused."""
     sides = {}
     for side, key in (("left", "left_gen"), ("right", "right_gen")):
         g = cfg[key]
@@ -406,9 +406,9 @@ def default_scenario(cfg: dict, with_transformer_pi: bool = True) -> dict:
         sides[side] = {"feeders": [gen, ibr, load]}
     return {"duration_ms": 80.0, "control": {"Ts_us": 100.0},
             "fault": {"type": cfg["fault"]["type"], "location_km": cfg["fault"]["location_km"],
-                      "resistor": {"use": True, "R": cfg["fault"]["resistance_ohm"], "closed": False, "id": "S4"},
-                      "arc": {"use": False, "closed": False, "id": "S5"}},
-            "events": [{"t_ms": 20.0, "target": "S4", "state": "closed"}],
+                      "resistor": {"use": True, "R": cfg["fault"]["resistance_ohm"], "closed": False, "id": "S7"},
+                      "arc": {"use": False, "closed": False, "id": "S8"}},
+            "events": [{"t_ms": 20.0, "target": "S7", "state": "closed"}],
             "sides": sides}
 
 

@@ -46,7 +46,7 @@ def test_pss_zero_in_steady_state(name):
 
 
 def test_trip_syntax_setpoints():
-    tr = xmlconfig.parse_trips("S4 20; G1.Vref+0.05 500; G2.Pref-0.1 600; I1.P_MW=30 700")
+    tr = xmlconfig.parse_trips("S7 20; G1.Vref+0.05 500; G2.Pref-0.1 600; I1.P_MW=30 700")
     assert tr[1] == ("G1", 500.0, "Vref_step", 0.05)
     assert tr[2] == ("G2", 600.0, "Pref_step", -0.1)
     assert tr[3] == ("I1", 700.0, "P_MW", 30.0)

@@ -14,10 +14,10 @@ def sim():
 
 
 def test_trip_parser_and_toggles():
-    tr = xmlconfig.parse_trips("Sw1 40; S4 50, s4 90ms")
-    assert tr == [("SW1", 40.0), ("S4", 50.0), ("S4", 90.0)]
-    ev = xmlconfig.trips_to_events([("S1", 40), ("S4", 50), ("S4", 90)], {"S1": True, "S4": False})
-    assert [(e["target"], e["state"]) for e in ev] == [("S1", "open"), ("S4", "closed"), ("S4", "open")]
+    tr = xmlconfig.parse_trips("Sw1 40; S7 50, s7 90ms")
+    assert tr == [("SW1", 40.0), ("S7", 50.0), ("S7", 90.0)]
+    ev = xmlconfig.trips_to_events([("S1", 40), ("S7", 50), ("S7", 90)], {"S1": True, "S7": False})
+    assert [(e["target"], e["state"]) for e in ev] == [("S1", "open"), ("S7", "closed"), ("S7", "open")]
     with pytest.raises(ValueError):
         xmlconfig.trips_to_events([("S9", 1)], {"S1": True})
 
@@ -61,13 +61,13 @@ def test_prefault_is_stationary(sim):
 
 
 def test_runtime_override_and_cli(tmp_path, sim):
-    scen = sim.scenario(fault="bcg", x_km=120, rf=2, trips="S4 20; S4 70", switches="S2=closed")
+    scen = sim.scenario(fault="bcg", x_km=120, rf=2, trips="S7 20; S7 70", switches="S2=closed")
     assert scen["fault"]["type"] == "BC-G" and scen["fault"]["location_km"] == 120
     assert [e["state"] for e in scen["events"]] == ["closed", "open"]
     with pytest.raises(ValueError):
         sim.scenario(x_km=250)
     from tfsim import cli
-    assert cli.main(["run", "--fault", "AG", "--x-km", "50", "--trips", "S4 10", "--duration-ms", "30", "--dt-us", "20",
+    assert cli.main(["run", "--fault", "AG", "--x-km", "50", "--trips", "S7 10", "--duration-ms", "30", "--dt-us", "20",
                      "--out-dir", str(tmp_path), "--no-comtrade"]) == 0
     z = np.load(tmp_path / "tfsim_truth.npz")
     assert np.max(np.abs(z["fault_current"])) > 100.0
@@ -103,7 +103,7 @@ def test_lobatto_generator_reproduces_tables():
 def test_comtrade_formats_both_terminals(tmp_path, sim, fmt, bits):
     """Anti alias filter, A/D and COMTRADE at both terminals; the file read back matches the filtered signal."""
     from tfsim.comtrade_io import read_comtrade
-    res = sim.run(trips="S4 20", duration_ms=40, dt_us=10)
+    res = sim.run(trips="S7 20", duration_ms=40, dt_us=10)
     res.cfg = dict(res.cfg, acq=dict(res.cfg["acq"], bits=bits, aa_mode="zerophase"))  # readback check without group delay
     res.save(str(tmp_path), tag="c", fmt=fmt)
     for side, v, i in (("LEFT", res.v_left, res.i_left), ("RIGHT", res.v_right, res.i_right)):

@@ -35,7 +35,7 @@ def test_saturation_forms():
 def test_interrupt_at_current_zero():
     from tfsim import api
     sim = api.Simulator(SMIB)
-    r = sim.run(fault="ABC-G", x_km=100, rf=1, trips="S4 20; S4 70", duration_ms=110, dt_us=50, t_start_ms=0)
+    r = sim.run(fault="ABC-G", x_km=100, rf=1, trips="S7 20; S7 70", duration_ms=110, dt_us=50, t_start_ms=0)
     log = r.raw["fault_log"]["resistor"]
     ev = [e for t, e in log if e.startswith("interrupt")]
     assert "".join(sorted("".join(x.split()[1] for x in ev))) == "ABC"

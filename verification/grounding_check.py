@@ -28,7 +28,7 @@ def main():
     rows = []
     for name, ms in CASES:
         sim = api.Simulator(os.path.join(SC, name + ".xml"))
-        r = sim.run(trips="S4 20", duration_ms=ms, dt_us=a.dt_us, verbose=False)
+        r = sim.run(trips="S7 20", duration_ms=ms, dt_us=a.dt_us, verbose=False)
         net, pf = r.raw["net"], r.raw["pf"]
         if net.sc:
             print(f"{name}: series capacitor with MOV is nonlinear, steady state comparison skipped")

@@ -16,7 +16,7 @@ def test_arresters_with_transformer_and_pi_are_stable(cfg):
     c = copy.deepcopy(cfg)
     for s in ("left", "right"):
         c["devices"]["arrester"][s].update(use=True, V_ref_kV_peak=260.0)
-    sc = scen(c, 40.0, [{"t_ms": 20.0, "target": "S4", "state": "closed"}])
+    sc = scen(c, 40.0, [{"t_ms": 20.0, "target": "S7", "state": "closed"}])
     r = run(c, sc, t_start_ms=5.0)
     assert np.abs(r["abc"][3:6]).max() < 3e4
     assert np.abs(r["abc"][0:3]).max() < 3.2e5          # the arrester clamps the terminal voltage

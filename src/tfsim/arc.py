@@ -1,6 +1,6 @@
 """Fault branch dynamics: arc models and ignition / extinction hysteresis.
 
-Both fault branches (the resistor behind S4 and the arc behind S5) have a conduction state on top of the switch
+Both fault branches (the resistor behind S7 and the arc behind S8) have a conduction state on top of the switch
 state. A branch conducts only when its switch is closed and the branch is ignited. The hysteresis is the gap
 between the two thresholds:
 

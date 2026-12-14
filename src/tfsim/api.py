@@ -2,7 +2,7 @@
 
     from tfsim import Simulator
     sim = Simulator("network.xml")
-    res = sim.run(fault="AG", x_km=38, rf=5, trips="S4 20; S4 80", solver="radau5", duration_ms=150)
+    res = sim.run(fault="AG", x_km=38, rf=5, trips="S7 20; S7 80", solver="radau5", duration_ms=150)
     res.save("out")                       # COMTRADE records and a NumPy file with the ground truth
 
 Every argument of run() is optional. Missing values come from the XML file.

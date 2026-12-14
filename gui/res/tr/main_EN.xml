@@ -393,10 +393,10 @@
 		<Res id="timeScrollTT" tr="Scroll the time window (also two finger scroll on the timeline)"/>
 		<Res id="timelineHelp" tr="click adds, drag moves, right click deletes; scroll or pinch to pan and zoom"/>
 		<Res id="toggleList" tr="Toggle list:"/>
-		<Res id="toggleListTT" tr="Switch and time in ms, for example S4 20; S4 80. On the timeline: click adds, drag moves, right click deletes; scroll or pinch to pan and zoom"/>
+		<Res id="toggleListTT" tr="Switch and time in ms, for example S7 20; S7 80. On the timeline: click adds, drag moves, right click deletes; scroll or pinch to pan and zoom"/>
 		<Res id="transposed" tr="Transposed:"/>
 		<Res id="tripsAll" tr="Toggle list:"/>
-		<Res id="tripsAllTT" tr="All toggles, for example S4 20; S4 80 (switch and time in ms)"/>
+		<Res id="tripsAllTT" tr="All toggles, for example S7 20; S7 80 (switch and time in ms)"/>
 		<Res id="u0_V_m" tr="u0_V_m:"/>
 		<Res id="uk0_pct" tr="uk0 (%):"/>
 		<Res id="uk_pct" tr="uk (%):"/>
