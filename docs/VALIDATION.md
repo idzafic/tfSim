@@ -1,7 +1,7 @@
 # Verification and validation
 
 tfSim was compared with references that share no code with it. The references are an exact solution of the line,
-OpenModelica, the OpenIPSL library, the EMT simulator DPsim and a phasor solution. All runs are archived in this
+OpenModelica, the OpenIPSL library, the EMT simulators DPsim and ATP-EMTP and a phasor solution. All tfSim runs are archived in this
 repository with checksums, tool versions and the revision of the simulator:
 
 * `verification/data/<date>_<case>/` holds the archived runs (`MANIFEST.json` lists files, sha256 sums and versions).
@@ -16,6 +16,7 @@ repository with checksums, tool versions and the revision of the simulator:
 | [Modelica Standard Library](https://github.com/modelica/ModelicaStandardLibrary) | as installed with OpenModelica 1.24.4 | electrical components of the network models |
 | [OpenIPSL](https://github.com/OpenIPSL/OpenIPSL) | master branch | PSS/E machine, exciter, stabilizer and governor models |
 | [DPsim](https://github.com/sogno-platform/dpsim) | `sogno/dpsim:latest` | independent EMT simulation of the network |
+| ATP-EMTP | constant parameter (Bergeron) line model, step 1 µs | check of the DPsim reference |
 | Numerical inverse Laplace transform | own implementation, `verification/nilt_line.py` | exact solution of the faulted line without a spatial grid |
 | Phasor solution | own implementation, `verification/grounding_check.py` | faulted steady state of the whole network |
 
@@ -138,6 +139,13 @@ They are caused by the different line models (pi sections in phase coordinates a
 modal coordinates). The fundamental components agree in both tools.
 
 Data: `verification/data/2026-12-12_dpsim_ag`. Script: `verification/dpsim_network.py`.
+
+### DPsim against ATP-EMTP
+
+The DPsim reference was checked against ATP-EMTP. In ATP-EMTP the line was modelled with the constant parameter
+(Bergeron) line model. A time step of 1 µs was used. DPsim was run in EMT mode. Two measures were computed. The
+first is the peak deviation relative to the peak fault current. The second is the normalized rms difference. Both
+are below 0.01 %. The DPsim reference used in Table 4 is therefore confirmed by a third tool.
 
 ## 4. Generators and controls against OpenIPSL
 

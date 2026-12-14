@@ -7,7 +7,7 @@ fault location, protection and monitoring in smart grids.
 
 ![Two terminal network of tfSim](docs/images/network_scheme.png)
 
-*Figure 1. The two terminal network of tfSim. Generators G1 and G2, IBRs I1 and I2 and loads L1 and L2 are connected at both line terminals through transformers, pi sections and switches S1 to S8. The fault at x is applied by S4 (resistor) and S5 (arc). CTs, CVTs and an IED at each terminal write the COMTRADE records.*
+*Figure 1. The two terminal network of tfSim. Generators G1 and G2 with AVR, governor and PSS, IBRs I1 and I2 with grid forming (GFM) or grid following (GFL) control and loads L1 and L2 are connected at both line terminals through transformers, pi sections and switches S1 to S8. The line can be series compensated and is protected by surge arresters. The fault at x is applied by S4 (resistor) and S5 (arc). CTs, CVTs and an IED at each terminal write the COMTRADE records. The records are read for analysis or published as IEC 61850 9 2 sampled values.*
 
 ## Why tfSim
 
@@ -160,7 +160,7 @@ Each run writes these files:
 | [docs/USAGE.md](docs/USAGE.md) | Detailed instructions: command line, Python API, batch runs, extending the code, plugins, installing the wheel, tests |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | All configuration options: general settings and every element |
 | [docs/GUI.md](docs/GUI.md) | Desktop application tfSimGUI (built on natID): editing, switch toggling, scenarios, plots |
-| [docs/VALIDATION.md](docs/VALIDATION.md) | Verification and validation against OpenModelica, OpenIPSL, DPsim, ATP-EMTP, and exact solutions, with tables |
+| [docs/VALIDATION.md](docs/VALIDATION.md) | Verification and validation against OpenModelica, OpenIPSL, DPsim, ATP-EMTP and exact solutions, with tables |
 | [examples/README.md](examples/README.md) | Demonstration cases with output files, and the fault record data set |
 | [gui/README.md](gui/README.md) | Building the desktop application from source |
 
@@ -196,6 +196,7 @@ tfSim was verified against independent tools and exact solutions. All data behin
 | Line | Exact solution by the numerical inverse Laplace transform | second order grid convergence, error 1.4e-4 at dx 0.25 km |
 | Network, eight cases | OpenModelica 1.24.4 with an independent Modelica model | terminal currents within 0.15 %, voltages within 3 % (seven of eight cases) |
 | Network | DPsim (open EMT simulator) | prefault below 4e-5, currents within 0.1 % |
+| DPsim reference | ATP-EMTP with the constant parameter (Bergeron) line model, step 1 µs | DPsim in EMT mode within 0.01 % |
 | Generators and controls | OpenIPSL in OpenModelica | Vref step within 0.8 %, three phase fault within 0.5 to 5.3 % |
 | Stiff problems | OpenModelica DASSL, IDA and GBODE | identical results for identical tableaux |
 | Grounding schemes | Phasor solution | 4e-9 to 4e-6 |
