@@ -160,7 +160,7 @@ Each run writes these files:
 | [docs/USAGE.md](docs/USAGE.md) | Detailed instructions: command line, Python API, batch runs, extending the code, plugins, installing the wheel, tests |
 | [docs/CONFIGURATION.md](docs/CONFIGURATION.md) | All configuration options: general settings and every element |
 | [docs/GUI.md](docs/GUI.md) | Desktop application tfSimGUI (built on natID): editing, switch toggling, scenarios, plots |
-| [docs/VALIDATION.md](docs/VALIDATION.md) | Verification and validation against OpenModelica, OpenIPSL, DPsim and exact solutions, with tables |
+| [docs/VALIDATION.md](docs/VALIDATION.md) | Verification and validation against OpenModelica, OpenIPSL, DPsim, ATP-EMTP, and exact solutions, with tables |
 | [examples/README.md](examples/README.md) | Demonstration cases with output files, and the fault record data set |
 | [gui/README.md](gui/README.md) | Building the desktop application from source |
 
