@@ -127,7 +127,14 @@ T = {  # id: (EN, BA)
 "Rfe_ohm": ("Core loss resistance (Ohm):", "Otpor gubitaka u jezgru (Ohm):"), "Cs_nF": ("Series capacitance (nF, 0 = none):", "Serijski kapacitet (nF, 0 = nema):"),
 "Cg_nF": ("Capacitance to ground (nF):", "Kapacitet prema zemlji (nF):"),
 "scInstalled": ("Series capacitor:", "Serijski kondenzator:"), "arrInstalled": ("Surge arrester:", "Odvodnik prenapona:"),
-"piModel": ("Bus connection:", "Priključak na sabirnice:"), "fdModel": ("Line parameters:", "Parametri voda:"),
+"piModel": ("Pi equivalent:", "Pi ekvivalent:"),
+"pePi": ("Pi equivalent", "Pi ekvivalent"),
+"grpPiSeq12": ("Positive and negative sequence (equal)", "Direktni i inverzni redoslijed (jednaki)"),
+"grpPiSeq0": ("Zero sequence", "Nulti redoslijed"),
+"piR1": ("Series R1 = R2 (Ohm):", "Serijski R1 = R2 (Ohm):"), "piX1": ("Series X1 = X2 (Ohm):", "Serijski X1 = X2 (Ohm):"),
+"piB1": ("Total shunt B1 = B2 (\u00b5S):", "Ukupni otočni B1 = B2 (\u00b5S):"),
+"piR0": ("Series R0 (Ohm):", "Serijski R0 (Ohm):"), "piX0": ("Series X0 (Ohm):", "Serijski X0 (Ohm):"),
+"piB0": ("Total shunt B0 (\u00b5S):", "Ukupni otočni B0 (\u00b5S):"), "fdModel": ("Line parameters:", "Parametri voda:"),
 }
 import re
 src = open("src/model/Fields.h").read()

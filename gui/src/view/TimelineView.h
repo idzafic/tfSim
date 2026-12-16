@@ -14,7 +14,9 @@
 #include <gui/Label.h>
 #include <gui/Button.h>
 #include <gui/Slider.h>
+#include <gui/Application.h>
 #include <functional>
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 #include "../model/NetworkModel.h"
@@ -25,7 +27,8 @@ class TimelineCanvas : public gui::Canvas
 public:
     static constexpr double LBLW = 92;   //label column (stays in place while scrolling)
     static constexpr double AXISH = 26;  //time axis
-    static constexpr double LANEH = 22;
+    static constexpr double LANEH = 22; //lane height when the canvas is high enough
+    static constexpr double MINLANEH = 14;
     static constexpr double RMARGIN = 24;
     static constexpr double MINSPAN = 2; //smallest visible window, ms
 protected:
@@ -33,6 +36,7 @@ protected:
     gui::Size _sz{600, 240};
     double _t0 = 0;          //start of the visible window, ms
     double _span = 0;        //visible window, ms (0: whole simulation)
+    double _laneH = LANEH;   //lane height in use: smaller lanes when the canvas is lower than minHeight
     double _tView = 0;       //time whose switch states the network shows
     bool _scrubbing = false; //mouse held on the time scale
     std::function<void(double)> _onViewTime;
@@ -41,12 +45,12 @@ protected:
     bool _dragged = false;
     std::function<void()> _onChanged;
     std::function<void()> _onViewChanged;
-    std::function<void(const std::string&)> _onSwitchPicked;
-    std::function<void(const std::string&)> _onError;
+    std::function<void(const td::String&)> _onSwitchPicked;
+    std::function<void(const td::String&)> _onError;
 
-    std::vector<std::string> lanes() const
+    std::vector<td::String> lanes() const
     {
-        return _model ? _model->switchIds() : std::vector<std::string>();
+        return _model ? _model->switchIds() : std::vector<td::String>();
     }
 
     double tMax() const
@@ -120,7 +124,7 @@ protected:
     {
         if (y < AXISH)
             return -1;
-        int k = (int) ((y - AXISH) / LANEH);
+        int k = (int) ((y - AXISH) / _laneH);
         if (k >= (int) lanes().size())
             return -1;
         return k;
@@ -132,7 +136,7 @@ protected:
         int lane = laneAt(pt.y);
         if (lane < 0 || pt.x < LBLW)
             return -1;
-        std::string sw = lanes()[(size_t) lane];
+        td::String sw = lanes()[(size_t) lane];
         const auto& tg = _model->toggles();
         int best = -1;
         double bestD = 6;
@@ -192,6 +196,10 @@ protected:
             return;
         clampView();
         auto ls = lanes();
+        //every switch keeps a visible bar: the lanes shrink when the splitter leaves less than minHeight
+        _laneH = LANEH;
+        if (!ls.empty() && _sz.height < minHeight(ls.size()))
+            _laneH = std::max(MINLANEH, (_sz.height - AXISH - 6) / ls.size());
         double T = tMax();
         double sp = span();
         double tEnd = _t0 + sp;
@@ -202,13 +210,13 @@ protected:
         double step = p10;
         for (double m : {1.0, 2.0, 5.0, 10.0})
             if (m * p10 >= rawStep) { step = m * p10; break; }
-        double yBottom = AXISH + LANEH * ls.size();
-        char buf[64];
+        double yBottom = AXISH + _laneH * ls.size();
+        td::String buf;
         for (double t = std::ceil(_t0 / step - 1e-9) * step; t <= tEnd + 1e-9; t += step)
         {
             double x = xOf(t);
             gui::Shape::drawLine(gui::Point(x, AXISH - 4), gui::Point(x, yBottom), td::ColorID::LightGray, 1, td::LinePattern::Dot);
-            snprintf(buf, sizeof(buf), "%g", std::round(t / step) * step);
+            buf.format("%g", std::round(t / step) * step);
             gui::Rect r(x - 30, 4, x + 30, AXISH - 4);
             gui::DrawableString::draw(td::String(buf), r, gui::Font::ID::SystemSmallest, td::ColorID::SysText, td::TextAlignment::Center);
         }
@@ -216,13 +224,13 @@ protected:
         const auto& tg = _model->toggles();
         for (size_t k = 0; k < ls.size(); ++k)
         {
-            const std::string& sw = ls[k];
+            const td::String& sw = ls[k];
             const Element* el = _model->findElement(sw);
             bool inS = el ? _model->isInService(*el) : true;
-            double y0 = AXISH + LANEH * k;
-            double yc = y0 + LANEH / 2;
+            double y0 = AXISH + _laneH * k;
+            double yc = y0 + _laneH / 2;
             if (k % 2 == 1)
-                gui::Shape::drawRect(gui::Rect(0, y0, _sz.width, y0 + LANEH), 0.05f, td::ColorID::SysText);
+                gui::Shape::drawRect(gui::Rect(0, y0, _sz.width, y0 + _laneH), 0.05f, td::ColorID::SysText);
 
             //bar segments, clipped to the visible window
             std::vector<double> times;
@@ -232,7 +240,7 @@ protected:
             bool closed = _model->initialClosed(sw);
             double tPrev = 0;
             times.push_back(T);
-            td::ColorID fill = inS ? (el && el->owner == "FAULT" ? td::ColorID::IndianRed : td::ColorID::SeaGreen) : td::ColorID::LightGray;
+            td::ColorID fill = inS ? (el && el->owner.compareConstStr("FAULT") ? (gui::Application::isDarkMode() ? td::ColorID::LightCoral : td::ColorID::DarkRed) : td::ColorID::SeaGreen) : td::ColorID::LightGray;
             for (double t : times)
             {
                 double a = std::max(tPrev, _t0), b = std::min(t, tEnd);
@@ -263,13 +271,13 @@ protected:
             if (lane < 0)
                 continue;
             double x = xOf(tg[i].tMs);
-            double y0 = AXISH + LANEH * lane;
+            double y0 = AXISH + _laneH * lane;
             td::ColorID clr = ((int) i == _selIdx) ? td::ColorID::Blue : td::ColorID::DarkOrange;
-            gui::Shape::drawLine(gui::Point(x, y0 + 1), gui::Point(x, y0 + LANEH - 1), clr, ((int) i == _selIdx) ? 3.0f : 2.0f);
+            gui::Shape::drawLine(gui::Point(x, y0 + 1), gui::Point(x, y0 + _laneH - 1), clr, ((int) i == _selIdx) ? 3.0f : 2.0f);
             if ((int) i == _selIdx)
             {
-                snprintf(buf, sizeof(buf), "%g ms", tg[i].tMs);
-                gui::DrawableString::draw(td::String(buf), gui::Point(x + 4, y0 - 1), gui::Font::ID::SystemSmallestBold, td::ColorID::Blue);
+                buf.format("%g ms", tg[i].tMs);
+                gui::DrawableString::draw(buf, gui::Point(x + 4, y0 - 1), gui::Font::ID::SystemSmallestBold, td::ColorID::Blue);
             }
         }
         //toggles outside the window: small arrows at the edges
@@ -282,7 +290,7 @@ protected:
                     before |= t.tMs < _t0 - 1e-9;
                     after |= t.tMs > tEnd + 1e-9;
                 }
-            double yc = AXISH + LANEH * k + LANEH / 2;
+            double yc = AXISH + _laneH * k + _laneH / 2;
             if (before)
                 gui::DrawableString::draw(td::String("\u25C0"), gui::Rect(xL + 1, yc - 8, xL + 13, yc + 8), gui::Font::ID::SystemSmallest, td::ColorID::DarkOrange, td::TextAlignment::Left);
             if (after)
@@ -296,8 +304,8 @@ protected:
             gui::Shape::drawRect(gui::Rect(xv - 4, AXISH - 7, xv + 4, AXISH - 1), td::ColorID::DodgerBlue, td::ColorID::DodgerBlue, 1);
             if (_scrubbing)
             {
-                snprintf(buf, sizeof(buf), "%g ms", std::round(_tView * 100) / 100);
-                gui::DrawableString::draw(td::String(buf), gui::Point(xv + 5, 2), gui::Font::ID::SystemSmallestBold, td::ColorID::DodgerBlue);
+                buf.format("%g ms", std::round(_tView * 100) / 100);
+                gui::DrawableString::draw(buf, gui::Point(xv + 5, 2), gui::Font::ID::SystemSmallestBold, td::ColorID::DodgerBlue);
             }
         }
         //label column on top (does not scroll)
@@ -307,13 +315,16 @@ protected:
         {
             const Element* el = _model->findElement(ls[k]);
             bool inS = el ? _model->isInService(*el) : true;
-            double y0 = AXISH + LANEH * k;
+            double y0 = AXISH + _laneH * k;
             if (k % 2 == 1)
-                gui::Shape::drawRect(gui::Rect(0, y0, LBLW, y0 + LANEH), 0.05f, td::ColorID::SysText);
-            std::string lbl = ls[k];
+                gui::Shape::drawRect(gui::Rect(0, y0, LBLW, y0 + _laneH), 0.05f, td::ColorID::SysText);
+            td::String lbl = ls[k];
             if (el)
-                lbl += "  " + (el->owner == "FAULT" ? std::string(el->slot == 0 ? "fault R" : "fault arc") : el->owner);
-            gui::DrawableString::draw(td::String(lbl), gui::Point(6, y0 + 3), gui::Font::ID::SystemSmaller, inS ? td::ColorID::SysText : td::ColorID::Gray);
+            {
+                bool fault = el->owner.compareConstStr("FAULT");
+                lbl.format("%s  %s", ls[k].c_str(), fault ? (el->slot == 0 ? "fault R" : "fault arc") : el->owner.c_str());
+            }
+            gui::DrawableString::draw(lbl, gui::Point(6, y0 + 3), gui::Font::ID::SystemSmaller, inS ? td::ColorID::SysText : td::ColorID::Gray);
         }
         gui::Shape::drawLine(gui::Point(LBLW, AXISH), gui::Point(LBLW, yBottom), td::ColorID::Gray, 1);
         //end of the simulation
@@ -360,7 +371,7 @@ protected:
             return;
         }
         double t = snap(tOf(pt.x));
-        std::string sw = lanes()[(size_t) lane];
+        td::String sw = lanes()[(size_t) lane];
         if (!_model->isSwitchUsable(sw))
         {
             if (_onError)
@@ -395,7 +406,7 @@ protected:
         auto tg = _model->toggles();
         if (tg[(size_t) _dragIdx].tMs == t)
             return;
-        std::string sw = tg[(size_t) _dragIdx].sw;
+        td::String sw = tg[(size_t) _dragIdx].sw;
         tg[(size_t) _dragIdx].tMs = t;
         _model->setToggles(tg);   //sorts; find the moved toggle again
         const auto& now = _model->toggles();
@@ -429,7 +440,7 @@ protected:
         if (idx < 0)
             return;
         auto tg = _model->toggles();
-        std::string sw = tg[(size_t) idx].sw;
+        td::String sw = tg[(size_t) idx].sw;
         tg.erase(tg.begin() + idx);
         _model->setToggles(tg);
         _selIdx = -1;
@@ -492,11 +503,12 @@ public:
         viewChanged();
     }
 
-    //smallest height that shows the time scale and all switch lanes
+    //smallest height that shows the time scale and all switch lanes (full lane height)
     static double minHeight(size_t nLanes)
     {
-        return AXISH + LANEH * nLanes + 6;
+        return AXISH + LANEH * nLanes + 10;
     }
+    size_t laneCount() const { return lanes().size(); }
     double visibleStart() const { return _t0; }
     double visibleSpan() const { return span(); }
     void onViewChanged(const std::function<void()>& fn) { _onViewChanged = fn; }
@@ -512,8 +524,8 @@ public:
     }
 
     void onChanged(const std::function<void()>& fn) { _onChanged = fn; }
-    void onSwitchPicked(const std::function<void(const std::string&)>& fn) { _onSwitchPicked = fn; }
-    void onError(const std::function<void(const std::string&)>& fn) { _onError = fn; }
+    void onSwitchPicked(const std::function<void(const td::String&)>& fn) { _onSwitchPicked = fn; }
+    void onError(const std::function<void(const td::String&)>& fn) { _onError = fn; }
 
     void refresh()
     {
@@ -539,18 +551,18 @@ protected:
     gui::LineEdit _edit;
     NetworkModel* _model = nullptr;
     std::function<void()> _onChanged;
-    std::function<void(const std::string&)> _onError;
+    std::function<void(const td::String&)> _onError;
 
     void updateScroll()
     {
-        char lbl[48];
-        snprintf(lbl, sizeof(lbl), "0 - %g ms", _canvas.totalTime());
+        td::String lbl;
+        lbl.format("0 - %g ms", _canvas.totalTime());
         _scroll.setLabel(lbl);
         _scroll.setWindow(_canvas.totalTime(), _canvas.visibleStart(), _canvas.visibleSpan());
-        char buf[96];
-        snprintf(buf, sizeof(buf), "%g - %g ms", std::round(_canvas.visibleStart() * 100) / 100,
-                 std::round((_canvas.visibleStart() + _canvas.visibleSpan()) * 100) / 100);
-        _window.setTitle(td::String(buf));
+        td::String buf;
+        buf.format("%g - %g ms", std::round(_canvas.visibleStart() * 100) / 100,
+                   std::round((_canvas.visibleStart() + _canvas.visibleSpan()) * 100) / 100);
+        _window.setTitle(buf);
     }
 
     //called directly by the scroller on every move: the timeline (and the network time) follow at once
@@ -577,10 +589,10 @@ protected:
     {
         if (pCtrl != &_edit || !_model)
             return false;
-        std::string txt(_edit.getText().c_str());
+        td::String txt = _edit.getText();
         if (txt == _model->tripsText())
             return true;
-        std::string err;
+        td::String err;
         if (!_model->setTripsText(txt, &err))
         {
             if (_onError)
@@ -588,7 +600,7 @@ protected:
             return true;
         }
         _canvas.refresh();
-        _edit.setText(td::String(_model->tripsText()), false);
+        _edit.setText(_model->tripsText(), false);
         if (_onChanged)
             _onChanged();
         return true;
@@ -613,11 +625,11 @@ public:
         _canvas.setSizeLimits(0, gui::Control::Limit::None, (td::UINT2) TimelineCanvas::minHeight(8), gui::Control::Limit::UseAsMin);
         _canvas.onViewChanged([this]() { updateScroll(); });
         setLayout(&_vl);
-        _canvas.onError([this](const std::string& e) { if (_onError) _onError(e); });
+        _canvas.onError([this](const td::String& e) { if (_onError) _onError(e); });
         _canvas.onChanged([this]()
         {
             if (_model)
-                _edit.setText(td::String(_model->tripsText()), false);
+                _edit.setText(_model->tripsText(), false);
             if (_onChanged)
                 _onChanged();
         });
@@ -627,19 +639,27 @@ public:
     {
         _model = model;
         _canvas.setModel(model);
+        setCanvasMinHeight();
         refresh();
+    }
+
+    //the canvas is at least as high as the time scale plus one full lane for each switch (eight in Figure 1)
+    void setCanvasMinHeight()
+    {
+        size_t n = std::max<size_t>(8, _canvas.laneCount());
+        _canvas.setSizeLimits(0, gui::Control::Limit::None, (td::UINT2) std::ceil(TimelineCanvas::minHeight(n)), gui::Control::Limit::UseAsMin);
     }
 
     //call after the model changed elsewhere (properties, double click on a switch)
     void refresh()
     {
         if (_model)
-            _edit.setText(td::String(_model->tripsText()), false);
+            _edit.setText(_model->tripsText(), false);
         _canvas.refresh();
     }
 
     void onChanged(const std::function<void()>& fn) { _onChanged = fn; }
-    void onError(const std::function<void(const std::string&)>& fn) { _onError = fn; }
-    void onSwitchPicked(const std::function<void(const std::string&)>& fn) { _canvas.onSwitchPicked(fn); }
+    void onError(const std::function<void(const td::String&)>& fn) { _onError = fn; }
+    void onSwitchPicked(const std::function<void(const td::String&)>& fn) { _canvas.onSwitchPicked(fn); }
     void onViewTime(const std::function<void(double)>& fn) { _canvas.onViewTime(fn); }
 };

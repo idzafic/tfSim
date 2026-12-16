@@ -10,7 +10,8 @@
 #include <gui/Symbol.h>
 #include <gui/Image.h>
 #include <vector>
-#include <string>
+#include <td/String.h>
+#include <td/MutableString.h>
 #include "MenuBar.h"
 #include "ToolBar.h"
 #include "DynTabView.h"
@@ -40,9 +41,17 @@ public:
         _progress.setValue(f < 0 ? 0.0 : (f > 1 ? 1.0 : f));
     }
 
-    void setText(const std::string& s)
+    void setText(const td::String& s)
     {
-        _lbl.setTitle(td::String(s));
+        _lbl.setTitle(s);
+    }
+
+    //"<prefix> <s>"
+    void setText(const td::String& prefix, const td::String& s)
+    {
+        td::String t;
+        t.format("%s %s", prefix.c_str(), s.c_str());
+        _lbl.setTitle(t);
     }
 };
 
@@ -57,7 +66,7 @@ protected:
     gui::Image _imgPlot;
     int _nNew = 0;
     bool _solving = false;
-    std::string _solvingFile;
+    td::String _solvingFile;
 
     ConfigView* configAt(int pos)
     {
@@ -66,9 +75,9 @@ protected:
         return dynamic_cast<ConfigView*>(_tabs.getView(pos));
     }
 
-    ConfigView* findConfig(const std::string& fileName, int* pPos = nullptr)
+    ConfigView* findConfig(const td::String& fileName, int* pPos = nullptr)
     {
-        if (fileName.empty())
+        if (fileName.isEmpty())
             return nullptr;
         int n = _tabs.getNumberOfViews();
         for (int i = 0; i < n; ++i)
@@ -96,25 +105,26 @@ protected:
         return nullptr;
     }
 
-    static std::string tagOf(const NetworkModel& m)
+    static td::String tagOf(const NetworkModel& m)
     {
-        std::string tag = m.getName();
-        for (char& c : tag)
-            if (c == ' ' || c == '"' || c == '\'')
-                c = '_';
-        return tag;
+        td::String name = m.getName();
+        td::MutableString tag;
+        tag.reserve(name.length() + 1);
+        for (const char* c = name.c_str(); *c; ++c)
+            tag.append((*c == ' ' || *c == '"' || *c == '\'') ? '_' : *c);
+        return tag.getString().clone();
     }
 
     //power flow of an earlier run, if it is newer than the network file
     void loadLastPowerFlow(ConfigView* cv)
     {
         NetworkModel& m = cv->getModel();
-        std::string fn = PyRunner::pfFile(AppSettings::outDir(m), tagOf(m));
+        td::String fn = PyRunner::pfFile(AppSettings::outDir(m), tagOf(m));
         std::error_code ec;
-        auto tPf = std::filesystem::last_write_time(fn, ec);
+        auto tPf = std::filesystem::last_write_time(std::filesystem::path(fn.c_str()), ec);
         if (ec)
             return;
-        auto tXml = std::filesystem::last_write_time(m.getFileName(), ec);
+        auto tXml = std::filesystem::last_write_time(std::filesystem::path(m.getFileName().c_str()), ec);
         PowerFlow pf;
         if (!pf.load(fn))
             return;
@@ -130,7 +140,7 @@ protected:
     }
 
 public:
-    MainWindow(const std::vector<std::string>& filesToOpen)
+    MainWindow(const std::vector<td::String>& filesToOpen)
     : gui::Window(gui::Size(1500, 900))
     , _symbConfig(":gen")
     , _imgPlot(":imgPlot")
@@ -145,7 +155,7 @@ public:
             openFile(f);
     }
 
-    bool openFile(const std::string& fileName)
+    bool openFile(const td::String& fileName)
     {
         int pos = -1;
         if (findConfig(fileName, &pos))
@@ -154,16 +164,16 @@ public:
             return true;
         }
         ConfigView* cv = new ConfigView;
-        std::string err;
+        td::String err;
         if (!cv->load(fileName, err))
         {
             delete cv;
-            showAlert(tr("openFailed"), td::String(err));
+            showAlert(tr("openFailed"), err);
             return false;
         }
         cv->onModified([this, cv]() { markModified(cv); });
         loadLastPowerFlow(cv);
-        _tabs.addView(cv, td::String(cv->getModel().getName()), &_symbConfig);
+        _tabs.addView(cv, cv->getModel().getName(), &_symbConfig);
         _statusBar.setText(fileName);
         return true;
     }
@@ -172,16 +182,17 @@ public:
     void newSimulation()
     {
         ConfigView* cv = new ConfigView;
-        std::string err;
-        std::string name = std::string(tr("newSimName").c_str()) + " " + std::to_string(++_nNew);
+        td::String err;
+        td::String name;
+        name.format("%s %d", tr("newSimName").c_str(), ++_nNew);
         if (!cv->loadNew(g_defaultNetworkXml, name, err))
         {
             delete cv;
-            showAlert(tr("openFailed"), td::String(err));
+            showAlert(tr("openFailed"), err);
             return;
         }
         cv->onModified([this, cv]() { markModified(cv); });
-        int pos = _tabs.addView(cv, td::String(name), &_symbConfig);
+        int pos = _tabs.addView(cv, name, &_symbConfig);
         _tabs.setModified(pos, true);
         _statusBar.setText(name);
     }
@@ -189,25 +200,26 @@ public:
     //asks for a file name, saves and calls fnAfter on success
     void saveAs(ConfigView* cv, std::function<void()> fnAfter = nullptr)
     {
-        std::string defName = cv->getModel().getName() + ".xml";
+        td::String defName;
+        defName.format("%s.xml", cv->getModel().getName().c_str());
         gui::SaveFileDialog::show(this, tr("saveAsF"), "*.xml", 40, [this, cv, fnAfter](gui::FileDialog* pDlg)
         {
             if (pDlg->getStatus() != gui::FileDialog::Status::OK)
                 return;
-            std::string fn(pDlg->getFileName().c_str());
-            if (fn.size() < 4 || fn.compare(fn.size() - 4, 4, ".xml") != 0)
-                fn += ".xml";
+            td::String fn = pDlg->getFileName();
+            if (!fn.endsWith(".xml"))
+                fn.format("%s.xml", pDlg->getFileName().c_str());
             int pos = _tabs.getViewPos(cv);
             if (pos < 0)
                 return; //tab closed meanwhile
             if (!cv->getModel().save(fn))
             {
-                showAlert(tr("saveFailed"), td::String(fn));
+                showAlert(tr("saveFailed"), fn);
                 return;
             }
-            _tabs.setTitle(pos, td::String(cv->getModel().getName()));
+            _tabs.setTitle(pos, cv->getModel().getName());
             markModified(cv);
-            _statusBar.setText(std::string(tr("saved").c_str()) + " " + fn);
+            _statusBar.setText(tr("saved"), fn);
             if (fnAfter)
                 fnAfter();
         }, "", defName.c_str());
@@ -225,11 +237,11 @@ public:
         }
         if (!cv->getModel().save())
         {
-            showAlert(tr("saveFailed"), td::String(cv->getModel().getFileName()));
+            showAlert(tr("saveFailed"), cv->getModel().getFileName());
             return;
         }
         markModified(cv);
-        _statusBar.setText(std::string(tr("saved").c_str()) + " " + cv->getModel().getFileName());
+        _statusBar.setText(tr("saved"), cv->getModel().getFileName());
     }
 
     void enableSolve(bool bEnable)
@@ -238,19 +250,19 @@ public:
         _mainMenuBar.enableSolve(bEnable);
     }
 
-    void showPlots(const std::string& configFile, const std::string& name, const SolveResult& res)
+    void showPlots(const td::String& configFile, const td::String& name, const SolveResult& res)
     {
         const char* terms[] = {"LEFT", "RIGHT"};
-        const std::string* cfgs[] = {&res.cfgLeft, &res.cfgRight};
+        const td::String* cfgs[] = {&res.cfgLeft, &res.cfgRight};
         int firstPos = -1;
         for (int k = 0; k < 2; ++k)
         {
-            if (cfgs[k]->empty())
+            if (cfgs[k]->isEmpty())
                 continue;
             Comtrade ct;
             if (!ct.load(*cfgs[k]))
             {
-                showAlert(tr("comtradeFailed"), td::String(ct.error));
+                showAlert(tr("comtradeFailed"), ct.error);
                 continue;
             }
             //one tab for the voltages and one for the currents of this terminal; reuse existing tabs
@@ -263,7 +275,7 @@ public:
                 for (int i = 0; i < n; ++i)
                 {
                     auto p = dynamic_cast<TerminalPlotView*>(_tabs.getView(i));
-                    if (p && p->getConfigFile() == configFile && p->getTerminal() == terms[k] && p->isVoltage() == voltage)
+                    if (p && p->getConfigFile() == configFile && p->getTerminal().cCompare(terms[k]) == 0 && p->isVoltage() == voltage)
                     {
                         pv = p;
                         pos = i;
@@ -272,9 +284,10 @@ public:
                 }
                 if (!pv)
                 {
-                    pv = new TerminalPlotView(configFile, terms[k], voltage);
-                    std::string title = name + " " + terms[k] + (voltage ? " u" : " i");
-                    pos = _tabs.addView(pv, td::String(title), &_imgPlot);
+                    pv = new TerminalPlotView(configFile, td::String(terms[k]), voltage);
+                    td::String title;
+                    title.format("%s %s %s", name.c_str(), terms[k], voltage ? "u" : "i");
+                    pos = _tabs.addView(pv, title, &_imgPlot);
                 }
                 pv->setData(ct);
                 if (firstPos < 0)
@@ -301,20 +314,28 @@ public:
         auto bad = m.unusableToggledSwitches();
         if (!bad.empty())
         {
-            std::string msg;
+            td::MutableString msg;
+            msg.reserve(256);
             for (const auto& sw : bad)
-                msg += m.notInServiceMessage(sw) + "\n";
+            {
+                msg += m.notInServiceMessage(sw);
+                msg += "\n";
+            }
             msg += "Remove these toggles or put the elements in service.";
-            showAlert(tr("notInService"), td::String(msg));
+            showAlert(tr("notInService"), msg.getString().clone());
             return;
         }
         auto late = m.togglesAfterEnd();
         if (!late.empty() && !pfOnly)
         {
-            std::string msg;
+            td::MutableString msg;
+            msg.reserve(256);
             for (const auto& t : late)
-                msg += m.afterEndMessage(t) + "\n";
-            showAlert(tr("afterEnd"), td::String(msg));
+            {
+                msg += m.afterEndMessage(t);
+                msg += "\n";
+            }
+            showAlert(tr("afterEnd"), msg.getString().clone());
             return;
         }
         if (m.isUntitled())
@@ -325,7 +346,7 @@ public:
         }
         if (!m.save())
         {
-            showAlert(tr("saveFailed"), td::String(m.getFileName()));
+            showAlert(tr("saveFailed"), m.getFileName());
             return;
         }
         markModified(cv);
@@ -339,20 +360,24 @@ public:
         _solving = true;
         _solvingFile = job.xmlFile;
         enableSolve(false);
-        _statusBar.setText(std::string(tr("solving").c_str()) + " " + job.tag + " ...");
-        std::string name = m.getName();
+        {
+            td::String t;
+            t.format("%s %s ...", tr("solving").c_str(), job.tag.c_str());
+            _statusBar.setText(t);
+        }
+        td::String name = m.getName();
         _statusBar.setProgress(0);
         auto onProgress = [this, name](const SolveProgress& p)
         {
             _statusBar.setProgress(p.fraction);
-            char buf[160];
-            const char* what = p.phase == "pf" ? "power flow" : p.phase == "init" ? "initialisation" :
-                               p.phase == "write" ? "writing COMTRADE" : p.phase == "done" ? "done" : "simulation";
-            if (p.phase == "sim" && p.durationMs > 0)
-                snprintf(buf, sizeof(buf), "%s %s: %s %.1f / %.0f ms (%.0f %%)", tr("solving").c_str(), name.c_str(), what, p.tMs, p.durationMs, p.fraction * 100);
+            const char* what = p.phase.compareConstStr("pf") ? "power flow" : p.phase.compareConstStr("init") ? "initialisation" :
+                               p.phase.compareConstStr("write") ? "writing COMTRADE" : p.phase.compareConstStr("done") ? "done" : "simulation";
+            td::String t;
+            if (p.phase.compareConstStr("sim") && p.durationMs > 0)
+                t.format("%s %s: %s %.1f / %.0f ms (%.0f %%)", tr("solving").c_str(), name.c_str(), what, p.tMs, p.durationMs, p.fraction * 100);
             else
-                snprintf(buf, sizeof(buf), "%s %s: %s (%.0f %%)", tr("solving").c_str(), name.c_str(), what, p.fraction * 100);
-            _statusBar.setText(buf);
+                t.format("%s %s: %s (%.0f %%)", tr("solving").c_str(), name.c_str(), what, p.fraction * 100);
+            _statusBar.setText(t);
         };
         PyRunner::runAsync(job, [this, job, name](const SolveResult& res)
         {
@@ -360,7 +385,7 @@ public:
             enableSolve(true);
             _statusBar.setProgress(res.exitCode == 0 ? 1.0 : 0.0);
             //power flow on the network (the tab may have been closed meanwhile)
-            if (!res.pfJson.empty())
+            if (!res.pfJson.isEmpty())
             {
                 if (ConfigView* c = findConfig(job.xmlFile))
                 {
@@ -371,16 +396,27 @@ public:
             }
             if (res.exitCode != 0)
             {
-                _statusBar.setText(std::string(tr("solveFailed").c_str()) + " " + name);
-                std::string out = res.output;
-                if (out.size() > 2500)
-                    out = "..." + out.substr(out.size() - 2500);
-                showAlert(tr("solveFailed"), td::String(out));
+                _statusBar.setText(tr("solveFailed"), name);
+                td::String out = res.output;
+                size_t len = out.length();
+                if (len > 2500)
+                {
+                    //last 2500 bytes, from the start of a UTF-8 character
+                    const char* b = out.c_str() + len - 2500;
+                    while (((unsigned char) *b & 0xC0) == 0x80)
+                        ++b;
+                    td::MutableString tail;
+                    tail.reserve(2600);
+                    tail += "...";
+                    tail += b;
+                    out = tail.getString().clone();
+                }
+                showAlert(tr("solveFailed"), out);
                 return;
             }
-            char buf[160];
-            snprintf(buf, sizeof(buf), "%s %s (%.1f s): %s", tr("solved").c_str(), name.c_str(), res.seconds, job.outDir.c_str());
-            _statusBar.setText(buf);
+            td::String t;
+            t.format("%s %s (%.1f s): %s", tr("solved").c_str(), name.c_str(), res.seconds, job.outDir.c_str());
+            _statusBar.setText(t);
             if (!job.pfOnly)
                 showPlots(job.xmlFile, name, res);
         }, onProgress);
@@ -404,7 +440,7 @@ protected:
                     gui::OpenFileDialog::show(this, tr("openF"), {{tr("tfsimXML"), "*.xml"}}, actionID, [this](gui::FileDialog* pFileDlg)
                     {
                         if (pFileDlg->getStatus() == gui::FileDialog::Status::OK)
-                            openFile(std::string(pFileDlg->getFileName().c_str()));
+                            openFile(pFileDlg->getFileName());
                     });
                     return true;
                 }

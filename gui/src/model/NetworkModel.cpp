@@ -4,23 +4,20 @@
 #include <cstdlib>
 #include <cmath>
 
-static std::string trim(const std::string& s)
+#include <cstring>
+#include <td/MutableString.h>
+
+static bool isFault(const td::String& owner)
 {
-    size_t b = s.find_first_not_of(" \t\r\n");
-    if (b == std::string::npos)
-        return "";
-    size_t e = s.find_last_not_of(" \t\r\n");
-    return s.substr(b, e - b + 1);
+    return owner.compareConstStr("FAULT");
 }
 
-static std::string fmtNum(double v)
+static bool isRight(const td::String& side)
 {
-    char buf[48];
-    snprintf(buf, sizeof(buf), "%.10g", v);
-    return buf;
+    return side.compareConstStr("right");
 }
 
-bool NetworkModel::load(const std::string& fileName)
+bool NetworkModel::load(const td::String& fileName)
 {
     if (!_doc.load(fileName))
         return false;
@@ -34,27 +31,30 @@ bool NetworkModel::load(const std::string& fileName)
         build();
         _modified = true;
     }
+    if (renumberSwitches())
+        _modified = true;
     return true;
 }
 
-bool NetworkModel::loadText(const std::string& xml, const std::string& untitledName)
+bool NetworkModel::loadText(const td::String& xml, const td::String& untitledName)
 {
     if (!_doc.setText(xml))
         return false;
     if (_doc.find("TFSim") < 0)
         return false;
-    _fileName.clear();
+    _fileName = td::String();
     _untitledName = untitledName;
     build();
     if (switchOnlyService())
         build();
+    renumberSwitches();
     _modified = true;
     return true;
 }
 
-bool NetworkModel::save(const std::string& fileName)
+bool NetworkModel::save(const td::String& fileName)
 {
-    if (fileName.empty())
+    if (fileName.isEmpty())
         return false;
     if (!_doc.save(fileName))
         return false;
@@ -63,33 +63,41 @@ bool NetworkModel::save(const std::string& fileName)
     return true;
 }
 
-std::string NetworkModel::getName() const
+//position of the last '/' or '\\' in the file name, -1 if none
+static int lastSlash(const td::String& f)
 {
-    if (_fileName.empty())
-        return _untitledName;
-    std::string n = _fileName;
-    size_t p = n.find_last_of("/\\");
-    if (p != std::string::npos)
-        n = n.substr(p + 1);
-    p = n.rfind('.');
-    if (p != std::string::npos)
-        n = n.substr(0, p);
-    return n;
+    const char* p = f.c_str();
+    int pos = -1;
+    for (int i = 0; p[i]; ++i)
+        if (p[i] == '/' || p[i] == '\\')
+            pos = i;
+    return pos;
 }
 
-std::string NetworkModel::getFolder() const
+td::String NetworkModel::getName() const
 {
-    size_t p = _fileName.find_last_of("/\\");
-    if (p == std::string::npos)
-        return ".";
-    return _fileName.substr(0, p);
+    if (_fileName.isEmpty())
+        return _untitledName;
+    const char* p = _fileName.c_str();
+    int b = lastSlash(_fileName) + 1;
+    const char* dot = strrchr(p + b, '.');
+    size_t len = dot ? (size_t) (dot - (p + b)) : strlen(p + b);
+    return td::String(p + b, len);
+}
+
+td::String NetworkModel::getFolder() const
+{
+    int p = lastSlash(_fileName);
+    if (p < 0)
+        return td::String(".");
+    return td::String(_fileName.c_str(), (size_t) p);
 }
 
 void NetworkModel::build()
 {
     _elems.clear();
     struct Src { const char* tag; Kind kind; int slot; };
-    const Src srcs[] = {{"Generator", Kind::Generator, 0}, {"IBR", Kind::IBR, 1}, {"Load", Kind::Load, 2}};
+    const Src srcs[] = {{"Generator", Kind::Generator, 1}, {"IBR", Kind::IBR, 0}, {"Load", Kind::Load, 2}};
     for (const Src& s : srcs)
     {
         for (int x = _doc.find(s.tag); x >= 0; x = _doc.find(s.tag, x))
@@ -105,13 +113,14 @@ void NetworkModel::build()
             {
                 Element p;
                 p.kind = k;
-                p.id = e.id + suffix;
+                p.id.format("%s%s", e.id.c_str(), suffix);
                 p.side = e.side;
                 p.owner = e.id;
                 p.slot = s.slot;
                 _elems.push_back(p);
             };
             part(Kind::Transformer, ".T");
+            part(Kind::Pi, ".PI");
             if (s.kind == Kind::IBR)
                 part(Kind::DCSource, ".DC");
             if (s.kind == Kind::Generator)
@@ -153,7 +162,7 @@ void NetworkModel::build()
         Element e;
         e.kind = Kind::Arrester;
         e.side = _doc.attr(x, "side", "left");
-        e.id = "SA_" + e.side;
+        e.id.format("SA_%s", e.side.c_str());
         _elems.push_back(e);
     }
     //measurement chain at both line terminals: CT, VT and IED are always shown; their XML elements are
@@ -169,7 +178,7 @@ void NetworkModel::build()
                 Element e;
                 e.kind = kinds[k];
                 e.side = sd;
-                e.id = std::string(pre[k]) + sd;
+                e.id.format("%s%s", pre[k], sd);
                 _elems.push_back(e);
             }
     }
@@ -197,7 +206,95 @@ void NetworkModel::build()
     parseTrips();
 }
 
-const Element* NetworkModel::findElement(const std::string& id) const
+int NetworkModel::figureIndex(const Element& e)
+{
+    int r = (e.kind == Kind::IBR) ? 0 : (e.kind == Kind::Generator ? 1 : 2);
+    return isRight(e.side) ? 6 - r : r + 1;
+}
+
+//XML element of a switch: <Switch> of its source, or the Resistor (S7) or Arc (S8) branch of the fault
+static int switchXml(const XmlDoc& d, const td::String& owner, Kind ownerKind, int slot)
+{
+    if (isFault(owner))
+        return d.child(d.find("Fault"), slot == 0 ? "Resistor" : "Arc");
+    const char* tag = ownerKind == Kind::Generator ? "Generator" : (ownerKind == Kind::IBR ? "IBR" : "Load");
+    return d.child(d.findWith(tag, "id", owner.c_str()), "Switch");
+}
+
+bool NetworkModel::renumberSwitches()
+{
+    struct Ren { td::String owner; Kind ownerKind; int slot; td::String from, to; };
+    std::vector<Ren> ren;
+    std::vector<td::String> after;   //all switch ids after the renumbering
+    for (const Element& e : _elems)
+    {
+        if (e.kind != Kind::Switch)
+            continue;
+        td::String to;
+        Kind ok = Kind::Fault;
+        if (isFault(e.owner))
+            to = e.slot == 0 ? "S7" : "S8";
+        else
+        {
+            const Element* o = findElement(e.owner);
+            if (!o)
+                return false;
+            ok = o->kind;
+            to.format("S%d", figureIndex(*o));
+        }
+        after.push_back(to);
+        if (to != e.id)
+            ren.push_back({e.owner, ok, e.slot, e.id, to});
+    }
+    if (ren.empty())
+        return false;
+    //two sources of one kind on one side would get the same index: keep the ids of the file
+    std::vector<td::String> chk = after;
+    std::sort(chk.begin(), chk.end());
+    if (std::adjacent_find(chk.begin(), chk.end()) != chk.end())
+        return false;
+    auto mapId = [&ren](const td::String& id) -> td::String
+    {
+        for (const Ren& r : ren)
+            if (r.from == id)
+                return r.to;
+        return id;
+    };
+    //initial states (only those written in the file) and toggles under the old ids
+    std::vector<std::pair<td::String, td::String>> states;
+    for (const Element& e : _elems)
+        if (e.kind == Kind::Switch)
+        {
+            int sws = _doc.path(_doc.find("Scenario"), "Switches");
+            if (sws >= 0 && _doc.hasAttr(sws, e.id.c_str()))
+                states.emplace_back(mapId(e.id), _doc.attr(sws, e.id.c_str()));
+        }
+    std::vector<Toggle> tg = _toggles;
+    for (Toggle& t : tg)
+        t.sw = mapId(t.sw);
+    //new ids (positions in the text move with every edit, so each element is looked up again)
+    for (const Ren& r : ren)
+        _doc.setAttr(switchXml(_doc, r.owner, r.ownerKind, r.slot), "id", r.to);
+    for (const Ren& r : ren)
+    {
+        int sws = _doc.path(_doc.find("Scenario"), "Switches");
+        if (sws >= 0 && _doc.hasAttr(sws, r.from.c_str()))
+            _doc.removeAttr(sws, r.from.c_str());
+    }
+    for (const auto& st : states)
+    {
+        int sws = _doc.path(_doc.find("Scenario"), "Switches");
+        if (sws >= 0)
+            _doc.setAttr(sws, st.first.c_str(), st.second);
+    }
+    build();
+    if (!tg.empty())
+        setToggles(tg);
+    _modified = true;
+    return true;
+}
+
+const Element* NetworkModel::findElement(const td::String& id) const
 {
     for (const Element& e : _elems)
         if (e.id == id)
@@ -223,6 +320,7 @@ int NetworkModel::xmlOf(const Element& el) const
         case Kind::Exciter:
         case Kind::PSS:
         case Kind::Governor:
+        case Kind::Pi:
         {
             const Element* o = findElement(el.owner);
             return o ? _doc.child(xmlOf(*o), partTag(el.kind)) : -1;
@@ -247,6 +345,7 @@ const char* NetworkModel::partTag(Kind k)
         case Kind::Exciter: return "Exciter";
         case Kind::PSS: return "PSS";
         case Kind::Governor: return "Governor";
+        case Kind::Pi: return "Pi";
         default: return "";
     }
 }
@@ -263,11 +362,14 @@ int NetworkModel::ensureXmlOf(const Element& el)
         case Kind::Exciter:
         case Kind::PSS:
         case Kind::Governor:
+        case Kind::Pi:
         {
             const Element* o = findElement(el.owner);
             if (!o)
                 return -1;
             int c = _doc.addChild(xmlOf(*o), partTag(el.kind));
+            if (c >= 0 && el.kind == Kind::Pi)
+                _doc.setAttr(c, "use", "false");   //a new pi equivalent starts out of service
             if (c >= 0 && (el.kind == Kind::Exciter || el.kind == Kind::PSS || el.kind == Kind::Governor))
             {
                 //a new controller starts out of service with the first type of its list
@@ -310,46 +412,45 @@ int NetworkModel::ensurePath(int el, const char* relPath)
 {
     if (el < 0 || !relPath || !*relPath)
         return el;
-    std::string p(relPath);
     int cur = el;
-    size_t s = 0;
+    const char* s = relPath;
     while (true)
     {
-        size_t e = p.find('/', s);
-        std::string part = p.substr(s, e == std::string::npos ? std::string::npos : e - s);
+        const char* e = strchr(s, '/');
+        td::String part(s, e ? (size_t) (e - s) : strlen(s));
         int c = _doc.child(cur, part.c_str());
         if (c < 0)
             c = _doc.addChild(cur, part.c_str());
         if (c < 0)
             return -1;
         cur = c;
-        if (e == std::string::npos)
+        if (!e)
             break;
         s = e + 1;
     }
     return cur;
 }
 
-static const Element* switchOf(const std::vector<Element>& elems, const std::string& owner);
+static const Element* switchOf(const std::vector<Element>& elems, const td::String& owner);
 
 //Sources and fault branches are switched in and out only by their switches (no "in use" in the GUI). A file with
 //use="false" on one of them is converted: the attribute goes, its switch stays open for the whole run and its
 //trips are dropped, which is what use="false" meant. Returns true when something changed.
 bool NetworkModel::switchOnlyService()
 {
-    std::vector<std::string> dropTrips;
+    std::vector<td::String> dropTrips;
     bool changed = false;
     for (const Element& e : _elems)
     {
         int x = -1;
-        std::string sw;
+        td::String sw;
         if (e.kind == Kind::Generator || e.kind == Kind::IBR || e.kind == Kind::Load)
         {
             x = xmlOf(e);
             if (const Element* s = switchOf(_elems, e.id))
                 sw = s->id;
         }
-        else if (e.kind == Kind::Switch && e.owner == "FAULT")
+        else if (e.kind == Kind::Switch && isFault(e.owner))
         {
             x = _doc.child(_doc.find("Fault"), e.slot == 0 ? "Resistor" : "Arc");
             sw = e.id;
@@ -361,7 +462,7 @@ bool NetworkModel::switchOnlyService()
         bool use = _doc.attrB(x, "use", true);
         _doc.removeAttr(x, "use");
         changed = true;
-        if (!use && !sw.empty())
+        if (!use && !sw.isEmpty())
         {
             setInitialClosed(sw, false);
             dropTrips.push_back(sw);
@@ -383,7 +484,7 @@ bool NetworkModel::isInService(const Element& el) const
 {
     if (el.kind == Kind::Switch)
     {
-        if (el.owner == "FAULT")
+        if (isFault(el.owner))
             return true;   //the branch is switched in and out by its switch
         const Element* o = findElement(el.owner);
         return o ? isInService(*o) : true;
@@ -391,6 +492,13 @@ bool NetworkModel::isInService(const Element& el) const
     if (el.kind == Kind::Line || el.kind == Kind::Fault || el.kind == Kind::General || el.kind == Kind::IED
         || el.kind == Kind::CT || el.kind == Kind::VT)
         return true;   //always present (CT and VT use="false" only means an ideal transformer)
+    if (el.kind == Kind::Pi)
+    {
+        //tfsim: a present <Pi> is in use unless use="false"
+        const Element* o = findElement(el.owner);
+        int x = xmlOf(el);
+        return x >= 0 && _doc.attrB(x, "use", true) && (!o || isInService(*o));
+    }
     if (el.kind == Kind::Transformer || el.kind == Kind::DCSource)
     {
         const Element* o = findElement(el.owner);
@@ -404,7 +512,7 @@ bool NetworkModel::isInService(const Element& el) const
 }
 
 //switch of an element (G1 -> S2), nullptr if none
-static const Element* switchOf(const std::vector<Element>& elems, const std::string& owner)
+static const Element* switchOf(const std::vector<Element>& elems, const td::String& owner)
 {
     for (const Element& s : elems)
         if (s.kind == Kind::Switch && s.owner == owner)
@@ -443,6 +551,7 @@ bool NetworkModel::isEnergized(const Element& el, double tMs) const
         case Kind::Exciter:
         case Kind::PSS:
         case Kind::Governor:
+        case Kind::Pi:
         {
             const Element* o = findElement(el.owner);   //energized with its source
             return o && isEnergized(*o, tMs) && isInService(el);
@@ -466,7 +575,7 @@ bool NetworkModel::setInService(const Element& el, bool inService)
     int x = -1;
     if (el.kind == Kind::Switch)
     {
-        if (el.owner == "FAULT")
+        if (isFault(el.owner))
             x = _doc.child(_doc.find("Fault"), el.slot == 0 ? "Resistor" : "Arc");
         else if (const Element* o = findElement(el.owner))
             return setInService(*o, inService);
@@ -480,33 +589,33 @@ bool NetworkModel::setInService(const Element& el, bool inService)
     return true;
 }
 
-std::vector<std::string> NetworkModel::switchIds() const
+std::vector<td::String> NetworkModel::switchIds() const
 {
-    std::vector<std::string> ids;
+    std::vector<td::String> ids;
     for (const Element& e : _elems)
         if (e.kind == Kind::Switch)
             ids.push_back(e.id);
-    std::sort(ids.begin(), ids.end(), [](const std::string& a, const std::string& b)
+    std::sort(ids.begin(), ids.end(), [](const td::String& a, const td::String& b)
     {
-        if (a.size() != b.size())
-            return a.size() < b.size();
-        return a < b;
+        if (a.length() != b.length())
+            return a.length() < b.length();
+        return a.cCompare(b.c_str()) < 0;
     });
     return ids;
 }
 
-bool NetworkModel::initialClosed(const std::string& sw) const
+bool NetworkModel::initialClosed(const td::String& sw) const
 {
     const Element* e = findElement(sw);
-    bool def = !(e && e->owner == "FAULT");
+    bool def = !(e && isFault(e->owner));
     int sws = _doc.path(_doc.find("Scenario"), "Switches");
-    std::string v = _doc.attr(sws, sw.c_str(), "");
-    if (v.empty())
+    td::String v = _doc.attr(sws, sw.c_str(), "");
+    if (v.isEmpty())
         return def;
-    return v == "closed" || v == "close" || v == "1" || v == "true" || v == "on";
+    return v.compareConstStr("closed") || v.compareConstStr("close") || v.compareConstStr("1") || v.compareConstStr("true") || v.compareConstStr("on");
 }
 
-void NetworkModel::setInitialClosed(const std::string& sw, bool closed)
+void NetworkModel::setInitialClosed(const td::String& sw, bool closed)
 {
     int sc = _doc.find("Scenario");
     if (sc < 0)
@@ -516,7 +625,7 @@ void NetworkModel::setInitialClosed(const std::string& sw, bool closed)
     _modified = true;
 }
 
-bool NetworkModel::closedAt(const std::string& sw, double tMs) const
+bool NetworkModel::closedAt(const td::String& sw, double tMs) const
 {
     bool st = initialClosed(sw);
     for (const Toggle& t : _toggles)
@@ -525,7 +634,7 @@ bool NetworkModel::closedAt(const std::string& sw, double tMs) const
     return st;
 }
 
-static bool parseTogglesText(const std::string& txt, std::vector<Toggle>& out, std::string* err);
+static bool parseTogglesText(const td::String& txt, std::vector<Toggle>& out, td::String* err);
 
 //toggles as they are in the file (also on switches that are not in service, Solve reports those)
 void NetworkModel::parseTrips()
@@ -541,86 +650,93 @@ void NetworkModel::parseTrips()
     _modified = false;
 }
 
-static bool parseTogglesText(const std::string& txt, std::vector<Toggle>& out, std::string* err)
+static bool isSep(char c)
+{
+    return c == ';' || c == ',' || c == '\n' || c == '\r';
+}
+
+//"S7 20; S7 80" or "S7 20 80 120" (several toggles of one switch); separators ; , and new lines
+static bool parseTogglesText(const td::String& txt, std::vector<Toggle>& out, td::String* err)
 {
     out.clear();
-    std::string s = txt;
-    for (char& c : s)
-        if (c == '\n' || c == '\r' || c == ',')
-            c = ';';
-    size_t b = 0;
-    while (b <= s.size())
+    const char* p = txt.c_str();
+    while (*p)
     {
-        size_t e = s.find(';', b);
-        std::string part = trim(s.substr(b, e == std::string::npos ? std::string::npos : e - b));
-        if (!part.empty())
-        {
-            //"S7 20" or "S7 20 80 120" (several toggles of one switch)
-            size_t sp = part.find_first_of(" \t");
-            if (sp == std::string::npos)
-            {
-                if (err) *err = "Missing time in '" + part + "'";
-                return false;
-            }
-            std::string sw = part.substr(0, sp);
-            for (char& c : sw) c = (char) toupper((unsigned char) c);
-            std::string rest = part.substr(sp);
-            const char* p = rest.c_str();
-            bool any = false;
-            while (*p)
-            {
-                while (*p == ' ' || *p == '\t') ++p;
-                if (!*p) break;
-                char* end = nullptr;
-                double t = strtod(p, &end);
-                if (end == p)
-                {
-                    if (err) *err = "Bad time in '" + part + "'";
-                    return false;
-                }
-                out.push_back({sw, t});
-                any = true;
-                p = end;
-            }
-            if (!any)
-            {
-                if (err) *err = "Missing time in '" + part + "'";
-                return false;
-            }
-        }
-        if (e == std::string::npos)
+        while (*p && (isSep(*p) || *p == ' ' || *p == '\t'))
+            ++p;
+        if (!*p)
             break;
-        b = e + 1;
+        //one part up to the next separator
+        const char* e = p;
+        while (*e && !isSep(*e))
+            ++e;
+        td::String part = td::String(p, (size_t) (e - p)).trim();
+        const char* q = part.c_str();
+        const char* sp = q;
+        while (*sp && *sp != ' ' && *sp != '\t')
+            ++sp;
+        if (!*sp)
+        {
+            if (err) err->format("Missing time in '%s'", part.c_str());
+            return false;
+        }
+        td::String sw(q, (size_t) (sp - q));
+        sw.toUpper();
+        const char* r = sp;
+        bool any = false;
+        while (*r)
+        {
+            while (*r == ' ' || *r == '\t') ++r;
+            if (!*r) break;
+            char* end = nullptr;
+            double t = strtod(r, &end);
+            if (end == r)
+            {
+                if (err) err->format("Bad time in '%s'", part.c_str());
+                return false;
+            }
+            out.push_back({sw, t});
+            any = true;
+            r = end;
+        }
+        if (!any)
+        {
+            if (err) err->format("Missing time in '%s'", part.c_str());
+            return false;
+        }
+        p = e;
     }
     std::stable_sort(out.begin(), out.end(), [](const Toggle& a, const Toggle& c) { return a.tMs < c.tMs; });
     return true;
 }
 
-bool NetworkModel::isSwitchUsable(const std::string& sw) const
+bool NetworkModel::isSwitchUsable(const td::String& sw) const
 {
     const Element* e = findElement(sw);
     return !e || isInService(*e);
 }
 
-std::string NetworkModel::notInServiceMessage(const std::string& sw) const
+td::String NetworkModel::notInServiceMessage(const td::String& sw) const
 {
     const Element* e = findElement(sw);
     if (!e)
-        return "";
-    std::string what;
-    if (e->owner == "FAULT")
+        return td::String();
+    td::String what;
+    if (isFault(e->owner))
         what = (e->slot == 0) ? "the fault resistor branch (Fault, Resistor)" : "the arc branch (Fault, Arc)";
     else
         what = e->owner;
-    return sw + " belongs to " + what + ", which is not in service. Select it and tick \"In service\" first.";
+    td::String msg;
+    msg.format("%s belongs to %s, which is not in service. Select it and tick \"In service\" first.", sw.c_str(), what.c_str());
+    return msg;
 }
 
-std::string NetworkModel::afterEndMessage(const Toggle& t) const
+td::String NetworkModel::afterEndMessage(const Toggle& t) const
 {
-    char buf[256];
-    snprintf(buf, sizeof(buf), "%s at %g ms is after the end of the simulation (%g ms). Increase \"Duration (ms)\" in the general settings (click on empty space of the network).",
+    td::String msg;
+    msg.format("%s at %g ms is after the end of the simulation (%g ms). Increase \"Duration (ms)\" in the general settings (click on empty space of the network).",
              t.sw.c_str(), t.tMs, duration());
-    return buf;
+    return msg;
 }
 
 std::vector<Toggle> NetworkModel::togglesAfterEnd() const
@@ -632,16 +748,16 @@ std::vector<Toggle> NetworkModel::togglesAfterEnd() const
     return v;
 }
 
-std::vector<std::string> NetworkModel::unusableToggledSwitches() const
+std::vector<td::String> NetworkModel::unusableToggledSwitches() const
 {
-    std::vector<std::string> bad;
+    std::vector<td::String> bad;
     for (const Toggle& t : _toggles)
         if (!isSwitchUsable(t.sw) && std::find(bad.begin(), bad.end(), t.sw) == bad.end())
             bad.push_back(t.sw);
     return bad;
 }
 
-bool NetworkModel::setTripsText(const std::string& txt, std::string* err)
+bool NetworkModel::setTripsText(const td::String& txt, td::String* err)
 {
     std::vector<Toggle> t;
     if (!parseTogglesText(txt, t, err))
@@ -665,16 +781,17 @@ bool NetworkModel::setTripsText(const std::string& txt, std::string* err)
     return true;
 }
 
-std::string NetworkModel::tripsText() const
+td::String NetworkModel::tripsText() const
 {
-    std::string s;
+    td::MutableString s;
+    s.reserve(16 * _toggles.size() + 1);
     for (const Toggle& t : _toggles)
     {
-        if (!s.empty())
+        if (s.length() > 0)
             s += "; ";
-        s += t.sw + " " + fmtNum(t.tMs);
+        s.appendFormat("%s %.10g", t.sw.c_str(), t.tMs);
     }
-    return s;
+    return s.getString().clone();
 }
 
 void NetworkModel::setToggles(const std::vector<Toggle>& toggles)
@@ -685,7 +802,7 @@ void NetworkModel::setToggles(const std::vector<Toggle>& toggles)
     if (sc < 0)
         sc = _doc.addChild(root(), "Scenario");
     int tr = ensurePath(sc, "Trips");
-    std::string newTxt = tripsText();
+    td::String newTxt = tripsText();
     if (_doc.innerText(tr) != newTxt)
     {
         _doc.setInnerText(tr, newTxt);
@@ -693,51 +810,50 @@ void NetworkModel::setToggles(const std::vector<Toggle>& toggles)
     }
 }
 
-std::string NetworkModel::togglesOf(const std::string& sw) const
+td::String NetworkModel::togglesOf(const td::String& sw) const
 {
-    std::string s;
+    td::MutableString s;
+    s.reserve(64);
     for (const Toggle& t : _toggles)
     {
         if (t.sw != sw)
             continue;
-        if (!s.empty())
+        if (s.length() > 0)
             s += "; ";
-        s += fmtNum(t.tMs);
+        s.appendFormat("%.10g", t.tMs);
     }
-    return s;
+    return s.getString().clone();
 }
 
-bool NetworkModel::setTogglesOf(const std::string& sw, const std::string& times, std::string* err)
+bool NetworkModel::setTogglesOf(const td::String& sw, const td::String& times, td::String* err)
 {
     std::vector<Toggle> mine;
-    std::string t = trim(times);
-    if (!t.empty() && !isSwitchUsable(sw))
+    td::String t = times.trim();
+    if (!t.isEmpty() && !isSwitchUsable(sw))
     {
         if (err)
             *err = notInServiceMessage(sw);
         return false;
     }
-    if (!t.empty())
+    if (!t.isEmpty())
     {
-        std::string s = t;
-        for (char& c : s)
-            if (c == ';' || c == ',')
-                c = ' ';
-        std::vector<Toggle> chk;
-        if (parseTogglesText(sw + " " + s, chk, err))
-            for (const Toggle& x : chk)
-                if (x.tMs > duration())
-                {
-                    if (err)
-                        *err = afterEndMessage(x);
-                    return false;
-                }
-        s = t;
-        for (char& c : s)
-            if (c == ';' || c == ',')
-                c = ' ';
-        if (!parseTogglesText(sw + " " + s, mine, err))
+        //"20; 80" -> "S4 20 80" (one part with several times)
+        td::MutableString m;
+        m.reserve(sw.length() + t.length() + 2);
+        m += sw;
+        m += " ";
+        const char* p = t.c_str();
+        for (size_t i = 0; p[i]; ++i)
+            m.append((p[i] == ';' || p[i] == ',') ? ' ' : p[i]);
+        if (!parseTogglesText(m.getString().clone(), mine, err))
             return false;
+        for (const Toggle& x : mine)
+            if (x.tMs > duration())
+            {
+                if (err)
+                    *err = afterEndMessage(x);
+                return false;
+            }
     }
     std::vector<Toggle> all;
     for (const Toggle& x : _toggles)
@@ -768,7 +884,7 @@ double NetworkModel::seriesCompPosition() const
     return _doc.attrD(_doc.find("SeriesCompensation"), "position_km", lineLength() / 2);
 }
 
-std::string NetworkModel::faultType() const
+td::String NetworkModel::faultType() const
 {
     return _doc.attr(_doc.find("Fault"), "type", "A-G");
 }

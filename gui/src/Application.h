@@ -12,15 +12,15 @@ protected:
     {
         return new MainWindow(_filesToOpen);
     }
-    std::vector<std::string> _filesToOpen;
+    std::vector<td::String> _filesToOpen;
 public:
     Application(int argc, const char** argv)
     : gui::Application(argc, argv)
     {
         for (int i = 1; i < argc; ++i)
         {
-            std::string a(argv[i]);
-            if (a.size() > 4 && a.compare(a.size() - 4, 4, ".xml") == 0)
+            td::String a(argv[i]);
+            if (a.length() > 4 && a.endsWith(".xml"))
                 _filesToOpen.push_back(a);
         }
     }

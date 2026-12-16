@@ -19,7 +19,7 @@
 #include <gui/Shape.h>
 #include <gui/DrawableString.h>
 #include <gui/_aux/CellInfo.h>
-#include <string>
+#include <td/String.h>
 #include <algorithm>
 
 class RangeScroller;
@@ -48,7 +48,7 @@ protected:
     double _marginA = 0;      //empty space before the track (left or top), for alignment with other views
     double _marginB = 0;      //empty space after the track (right or bottom)
     double _grab = -1;        //distance from the window start to the grab point, -1: not dragging
-    std::string _label;       //drawn in the leading margin (horizontal only)
+    td::String _label;       //drawn in the leading margin (horizontal only)
 
     bool horiz() const { return _orient == Orientation::Horizontal; }
     double along() const { return horiz() ? _sz.width : _sz.height; }    //length of the control
@@ -101,8 +101,8 @@ protected:
         gui::Shape::drawRect(rect(a, b, c0, c1), td::ColorID::Gray);
         //whole range: gray outline, no fill
         gui::Shape::drawRect(rect(_marginA, _marginA + trackLen(), c0, c1), td::ColorID::Gray, 1.0f);
-        if (horiz() && !_label.empty() && _marginA > 20)
-            gui::DrawableString::draw(td::String(_label), gui::Rect(4, 0, _marginA - 4, _sz.height), gui::Font::ID::SystemSmallest, td::ColorID::Gray, td::TextAlignment::Left);
+        if (horiz() && !_label.isEmpty() && _marginA > 20)
+            gui::DrawableString::draw(_label, gui::Rect(4, 0, _marginA - 4, _sz.height), gui::Font::ID::SystemSmallest, td::ColorID::Gray, td::TextAlignment::Left);
     }
 
     //the thickness is fixed (height when horizontal, width when vertical); only the length follows the layout
@@ -184,7 +184,7 @@ public:
         reDraw();
     }
 
-    void setLabel(const std::string& label)
+    void setLabel(const td::String& label)
     {
         _label = label;
         reDraw();

@@ -33,8 +33,8 @@ This README has two parts:
 | **Save** | File, ⌘S | Save | Saves the network of the current tab. For a new network it asks for a file name. |
 | **Save as...** | File | | Saves under a new name. The tab takes the new name. |
 | **Close tab** | File, ⌘W | | Closes the current tab. |
-| **Solve** | Run, ⌘R | Solve | Saves the network, then runs tfsim (power flow and time simulation) and opens the plots. |
 | **Power flow** | Run, ⌘P | Power flow | Runs only the power flow (under a second) and shows it on the network. |
+| **Solve** | Run, ⌘R | Solve | Saves the network, then runs tfsim (power flow and time simulation) and opens the plots. The last stage, so it comes after Power flow. |
 
 (On Windows and Linux, use Ctrl instead of ⌘.)
 
@@ -125,6 +125,14 @@ a time in ms. At that time the switch changes state: closed becomes open, and op
 | S2 | generator left (G1), XFMR2 | S5 | generator right (G2), XFMR5 |
 | S3 | load left (L1), XFMR3 | S6 | IBR right (I2), XFMR6 |
 | S7 | fault resistor branch | S8 | fault arc branch |
+
+These are the indices of Figure 1 in the main README. The rows are drawn as in Figure 1: IBR on top, generator on the line row, load
+at the bottom. A file that names its switches differently is renumbered when it is opened (the initial states and
+the trips follow, the simulation is the same); save it to keep the new names.
+
+The pi equivalent of a feeder (PIn, drawn as a box between the switch and the transformer) has the index of its
+switch. Click it to set its series R and X and its total shunt B for sequence 1 (equal to sequence 2) and
+sequence 0. A dotted box is a pi equivalent that is not in use.
 
 Steps:
 
@@ -221,20 +229,20 @@ The build folder is kept outside `gui/`, so the source folder holds no build fil
 for it. On macOS, if `cmake` is not on the PATH, `/Applications/CMake.app/Contents/bin/cmake` is used. An Xcode or
 Visual Studio project is generated with `-G Xcode` or `-G "Visual Studio 17 2022"`.
 
-The output folder is set by the natID CMake scripts. The application is `tfsimGUI.app` on macOS, `tfsimGUI.exe`
-on Windows and `tfsimGUI` on Linux.
+The output folder is set by the natID CMake scripts. The application is `tfSimGUI.app` on macOS, `tfSimGUI.exe`
+on Windows and `tfSimGUI` on Linux.
 
 ## Run
 
 ```bash
-<output folder>/tfsimGUI.app/Contents/MacOS/tfsimGUI \
+<output folder>/tfSimGUI.app/Contents/MacOS/tfSimGUI \
   -devResPath=<path to tfSim>/gui \
   examples/network.xml examples/petersen.xml
 ```
 
 * On macOS the app carries an rpath to `~/natID.SDK/bin/lib`, so the natID libraries are found without
   `DYLD_LIBRARY_PATH`. On Linux `LD_LIBRARY_PATH` is set. On Windows `bin\lib` is put on the `PATH`.
-* From Finder, or with `open -n <output folder>/tfsimGUI.app --args -devResPath=<path to tfSim>/gui`, the app
+* From Finder, or with `open -n <output folder>/tfSimGUI.app --args -devResPath=<path to tfSim>/gui`, the app
   starts as a normal macOS app. With Makefiles or Ninja the build writes an Info.plist with the Xcode placeholders
   of `res/appIcon/AppIcon.plist` filled in, so the bundle can be opened this way.
 * `-devResPath` points to this folder, where `res/` (images, symbols and translations) is read.

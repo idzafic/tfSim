@@ -3,8 +3,6 @@
 	<Translations>
 		<Res id="AT" tr="AT:"/>
 		<Res id="At" tr="At:"/>
-		<Res id="B0_uS" tr="B0_uS:"/>
-		<Res id="B1_uS" tr="B1_uS:"/>
 		<Res id="B_rated_T" tr="Nazivna indukcija (T):"/>
 		<Res id="C1_nF" tr="C1 (nF):"/>
 		<Res id="C2_nF" tr="C2 (nF):"/>
@@ -250,6 +248,8 @@
 		<Res id="grpPSS" tr="Stabilizator (PSS)"/>
 		<Res id="grpParams" tr="Parametri (r.j., s)"/>
 		<Res id="grpPi" tr="Pi ekvivalent"/>
+		<Res id="grpPiSeq0" tr="Nulti redoslijed"/>
+		<Res id="grpPiSeq12" tr="Direktni i inverzni redoslijed (jednaki)"/>
 		<Res id="grpPython" tr="Python"/>
 		<Res id="grpRecord" tr="Zapis"/>
 		<Res id="grpSC" tr="Serijski kondenzator"/>
@@ -329,13 +329,20 @@
 		<Res id="peLine" tr="Vod"/>
 		<Res id="peLoad" tr="Potrošač"/>
 		<Res id="pePSS" tr="Stabilizator elektroenergetskog sistema (PSS)"/>
+		<Res id="pePi" tr="Pi ekvivalent"/>
 		<Res id="peSC" tr="Serijska kompenzacija"/>
 		<Res id="peSwitch" tr="Prekidač"/>
 		<Res id="peTransformer" tr="Transformator"/>
 		<Res id="peVT" tr="Naponski transformator"/>
 		<Res id="period_s" tr="period_s:"/>
 		<Res id="pfDone" tr="Tokovi snaga"/>
-		<Res id="piModel" tr="Priključak na sabirnice:"/>
+		<Res id="piB0" tr="Ukupni otočni B0 (µS):"/>
+		<Res id="piB1" tr="Ukupni otočni B1 = B2 (µS):"/>
+		<Res id="piModel" tr="Pi ekvivalent:"/>
+		<Res id="piR0" tr="Serijski R0 (Ohm):"/>
+		<Res id="piR1" tr="Serijski R1 = R2 (Ohm):"/>
+		<Res id="piX0" tr="Serijski X0 (Ohm):"/>
+		<Res id="piX1" tr="Serijski X1 = X2 (Ohm):"/>
 		<Res id="pll_hz" tr="Propusni opseg PLL (Hz):"/>
 		<Res id="position_km" tr="position_km:"/>
 		<Res id="primary_A" tr="Primar (A):"/>

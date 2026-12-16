@@ -11,7 +11,7 @@ class GeneralProperty : public ElementProperty
 public:
     enum class Key : td::UINT4 {Trips = 1000, Python, TFSimSrc, OutDir};
 protected:
-    std::function<void(const std::string&)> _onError;
+    std::function<void(const td::String&)> _onError;
 public:
     static size_t nFields() { return countOf(g_generalFields); }
 
@@ -48,29 +48,29 @@ public:
         bind(model, e, g_generalFields, countOf(g_generalFields));
     }
 
-    void onError(const std::function<void(const std::string&)>& fn) { _onError = fn; }
+    void onError(const std::function<void(const td::String&)>& fn) { _onError = fn; }
 
     void getValues(gui::PropertyValues& pv) const override
     {
         if (!_model)
             return;
         ElementProperty::getValues(pv);
-        pv.setValueByKey((td::UINT4) Key::Trips, td::Variant(td::String(_model->tripsText())));
-        pv.setValueByKey((td::UINT4) Key::Python, td::Variant(td::String(AppSettings::get().python)));
-        pv.setValueByKey((td::UINT4) Key::TFSimSrc, td::Variant(td::String(AppSettings::get().tfsimSrc)));
-        pv.setValueByKey((td::UINT4) Key::OutDir, td::Variant(td::String(AppSettings::outDir(*_model))));
+        pv.setValueByKey((td::UINT4) Key::Trips, td::Variant(_model->tripsText()));
+        pv.setValueByKey((td::UINT4) Key::Python, td::Variant(AppSettings::get().python));
+        pv.setValueByKey((td::UINT4) Key::TFSimSrc, td::Variant(AppSettings::get().tfsimSrc));
+        pv.setValueByKey((td::UINT4) Key::OutDir, td::Variant(AppSettings::outDir(*_model)));
     }
 
     void applyExtra(td::UINT4 key, const td::Variant& v)
     {
-        std::string s = prop::toS(v);
+        td::String s = prop::toS(v);
         switch ((Key) key)
         {
             case Key::Trips:
             {
                 if (s == _model->tripsText())
                     return;
-                std::string err;
+                td::String err;
                 if (!_model->setTripsText(s, &err))
                 {
                     if (_onError) _onError(err);

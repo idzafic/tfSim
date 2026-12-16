@@ -4,26 +4,26 @@
 #pragma once
 #include "XmlDoc.h"
 #include "../solve/PowerFlow.h"
-#include <string>
+#include <td/String.h>
 #include <vector>
 
 //the order is the order of the property editors (PropertyEditors.h)
-//Transformer, DCSource, Exciter, PSS and Governor belong to a source (Element::owner) and are selected on their own
+//Transformer, DCSource, Exciter, PSS, Governor and Pi belong to a source (Element::owner) and are selected on their own
 enum class Kind : unsigned char {General = 0, Generator, IBR, Load, Line, Fault, SeriesComp, Arrester, IED, CT, VT,
-                                 Transformer, DCSource, Exciter, PSS, Governor, Switch, Count};
+                                 Transformer, DCSource, Exciter, PSS, Governor, Pi, Switch, Count};
 
 struct Element
 {
     Kind kind = Kind::General;
-    std::string id;       //G1, I2, L1, LINE, FAULT, SC, SA_left, IED_left, CT_left, VT_left, S7 ...
-    std::string side;     //left, right or empty
-    std::string owner;    //switch, transformer, DC source, exciter, PSS, governor: id of their source (G1, FAULT ...)
-    int slot = 0;         //row on the bus (0 generator, 1 IBR, 2 load)
+    td::String id;       //G1, I2, L1, LINE, FAULT, SC, SA_left, IED_left, CT_left, VT_left, S7 ...
+    td::String side;     //left, right or empty
+    td::String owner;    //switch, transformer, DC source, exciter, PSS, governor: id of their source (G1, FAULT ...)
+    int slot = 0;         //row on the bus as in Figure 1 (0 IBR, 1 generator, 2 load); fault: 0 resistor, 1 arc
 };
 
 struct Toggle
 {
-    std::string sw;
+    td::String sw;
     double tMs = 0;
 };
 
@@ -31,8 +31,8 @@ class NetworkModel
 {
 protected:
     XmlDoc _doc;
-    std::string _fileName;
-    std::string _untitledName; //name of a new network that has no file yet
+    td::String _fileName;
+    td::String _untitledName; //name of a new network that has no file yet
     std::vector<Element> _elems;
     std::vector<Toggle> _toggles;
     bool _modified = false;
@@ -42,17 +42,17 @@ protected:
     void parseTrips();
 
 public:
-    bool load(const std::string& fileName);
+    bool load(const td::String& fileName);
     //new network from XML text, without a file (Save asks for one)
-    bool loadText(const std::string& xml, const std::string& untitledName);
-    bool isUntitled() const { return _fileName.empty(); }
-    bool save(const std::string& fileName);
+    bool loadText(const td::String& xml, const td::String& untitledName);
+    bool isUntitled() const { return _fileName.isEmpty(); }
+    bool save(const td::String& fileName);
     bool save() { return save(_fileName); }
 
-    const std::string& getFileName() const { return _fileName; }
-    std::string getName() const; //file name without folder and extension
-    std::string getFolder() const;
-    const std::string& getError() const { return _doc.getError(); }
+    const td::String& getFileName() const { return _fileName; }
+    td::String getName() const; //file name without folder and extension
+    td::String getFolder() const;
+    const td::String& getError() const { return _doc.getError(); }
     bool isModified() const { return _modified; }
     void setModified(bool m = true) { _modified = m; }
 
@@ -63,7 +63,12 @@ public:
     XmlDoc& doc() { return _doc; }
     const XmlDoc& doc() const { return _doc; }
     const std::vector<Element>& elements() const { return _elems; }
-    const Element* findElement(const std::string& id) const;
+    const Element* findElement(const td::String& id) const;
+    //index of a source chain as in Figure 1 of the README, docs/images/network_scheme.png (its switch Sn, transformer XFMRn and pi section PIn):
+    //left I1 1, G1 2, L1 3; right L2 4, G2 5, I2 6. The fault resistor switch is S7, the arc switch S8.
+    static int figureIndex(const Element& source);
+    //gives the switches the ids of Figure 1 (initial states and toggles follow); false when nothing changed
+    bool renumberSwitches();
 
     //XML element of a drawable element (resolved on every call, edits can move text)
     int xmlOf(const Element& el) const;
@@ -84,34 +89,34 @@ public:
     bool networkEnergized(double tMs = -1) const;
     bool isEnergized(const Element& el, double tMs = -1) const;
     //switch state at tMs (tMs < 0: initial state)
-    bool switchClosed(const std::string& sw, double tMs) const { return tMs < 0 ? initialClosed(sw) : closedAt(sw, tMs); }
+    bool switchClosed(const td::String& sw, double tMs) const { return tMs < 0 ? initialClosed(sw) : closedAt(sw, tMs); }
     //writes use="true|false"; for a switch it is the element the switch connects (fault: resistor or arc branch)
     bool setInService(const Element& el, bool inService);
 
     //switches and scenario
-    std::vector<std::string> switchIds() const;
-    bool initialClosed(const std::string& sw) const;
-    void setInitialClosed(const std::string& sw, bool closed);
-    bool closedAt(const std::string& sw, double tMs) const;
+    std::vector<td::String> switchIds() const;
+    bool initialClosed(const td::String& sw) const;
+    void setInitialClosed(const td::String& sw, bool closed);
+    bool closedAt(const td::String& sw, double tMs) const;
     const std::vector<Toggle>& toggles() const { return _toggles; }
     void setToggles(const std::vector<Toggle>& toggles);
-    std::string tripsText() const;
-    bool setTripsText(const std::string& txt, std::string* err = nullptr);
-    std::string togglesOf(const std::string& sw) const;        //"20; 80"
-    bool setTogglesOf(const std::string& sw, const std::string& times, std::string* err = nullptr);
+    td::String tripsText() const;
+    bool setTripsText(const td::String& txt, td::String* err = nullptr);
+    td::String togglesOf(const td::String& sw) const;        //"20; 80"
+    bool setTogglesOf(const td::String& sw, const td::String& times, td::String* err = nullptr);
     //switch of an element that is not in service (use="false"): toggling it has no meaning in tfsim
-    bool isSwitchUsable(const std::string& sw) const;
+    bool isSwitchUsable(const td::String& sw) const;
     //message that says how to put the element of a switch in service
-    std::string notInServiceMessage(const std::string& sw) const;
+    td::String notInServiceMessage(const td::String& sw) const;
     //switches in the toggle list whose element is not in service (empty: all fine)
-    std::vector<std::string> unusableToggledSwitches() const;
+    std::vector<td::String> unusableToggledSwitches() const;
     //toggles later than the simulation duration (they would never happen)
     std::vector<Toggle> togglesAfterEnd() const;
-    std::string afterEndMessage(const Toggle& t) const;
+    td::String afterEndMessage(const Toggle& t) const;
 
     double lineLength() const;
     double duration() const;
     double faultLocation() const;
     double seriesCompPosition() const;
-    std::string faultType() const;
+    td::String faultType() const;
 };

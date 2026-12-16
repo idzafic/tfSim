@@ -32,10 +32,11 @@ protected:
     void populateSubRunMenu()
     {
         auto& items = _subRun.getItems();
-        items[0].initAsActionItem(tr("Solve"), 10, "r");
-        items[1].initAsActionItem(tr("PowerFlow"), 20, "p");
-        _pSolve = &items[0];
-        _pPF = &items[1];
+        //power flow first, the simulation is the last stage (same order as the toolbar)
+        items[0].initAsActionItem(tr("PowerFlow"), 20, "p");
+        items[1].initAsActionItem(tr("Solve"), 10, "r");
+        _pPF = &items[0];
+        _pSolve = &items[1];
     }
 public:
     MenuBar()

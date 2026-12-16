@@ -51,7 +51,7 @@
     <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="YNd5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5">
       <Neutral side="hv" Rn="0" Xn="0" />
     </Transformer>
-    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="40" R0="2.8" X0="9.7" B0_uS="25" />
     <Switch id="S2" />
   </Generator>
   <Generator id="G2" side="right" use="true" kV_ll="6" S_MVA="200" bus_type="PV" V_pu="1.0" P_MW="-100">
@@ -60,7 +60,7 @@
     <Transformer kV_hv="220" kV_lv="6" S_MVA="200" connection="YNd5" uk_pct="12" Pcu_pct="0.4" i0_pct="0.5">
       <Neutral side="hv" Rn="0" Xn="0" />
     </Transformer>
-    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" R0="2.8" X0="9.7" B0_uS="0" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="40" R0="2.8" X0="9.7" B0_uS="25" />
     <Switch id="S5" />
   </Generator>
 
@@ -71,14 +71,14 @@
     <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
     <Filter R1="0.000048" X1="0.00143" />
     <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
-    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="40" />
     <Switch id="S1" />
   </IBR>
   <IBR id="I2" side="right" use="false" kV_ll="0.69" S_MVA="50" mode="gfl" P_MW="20" Q_MVar="0" V_pu="1.0">
     <DC source="battery" V_nom_V="1200" V_min_V="1100" V_max_V="1350" />
     <Filter R1="0.000048" X1="0.00143" />
     <Transformer kV_hv="220" kV_lv="0.69" S_MVA="50" connection="YNd11" uk_pct="8" Pcu_pct="0.5" i0_pct="0.5" />
-    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="40" />
     <Switch id="S6" />
   </IBR>
 
@@ -86,12 +86,12 @@
        dy_pu is relative to y0. period_s is T (default 10 s). zip: aZ aI aP. -->
   <Load id="L1" side="left" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
     <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
-    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="40" />
     <Switch id="S3" />
   </Load>
   <Load id="L2" side="right" use="false" kV_ll="20" P_MW="40" Q_MVar="10" model="admittance" period_s="10" dy_pu="0.5" t_start_ms="0">
     <Transformer kV_hv="220" kV_lv="20" S_MVA="63" connection="Dyn11" uk_pct="11" Pcu_pct="0.5" i0_pct="0.5" />
-    <Pi use="false" R1="0.35" X1="2.9" B1_uS="0" />
+    <Pi use="false" R1="0.35" X1="2.9" B1_uS="40" />
     <Switch id="S4" />
   </Load>
 

@@ -1,65 +1,92 @@
 #include "Comtrade.h"
 #include <fstream>
-#include <sstream>
 #include <cstring>
 #include <cstdlib>
 #include <cstdint>
-#include <algorithm>
+#include <cctype>
 
-static std::vector<std::string> splitCsv(const std::string& line)
+//whole file into memory, false when it cannot be opened
+static bool readFile(const td::String& path, std::vector<char>& data)
 {
-    std::vector<std::string> out;
-    std::string cur;
-    for (char c : line)
+    std::ifstream f(path.c_str(), std::ios::binary);
+    if (!f)
+        return false;
+    f.seekg(0, std::ios::end);
+    std::streamoff n = f.tellg();
+    f.seekg(0, std::ios::beg);
+    data.resize((size_t) (n > 0 ? n : 0));
+    if (n > 0)
+        f.read(data.data(), n);
+    return true;
+}
+
+//text lines of a file buffer (without \r\n)
+static void splitLines(const std::vector<char>& data, std::vector<td::String>& lines)
+{
+    const char* p = data.data();
+    const char* end = p + data.size();
+    while (p < end)
     {
-        if (c == ',')
-        {
-            out.push_back(cur);
-            cur.clear();
-        }
-        else if (c != '\r' && c != '\n')
-            cur += c;
+        const char* b = p;
+        while (p < end && *p != '\n')
+            ++p;
+        const char* e = p;
+        if (e > b && e[-1] == '\r')
+            --e;
+        lines.push_back(td::String(b, (size_t) (e - b)));
+        if (p < end)
+            ++p;
     }
-    out.push_back(cur);
-    for (auto& s : out)
+}
+
+//comma separated fields of one line, spaces trimmed
+static std::vector<td::String> splitCsv(const td::String& line)
+{
+    std::vector<td::String> out;
+    const char* p = line.c_str();
+    const char* end = p + line.length();
+    for (;;)
     {
-        size_t b = s.find_first_not_of(' ');
-        size_t e = s.find_last_not_of(' ');
-        s = (b == std::string::npos) ? "" : s.substr(b, e - b + 1);
+        const char* b = p;
+        while (p < end && *p != ',')
+            ++p;
+        const char* e = p;
+        while (b < e && (*b == ' ' || *b == '\r' || *b == '\n'))
+            ++b;
+        while (e > b && (e[-1] == ' ' || e[-1] == '\r' || e[-1] == '\n'))
+            --e;
+        out.push_back(td::String(b, (size_t) (e - b)));
+        if (p >= end)
+            break;
+        ++p;
     }
     return out;
 }
 
-static double toD(const std::string& s, double def = 0)
+static double toD(const td::String& s, double def = 0)
 {
-    if (s.empty())
+    if (s.isEmpty())
         return def;
     char* end = nullptr;
     double d = strtod(s.c_str(), &end);
     return (end == s.c_str()) ? def : d;
 }
 
-bool Comtrade::load(const std::string& cfgPath)
+bool Comtrade::load(const td::String& cfgPath)
 {
     analog.clear();
     tMs.clear();
-    error.clear();
-    std::ifstream f(cfgPath);
-    if (!f)
+    error = td::String();
+    std::vector<char> data;
+    if (!readFile(cfgPath, data))
     {
-        error = "Cannot open " + cfgPath;
+        error.format("Cannot open %s", cfgPath.c_str());
         return false;
     }
-    std::vector<std::string> lines;
-    std::string ln;
-    while (std::getline(f, ln))
-    {
-        if (!ln.empty() && ln.back() == '\r')
-            ln.pop_back();
-        lines.push_back(ln);
-    }
+    std::vector<td::String> lines;
+    splitLines(data, lines);
     size_t li = 0;
-    auto next = [&]() -> std::vector<std::string>
+    auto next = [&]() -> std::vector<td::String>
     {
         if (li >= lines.size())
             return {};
@@ -71,7 +98,7 @@ bool Comtrade::load(const std::string& cfgPath)
     auto l2 = next();
     if (l2.size() < 3)
     {
-        error = "Bad channel count line in " + cfgPath;
+        error.format("Bad channel count line in %s", cfgPath.c_str());
         return false;
     }
     int nA = atoi(l2[1].c_str());
@@ -81,7 +108,7 @@ bool Comtrade::load(const std::string& cfgPath)
         auto c = next();
         if (c.size() < 10)
         {
-            error = "Bad analog channel line in " + cfgPath;
+            error.format("Bad analog channel line in %s", cfgPath.c_str());
             return false;
         }
         ComtradeChannel ch;
@@ -94,7 +121,7 @@ bool Comtrade::load(const std::string& cfgPath)
         {
             ch.primary = toD(c[10], 1);
             ch.secondary = toD(c[11], 1);
-            ch.ps = c[12].empty() ? 'P' : (char) toupper((unsigned char) c[12][0]);
+            ch.ps = c[12].isEmpty() ? 'P' : (char) toupper((unsigned char) c[12].c_str()[0]);
         }
         analog.push_back(ch);
     }
@@ -125,8 +152,8 @@ bool Comtrade::load(const std::string& cfgPath)
     next(); //start time
     next(); //trigger time
     auto fmt = next();
-    format = fmt.empty() ? "ASCII" : fmt[0];
-    std::transform(format.begin(), format.end(), format.begin(), ::toupper);
+    format = fmt.empty() ? td::String("ASCII") : fmt[0];
+    format.toUpper();
     double timeMult = 1;
     auto tm = next();
     if (!tm.empty())
@@ -134,23 +161,26 @@ bool Comtrade::load(const std::string& cfgPath)
     if (timeMult <= 0)
         timeMult = 1;
 
-    std::string datPath = cfgPath;
-    if (datPath.size() > 4)
+    td::String datPath = cfgPath;
+    size_t cl = cfgPath.length();
+    if (cl > 4)
     {
-        std::string ext = datPath.substr(datPath.size() - 4);
-        datPath = datPath.substr(0, datPath.size() - 4) + ((ext == ".CFG") ? ".DAT" : ".dat");
+        bool upper = (std::strcmp(cfgPath.c_str() + cl - 4, ".CFG") == 0);
+        datPath.format("%.*s%s", (int) (cl - 4), cfgPath.c_str(), upper ? ".DAT" : ".dat");
     }
     std::vector<double> stamps;
     std::vector<std::vector<double>> raw((size_t) nA);
-    if (format == "ASCII")
+    std::vector<char> dat;
+    if (!readFile(datPath, dat))
     {
-        std::ifstream d(datPath);
-        if (!d)
-        {
-            error = "Cannot open " + datPath;
-            return false;
-        }
-        while (std::getline(d, ln))
+        error.format("Cannot open %s", datPath.c_str());
+        return false;
+    }
+    if (format.compareConstStr("ASCII"))
+    {
+        std::vector<td::String> dl;
+        splitLines(dat, dl);
+        for (const auto& ln : dl)
         {
             auto v = splitCsv(ln);
             if (v.size() < (size_t) (2 + nA))
@@ -162,31 +192,26 @@ bool Comtrade::load(const std::string& cfgPath)
     }
     else
     {
+        bool f32 = format.compareConstStr("FLOAT32");
         size_t aBytes = 2;
-        if (format == "BINARY32" || format == "FLOAT32")
+        if (format.compareConstStr("BINARY32") || f32)
             aBytes = 4;
-        else if (format != "BINARY")
+        else if (!format.compareConstStr("BINARY"))
         {
-            error = "Unknown COMTRADE data format " + format;
+            error.format("Unknown COMTRADE data format %s", format.c_str());
             return false;
         }
         size_t dWords = (size_t) ((nD + 15) / 16);
         size_t rec = 8 + aBytes * (size_t) nA + 2 * dWords;
-        std::ifstream d(datPath, std::ios::binary);
-        if (!d)
+        for (size_t off = 0; off + rec <= dat.size(); off += rec)
         {
-            error = "Cannot open " + datPath;
-            return false;
-        }
-        std::vector<char> buf(rec);
-        while (d.read(buf.data(), (std::streamsize) rec))
-        {
+            const char* r = dat.data() + off;
             uint32_t ts;
-            memcpy(&ts, buf.data() + 4, 4);
+            memcpy(&ts, r + 4, 4);
             stamps.push_back((double) ts);
             for (int i = 0; i < nA; ++i)
             {
-                const char* p = buf.data() + 8 + aBytes * (size_t) i;
+                const char* p = r + 8 + aBytes * (size_t) i;
                 double x;
                 if (aBytes == 2)
                 {
@@ -194,7 +219,7 @@ bool Comtrade::load(const std::string& cfgPath)
                     memcpy(&v, p, 2);
                     x = v;
                 }
-                else if (format == "FLOAT32")
+                else if (f32)
                 {
                     float v;
                     memcpy(&v, p, 4);
@@ -215,7 +240,7 @@ bool Comtrade::load(const std::string& cfgPath)
         n = (size_t) nSamples;
     if (n == 0)
     {
-        error = "No samples in " + datPath;
+        error.format("No samples in %s", datPath.c_str());
         return false;
     }
     tMs.resize(n);

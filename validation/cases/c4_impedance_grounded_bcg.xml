@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- tfsim network configuration, format version 2 (validation case c4_impedance_grounded_bcg, made by validation/make_cases.py from the default network of "New simulation" in tfsimGUI:
+<!-- tfsim network configuration, format version 2 (validation case c4_impedance_grounded_bcg, made by validation/make_cases.py from the default network of "New simulation" in tfSimGUI:
      G1, G2, L1, L2 connected, IBRs and fault switches open, no switching events).
 
      One file describes the two terminal network and the default scenario.

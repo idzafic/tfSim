@@ -32,12 +32,12 @@ protected:
     SwitchProperty _switchProp;
     std::function<void()> _onModified;
 
-    void showError(const std::string& err)
+    void showError(const td::String& err)
     {
-        showAlert(gui::tr("inputError"), td::String(err));
+        showAlert(gui::tr("inputError"), err);
     }
 
-    std::string _shownElem;
+    td::String _shownElem;
     int _shownPos = -1;
 
     void modelChanged(bool fromProps)
@@ -111,16 +111,16 @@ public:
         _generalProp.onChanged(onPropChange);
         _elemProp.onChanged([this]() { modelChanged(true); reShowIfTypeChanged(); });
         _switchProp.onChanged([this]() { modelChanged(true); _props.updateValues(); });
-        _generalProp.onError([this](const std::string& e) { showError(e); });
-        _switchProp.onError([this](const std::string& e) { showError(e); });
-        _timeline.onError([this](const std::string& e) { showError(e); });
+        _generalProp.onError([this](const td::String& e) { showError(e); });
+        _switchProp.onError([this](const td::String& e) { showError(e); });
+        _timeline.onError([this](const td::String& e) { showError(e); });
 
         _canvas.onSelect([this](const Element* e) { showProperties(e); });
         _canvas.onModelChanged([this]() { modelChanged(false); });
         _timeline.onChanged([this]() { modelChanged(false); });
         //the network shows the switch states at the time chosen on the timeline
         _timeline.onViewTime([this](double t) { _canvas.setViewTime(t); });
-        _timeline.onSwitchPicked([this](const std::string& sw)
+        _timeline.onSwitchPicked([this](const td::String& sw)
         {
             const Element* e = _model.findElement(sw);
             if (!e)
@@ -130,11 +130,11 @@ public:
         });
     }
 
-    bool load(const std::string& fileName, std::string& err)
+    bool load(const td::String& fileName, td::String& err)
     {
         if (!_model.load(fileName))
         {
-            err = _model.getError().empty() ? "Not a tfsim network file (no <TFSim> element)" : _model.getError();
+            err = _model.getError().isEmpty() ? td::String("Not a tfsim network file (no <TFSim> element)") : _model.getError();
             return false;
         }
         _canvas.setModel(&_model);
@@ -145,11 +145,11 @@ public:
     }
 
     //new network from XML text (no file until it is saved)
-    bool loadNew(const std::string& xml, const std::string& name, std::string& err)
+    bool loadNew(const td::String& xml, const td::String& name, td::String& err)
     {
         if (!_model.loadText(xml, name))
         {
-            err = _model.getError().empty() ? "Default network is not a tfsim network" : _model.getError();
+            err = _model.getError().isEmpty() ? td::String("Default network is not a tfsim network") : _model.getError();
             return false;
         }
         _canvas.setModel(&_model);

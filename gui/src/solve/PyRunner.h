@@ -4,7 +4,8 @@
 //
 #pragma once
 #include <gui/Thread.h>
-#include <string>
+#include <td/String.h>
+#include <td/MutableString.h>
 #include <thread>
 #include <functional>
 #include <cstdio>
@@ -13,6 +14,7 @@
 #include <algorithm>
 #include <chrono>
 #include <cstring>
+#include <cstdlib>
 
 #ifdef MU_WINDOWS
 #define TFSIM_POPEN _popen
@@ -25,11 +27,11 @@
 
 struct SolveJob
 {
-    std::string python;
-    std::string tfsimSrc;
-    std::string xmlFile;
-    std::string outDir;
-    std::string tag;
+    td::String python;
+    td::String tfsimSrc;
+    td::String xmlFile;
+    td::String outDir;
+    td::String tag;
     bool pfOnly = false;   //power flow only (--pf-only), no time simulation
 };
 
@@ -37,7 +39,7 @@ struct SolveJob
 struct SolveProgress
 {
     double fraction = 0;
-    std::string phase;     //pf, init, sim, write, done
+    td::String phase;      //pf, init, sim, write, done
     double tMs = 0;
     double durationMs = 0;
 };
@@ -45,69 +47,70 @@ struct SolveProgress
 struct SolveResult
 {
     int exitCode = -1;
-    std::string output;
-    std::string cfgLeft;
-    std::string cfgRight;
-    std::string pfJson;    //<tag>_powerflow.json written by this run
+    td::String output;
+    td::String cfgLeft;
+    td::String cfgRight;
+    td::String pfJson;     //<tag>_powerflow.json written by this run
     double seconds = 0;
 };
 
 class PyRunner
 {
 public:
-    static std::string quote(const std::string& s)
+    static td::String args(const SolveJob& job)
     {
-        return "\"" + s + "\"";
+        td::String a;
+        a.format(" -m tfsim.cli run \"%s\" --out-dir \"%s\" --tag \"%s\"%s --progress 2>&1", job.xmlFile.c_str(),
+                 job.outDir.c_str(), job.tag.c_str(), job.pfOnly ? " --pf-only" : "");
+        return a;
     }
 
-    static std::string args(const SolveJob& job)
+    static td::String pfFile(const td::String& outDir, const td::String& tag)
     {
-        std::string a = " -m tfsim.cli run " + quote(job.xmlFile) + " --out-dir " + quote(job.outDir) + " --tag " + quote(job.tag);
-        if (job.pfOnly)
-            a += " --pf-only";
-        return a + " --progress 2>&1";
+        td::String f;
+        f.format("%s/%s_powerflow.json", outDir.c_str(), tag.c_str());
+        return f;
     }
 
-    static std::string pfFile(const std::string& outDir, const std::string& tag)
+    static td::String command(const SolveJob& job)
     {
-        return outDir + "/" + tag + "_powerflow.json";
-    }
-
-    static std::string command(const SolveJob& job)
-    {
-        std::string cmd;
+        td::MutableString cmd;
+        cmd.reserve(job.python.length() + job.tfsimSrc.length() + job.xmlFile.length() + 2 * job.outDir.length() + 128);
 #ifdef MU_WINDOWS
-        if (!job.tfsimSrc.empty())
-            cmd = "set \"PYTHONPATH=" + job.tfsimSrc + "\" && ";
-        cmd += quote(job.python) + args(job);
-        cmd = "\"" + cmd + "\"";
+        cmd += "\"";
+        if (!job.tfsimSrc.isEmpty())
+            cmd.appendFormat("set \"PYTHONPATH=%s\" && ", job.tfsimSrc.c_str());
+        cmd.appendFormat("\"%s\"", job.python.c_str());
+        cmd += args(job);
+        cmd += "\"";
 #else
-        if (!job.tfsimSrc.empty())
-            cmd = "PYTHONPATH=" + quote(job.tfsimSrc) + " ";
-        cmd += quote(job.python) + args(job);
+        if (!job.tfsimSrc.isEmpty())
+            cmd.appendFormat("PYTHONPATH=\"%s\" ", job.tfsimSrc.c_str());
+        cmd.appendFormat("\"%s\"", job.python.c_str());
+        cmd += args(job);
 #endif
-        return cmd;
+        return cmd.getString().clone();
     }
 
     //newest <tag>_*_LEFT.cfg in outDir (the name carries the sample rate and bit depth)
-    static std::string findRecord(const std::string& outDir, const std::string& tag, const char* terminal)
+    static td::String findRecord(const td::String& outDir, const td::String& tag, const char* terminal)
     {
         namespace fs = std::filesystem;
         std::error_code ec;
-        std::string best;
+        td::String best;
         fs::file_time_type bestTime;
-        std::string suffix = std::string("_") + terminal + ".cfg";
-        for (const auto& e : fs::directory_iterator(outDir, ec))
+        td::String prefix, suffix;
+        prefix.format("%s_", tag.c_str());
+        suffix.format("_%s.cfg", terminal);
+        for (const auto& e : fs::directory_iterator(fs::path(outDir.c_str()), ec))
         {
-            std::string fn = e.path().filename().string();
-            if (fn.size() <= suffix.size() || fn.compare(0, tag.size() + 1, tag + "_") != 0)
-                continue;
-            if (fn.compare(fn.size() - suffix.size(), suffix.size(), suffix) != 0)
+            td::String fn(e.path().filename());
+            if (fn.length() <= suffix.length() || !fn.beginsWith(prefix) || !fn.endsWith(suffix))
                 continue;
             auto t = fs::last_write_time(e.path(), ec);
-            if (best.empty() || t > bestTime)
+            if (best.isEmpty() || t > bestTime)
             {
-                best = e.path().string();
+                best = td::String(e.path());
                 bestTime = t;
             }
         }
@@ -116,20 +119,53 @@ public:
 
     static bool parseProgress(const char* line, SolveProgress& p)
     {
-        static const char key[] = "TFSIM_PROGRESS ";
+        const char* key = "TFSIM_PROGRESS ";
         const char* s = std::strstr(line, key);
         if (!s)
             return false;
-        s += sizeof(key) - 1;
-        char phase[32] = {0};
-        double t = 0, d = 0;
-        int n = std::sscanf(s, "%lf %31s %lf/%lf", &p.fraction, phase, &t, &d);
-        if (n < 1)
+        s += std::strlen(key);
+        char* end = nullptr;
+        p.fraction = std::strtod(s, &end);
+        if (end == s)
             return false;
-        p.phase = phase;
-        p.tMs = (n >= 3) ? t : 0;
-        p.durationMs = (n >= 4) ? d : 0;
+        s = end;
+        while (*s == ' ')
+            ++s;
+        const char* ph = s;
+        while (*s && *s != ' ' && *s != '\n' && *s != '\r')
+            ++s;
+        p.phase = td::String(ph, (size_t) (s - ph));
+        p.tMs = p.durationMs = 0;
+        double t = std::strtod(s, &end);
+        if (end != s)
+        {
+            p.tMs = t;
+            s = end;
+            if (*s == '/')
+            {
+                ++s;
+                double d = std::strtod(s, &end);
+                if (end != s)
+                    p.durationMs = d;
+            }
+        }
         return true;
+    }
+
+    //one line of the process output (with its new line), false at the end
+    static bool readLine(FILE* f, td::MutableString& line)
+    {
+        line.reset();
+        int c;
+        bool any = false;
+        while ((c = fgetc(f)) != EOF)
+        {
+            any = true;
+            line.append((char) c);
+            if (c == '\n')
+                break;
+        }
+        return any;
     }
 
     //onProgress (optional) is called on the worker thread
@@ -138,26 +174,30 @@ public:
         SolveResult res;
         auto t0 = std::chrono::steady_clock::now();
         std::error_code ec;
-        std::filesystem::create_directories(job.outDir, ec);
-        std::string cmd = command(job);
-        res.output = "$ " + cmd + "\n";
+        std::filesystem::create_directories(std::filesystem::path(job.outDir.c_str()), ec);
+        td::String cmd = command(job);
+        td::MutableString out;
+        out.reserve(4096);
+        out.appendFormat("$ %s\n", cmd.c_str());
         FILE* p = TFSIM_POPEN(cmd.c_str(), "r");
         if (!p)
         {
-            res.output += "Cannot start the Python process.\n";
+            out += "Cannot start the Python process.\n";
+            res.output = out.getString().clone();
             return res;
         }
-        char buf[512];
-        while (fgets(buf, sizeof(buf), p))
+        td::MutableString line;
+        line.reserve(512);
+        while (readLine(p, line))
         {
             SolveProgress pr;
-            if (parseProgress(buf, pr))
+            if (parseProgress(line.c_str(), pr))
             {
                 if (onProgress)
                     onProgress(pr);
                 continue;   //not part of the console output shown on errors
             }
-            res.output += buf;
+            out += line.getString();
         }
         int st = TFSIM_PCLOSE(p);
 #ifdef MU_WINDOWS
@@ -165,6 +205,7 @@ public:
 #else
         res.exitCode = WIFEXITED(st) ? WEXITSTATUS(st) : -1;
 #endif
+        res.output = out.getString().clone();
         res.seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - t0).count();
         if (res.exitCode == 0)
         {
@@ -173,8 +214,8 @@ public:
                 res.cfgLeft = findRecord(job.outDir, job.tag, "LEFT");
                 res.cfgRight = findRecord(job.outDir, job.tag, "RIGHT");
             }
-            std::string pf = pfFile(job.outDir, job.tag);
-            if (std::filesystem::exists(pf, ec))
+            td::String pf = pfFile(job.outDir, job.tag);
+            if (std::filesystem::exists(std::filesystem::path(pf.c_str()), ec))
                 res.pfJson = pf;
         }
         return res;
@@ -187,7 +228,7 @@ public:
         std::thread([job, onDone, onProgress]()
         {
             double lastF = -1;
-            std::string lastPhase;
+            td::String lastPhase;
             auto fwd = [&](const SolveProgress& p)
             {
                 if (!onProgress)

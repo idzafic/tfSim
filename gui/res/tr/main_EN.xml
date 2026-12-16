@@ -3,8 +3,6 @@
 	<Translations>
 		<Res id="AT" tr="AT:"/>
 		<Res id="At" tr="At:"/>
-		<Res id="B0_uS" tr="B0_uS:"/>
-		<Res id="B1_uS" tr="B1_uS:"/>
 		<Res id="B_rated_T" tr="Rated flux density (T):"/>
 		<Res id="C1_nF" tr="C1 (nF):"/>
 		<Res id="C2_nF" tr="C2 (nF):"/>
@@ -250,6 +248,8 @@
 		<Res id="grpPSS" tr="Power system stabilizer"/>
 		<Res id="grpParams" tr="Parameters (per unit, s)"/>
 		<Res id="grpPi" tr="Pi section"/>
+		<Res id="grpPiSeq0" tr="Zero sequence"/>
+		<Res id="grpPiSeq12" tr="Positive and negative sequence (equal)"/>
 		<Res id="grpPython" tr="Python"/>
 		<Res id="grpRecord" tr="Record"/>
 		<Res id="grpSC" tr="Series capacitor"/>
@@ -329,13 +329,20 @@
 		<Res id="peLine" tr="Line"/>
 		<Res id="peLoad" tr="Load"/>
 		<Res id="pePSS" tr="Power system stabilizer (PSS)"/>
+		<Res id="pePi" tr="Pi equivalent"/>
 		<Res id="peSC" tr="Series compensation"/>
 		<Res id="peSwitch" tr="Switch"/>
 		<Res id="peTransformer" tr="Transformer"/>
 		<Res id="peVT" tr="Voltage transformer"/>
 		<Res id="period_s" tr="period_s:"/>
 		<Res id="pfDone" tr="Power flow"/>
-		<Res id="piModel" tr="Bus connection:"/>
+		<Res id="piB0" tr="Total shunt B0 (µS):"/>
+		<Res id="piB1" tr="Total shunt B1 = B2 (µS):"/>
+		<Res id="piModel" tr="Pi equivalent:"/>
+		<Res id="piR0" tr="Series R0 (Ohm):"/>
+		<Res id="piR1" tr="Series R1 = R2 (Ohm):"/>
+		<Res id="piX0" tr="Series X0 (Ohm):"/>
+		<Res id="piX1" tr="Series X1 = X2 (Ohm):"/>
 		<Res id="pll_hz" tr="PLL bandwidth (Hz):"/>
 		<Res id="position_km" tr="position_km:"/>
 		<Res id="primary_A" tr="Primary (A):"/>

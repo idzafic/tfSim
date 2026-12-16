@@ -1,5 +1,5 @@
 """Writes the validation cases (validation/cases/*.xml) from the GUI default network (validation/gui_default.xml,
-the network of "New simulation" in tfsimGUI: G1 SLACK, G2 PV at -100 MW, loads L1 and L2, IBRs off).
+the network of "New simulation" in tfSimGUI: G1 SLACK, G2 PV at -100 MW, loads L1 and L2, IBRs off).
 Each case changes the devices, the grounding and the fault. Rerun after editing: python validation/make_cases.py"""
 import os
 import re
@@ -79,7 +79,7 @@ CASES["c8_abc_near_left"] = fault(s, "ABC", 10, 1, "S7 20", 100)
 if __name__ == "__main__":
     os.makedirs(os.path.join(HERE, "cases"), exist_ok=True)
     for k, v in CASES.items():
-        v = v.replace('(default network of "New simulation" in tfsimGUI',
-                      f'(validation case {k}, made by validation/make_cases.py from the default network of "New simulation" in tfsimGUI')
+        v = v.replace('(default network of "New simulation" in tfSimGUI',
+                      f'(validation case {k}, made by validation/make_cases.py from the default network of "New simulation" in tfSimGUI')
         open(os.path.join(HERE, "cases", k + ".xml"), "w").write(v)
         print("written", k)

@@ -3,13 +3,15 @@
 //  the power into the bus; sources also carry the terminal voltage and angle.
 //
 #pragma once
-#include <string>
+#include <td/String.h>
+#include <td/MutableString.h>
 #include <vector>
 #include <map>
 #include <memory>
 #include <fstream>
-#include <sstream>
+#include <iterator>
 #include <cstdlib>
+#include <cstring>
 #include <cctype>
 
 //minimal JSON reader (objects, arrays, strings, numbers, true/false/null)
@@ -18,75 +20,85 @@ struct JsonValue
     enum class Type {Null, Bool, Number, String, Array, Object} type = Type::Null;
     double num = 0;
     bool b = false;
-    std::string str;
+    td::String str;
     std::vector<JsonValue> arr;
-    std::map<std::string, JsonValue> obj;
+    std::map<td::String, JsonValue> obj;
 
-    const JsonValue* get(const std::string& key) const
+    const JsonValue* get(const char* key) const
     {
-        auto it = obj.find(key);
+        auto it = obj.find(td::String(key));
         return (it == obj.end()) ? nullptr : &it->second;
     }
 
-    double number(const std::string& key, double def = 0) const
+    double number(const char* key, double def = 0) const
     {
         const JsonValue* v = get(key);
         return (v && v->type == Type::Number) ? v->num : def;
     }
 
-    std::string string(const std::string& key) const
+    td::String string(const char* key) const
     {
         const JsonValue* v = get(key);
-        return (v && v->type == Type::String) ? v->str : std::string();
+        return (v && v->type == Type::String) ? v->str : td::String();
     }
 };
 
 class JsonReader
 {
-    const std::string& _s;
+    const char* _s;
+    size_t _n;
     size_t _p = 0;
 
     void ws()
     {
-        while (_p < _s.size() && std::isspace((unsigned char) _s[_p]))
+        while (_p < _n && std::isspace((unsigned char) _s[_p]))
             ++_p;
     }
 
-    bool parseString(std::string& out)
+    bool at(const char* word) const
+    {
+        size_t m = strlen(word);
+        return _p + m <= _n && memcmp(_s + _p, word, m) == 0;
+    }
+
+    bool parseString(td::String& str)
     {
         if (_s[_p] != '"')
             return false;
         ++_p;
-        while (_p < _s.size() && _s[_p] != '"')
+        td::MutableString out;
+        out.reserve(32);
+        while (_p < _n && _s[_p] != '"')
         {
             char c = _s[_p++];
-            if (c == '\\' && _p < _s.size())
+            if (c == '\\' && _p < _n)
             {
                 char e = _s[_p++];
                 switch (e)
                 {
-                    case 'n': out += '\n'; break;
-                    case 't': out += '\t'; break;
-                    case 'u': out += '?'; _p += 4; break;
-                    default: out += e; break;
+                    case 'n': out.append('\n'); break;
+                    case 't': out.append('\t'); break;
+                    case 'u': out.append('?'); _p += 4; break;
+                    default: out.append(e); break;
                 }
             }
             else
-                out += c;
+                out.append(c);
         }
-        if (_p >= _s.size())
+        if (_p >= _n)
             return false;
         ++_p;
+        str = out.getString().clone();
         return true;
     }
 
 public:
-    JsonReader(const std::string& s) : _s(s) {}
+    JsonReader(const td::String& s) : _s(s.c_str()), _n(s.length()) {}
 
     bool parse(JsonValue& v)
     {
         ws();
-        if (_p >= _s.size())
+        if (_p >= _n)
             return false;
         char c = _s[_p];
         if (c == '{')
@@ -98,18 +110,18 @@ public:
             while (true)
             {
                 ws();
-                std::string key;
+                td::String key;
                 if (!parseString(key))
                     return false;
                 ws();
-                if (_p >= _s.size() || _s[_p] != ':')
+                if (_p >= _n || _s[_p] != ':')
                     return false;
                 ++_p;
                 if (!parse(v.obj[key]))
                     return false;
                 ws();
-                if (_p < _s.size() && _s[_p] == ',') { ++_p; continue; }
-                if (_p < _s.size() && _s[_p] == '}') { ++_p; return true; }
+                if (_p < _n && _s[_p] == ',') { ++_p; continue; }
+                if (_p < _n && _s[_p] == '}') { ++_p; return true; }
                 return false;
             }
         }
@@ -125,8 +137,8 @@ public:
                 if (!parse(v.arr.back()))
                     return false;
                 ws();
-                if (_p < _s.size() && _s[_p] == ',') { ++_p; continue; }
-                if (_p < _s.size() && _s[_p] == ']') { ++_p; return true; }
+                if (_p < _n && _s[_p] == ',') { ++_p; continue; }
+                if (_p < _n && _s[_p] == ']') { ++_p; return true; }
                 return false;
             }
         }
@@ -135,25 +147,25 @@ public:
             v.type = JsonValue::Type::String;
             return parseString(v.str);
         }
-        if (_s.compare(_p, 4, "true") == 0) { v.type = JsonValue::Type::Bool; v.b = true; _p += 4; return true; }
-        if (_s.compare(_p, 5, "false") == 0) { v.type = JsonValue::Type::Bool; _p += 5; return true; }
-        if (_s.compare(_p, 4, "null") == 0) { _p += 4; return true; }
-        if (_s.compare(_p, 3, "NaN") == 0) { v.type = JsonValue::Type::Number; v.num = 0; _p += 3; return true; }
+        if (at("true")) { v.type = JsonValue::Type::Bool; v.b = true; _p += 4; return true; }
+        if (at("false")) { v.type = JsonValue::Type::Bool; _p += 5; return true; }
+        if (at("null")) { _p += 4; return true; }
+        if (at("NaN")) { v.type = JsonValue::Type::Number; v.num = 0; _p += 3; return true; }
         char* end = nullptr;
-        v.num = std::strtod(_s.c_str() + _p, &end);
-        if (end == _s.c_str() + _p)
+        v.num = std::strtod(_s + _p, &end);
+        if (end == _s + _p)
             return false;
         v.type = JsonValue::Type::Number;
-        _p = end - _s.c_str();
+        _p = (size_t) (end - _s);
         return true;
     }
 };
 
 struct PfFeeder
 {
-    std::string id;
-    std::string side;
-    std::string kind;
+    td::String id;
+    td::String side;
+    td::String kind;
     double P_bus = 0, Q_bus = 0;     //MW, MVar into the bus
     bool hasTerminal = false;         //sources
     double V_term = 0, angle = 0;     //pu, deg
@@ -167,7 +179,7 @@ struct PowerFlow
     double V_left = 0, V_right = 0;   //bus voltages, pu
     std::vector<PfFeeder> feeders;
 
-    const PfFeeder* find(const std::string& id) const
+    const PfFeeder* find(const td::String& id) const
     {
         for (const auto& f : feeders)
             if (f.id == id)
@@ -175,15 +187,16 @@ struct PowerFlow
         return nullptr;
     }
 
-    bool load(const std::string& fileName)
+    bool load(const td::String& fileName)
     {
         *this = PowerFlow();
-        std::ifstream f(fileName);
+        std::ifstream f(fileName.c_str(), std::ios::binary);
         if (!f)
             return false;
-        std::stringstream ss;
-        ss << f.rdbuf();
-        std::string txt = ss.str();
+        std::vector<char> buf((std::istreambuf_iterator<char>(f)), std::istreambuf_iterator<char>());
+        if (buf.empty())
+            return false;
+        td::String txt(buf.data(), buf.size());
         JsonValue root;
         JsonReader rd(txt);
         if (!rd.parse(root) || root.type != JsonValue::Type::Object)

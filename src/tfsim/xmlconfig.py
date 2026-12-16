@@ -245,7 +245,7 @@ def tune_petersen(sides, cfg, w, verbose=False):
     return out
 
 
-def pi_spec(el, w: float) -> dict:
+def pi_spec(el, w: float, ident: str = "") -> dict:
     if el is None:
         return {"use": False}
     a = el.attrib
@@ -255,7 +255,11 @@ def pi_spec(el, w: float) -> dict:
     out = {"use": True, "R1": r1, "L1": x1 / w, "C1": b1 / w,
            "R0": _f(a, "R0", r1), "L0": _f(a, "X0", x1) / w, "C0": _f(a, "B0_uS", b1 * 1e6) * 1e-6 / w}
     if out["C1"] <= 0 or out["C0"] <= 0:
-        raise ValueError("a pi equivalent in service needs B1_uS > 0 and B0_uS > 0")
+        # the pi section keeps its shunt capacitor voltages as states, so a zero susceptance has no model
+        who = f"{ident}: " if ident else ""
+        raise ValueError(f"{who}a pi equivalent in service needs B1_uS > 0 and B0_uS > 0 "
+                         f"(got B1_uS={out['C1'] * w * 1e6:g}, B0_uS={out['C0'] * w * 1e6:g}); "
+                         "give the shunt susceptance or set use=\"false\"")
     return out
 
 
@@ -274,7 +278,7 @@ def _chain(el, kv_end, kv_bus, w, ident, init_states):
         closed = _state(sw_el.attrib["closed"])
     if sw_id in init_states:
         closed = init_states[sw_id]
-    return xf, pi_spec(el.find("Pi"), w), {"use": sw_el is not None, "closed": closed, "id": sw_id}
+    return xf, pi_spec(el.find("Pi"), w, ident), {"use": sw_el is not None, "closed": closed, "id": sw_id}
 
 
 # ----------------------------------------------------------------------------

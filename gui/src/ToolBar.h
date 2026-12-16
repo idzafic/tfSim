@@ -1,5 +1,5 @@
 //
-//  TFSimGUI - main toolbar: New, Open, Save, Solve, Power flow.
+//  TFSimGUI - main toolbar: New, Open, Save, Power flow, Solve.
 //  Vector symbols (res/symbols/toolbar) drawn in the system text colour.
 //
 #pragma once
@@ -29,10 +29,11 @@ public:
         addItem(tr("Open"), &_symOpen, tr("openTT"), 20, 0, 0, 10);
         addItem(tr("Save"), &_symSave, tr("SaveTT"), 20, 0, 0, 20);
         addSpaceItem();
-        auto pos = addItem(tr("Solve"), &_symSolve, tr("SolveTT"), 30, 0, 0, 10);
-        _pSolve = getItem(pos);
-        pos = addItem(tr("PowerFlow"), &_symPF, tr("PowerFlowTT"), 30, 0, 0, 20);
+        //power flow first: the simulation (time domain solve) is the last stage
+        auto pos = addItem(tr("PowerFlow"), &_symPF, tr("PowerFlowTT"), 30, 0, 0, 20);
         _pPF = getItem(pos);
+        pos = addItem(tr("Solve"), &_symSolve, tr("SolveTT"), 30, 0, 0, 10);
+        _pSolve = getItem(pos);
     }
 
     void enableSolve(bool bEnable)

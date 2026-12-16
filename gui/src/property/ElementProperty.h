@@ -8,7 +8,8 @@
 #include <td/String.h>
 #include <deque>
 #include <vector>
-#include <string>
+#include <td/MutableString.h>
+#include <cstring>
 #include <functional>
 #include <cstdlib>
 #include <cstdio>
@@ -20,53 +21,51 @@
 namespace prop
 {
     //vector group "YNd5" <-> hv "YN", lv "d", clock 5
-    inline void splitVec(const std::string& g, std::string& hv, std::string& lv, int& clock)
+    inline void splitVec(const td::String& g, td::String& hv, td::String& lv, int& clock)
     {
+        const char* p = g.c_str();
         size_t i = 0;
-        hv.clear();
-        lv.clear();
-        while (i < g.size() && isupper((unsigned char) g[i])) hv += g[i++];
-        while (i < g.size() && islower((unsigned char) g[i])) lv += g[i++];
-        clock = (i < g.size()) ? atoi(g.c_str() + i) : 0;
-        if (hv.empty()) hv = "YN";
-        if (lv.empty()) lv = "yn";
+        while (p[i] && isupper((unsigned char) p[i]))
+            ++i;
+        size_t j = i;
+        while (p[j] && islower((unsigned char) p[j]))
+            ++j;
+        hv = (i > 0) ? td::String(p, i) : td::String("YN");
+        lv = (j > i) ? td::String(p + i, j - i) : td::String("yn");
+        clock = p[j] ? atoi(p + j) : 0;
     }
 
     //string lists for combos must outlive the editors
     inline std::vector<td::String>& comboStrings(const char* items)
     {
-        static std::deque<std::pair<std::string, std::vector<td::String>>> s_lists;
+        static std::deque<std::pair<td::String, std::vector<td::String>>> s_lists;
         for (auto& l : s_lists)
-            if (l.first == items)
+            if (l.first.cCompare(items) == 0)
                 return l.second;
-        s_lists.push_back({items, {}});
+        s_lists.push_back({td::String(items), {}});
         auto& v = s_lists.back().second;
-        std::string s(items);
-        size_t b = 0;
+        const char* b = items;
         while (true)
         {
-            size_t e = s.find('|', b);
-            v.push_back(td::String(s.substr(b, e == std::string::npos ? std::string::npos : e - b)));
-            if (e == std::string::npos)
+            const char* e = strchr(b, '|');
+            v.push_back(td::String(b, e ? (size_t) (e - b) : strlen(b)));
+            if (!e)
                 break;
             b = e + 1;
         }
         return v;
     }
 
-    inline int comboIndex(const char* items, const std::string& val)
+    inline int comboIndex(const char* items, const td::String& val)
     {
         auto& l = comboStrings(items);
         for (size_t i = 0; i < l.size(); ++i)
-            if (val == l[i].c_str())
+            if (val == l[i])
                 return (int) i;
         //case insensitive second try
         for (size_t i = 0; i < l.size(); ++i)
-        {
-            std::string a(l[i].c_str()), b(val);
-            if (a.size() == b.size() && std::equal(a.begin(), a.end(), b.begin(), [](char x, char y) { return tolower(x) == tolower(y); }))
+            if (val.cCompareNoCase(l[i].c_str()) == 0)
                 return (int) i;
-        }
         return 0;
     }
 
@@ -83,16 +82,16 @@ namespace prop
         }
     }
 
-    inline std::string toS(const td::Variant& v)
+    inline td::String toS(const td::Variant& v)
     {
-        return std::string(v.toString().c_str());
+        return v.toString();
     }
 
-    inline std::string num(double d)
+    inline td::String num(double d)
     {
-        char buf[48];
-        snprintf(buf, sizeof(buf), "%.10g", d);
-        return buf;
+        td::String s;
+        s.format("%.10g", d);
+        return s;
     }
 
     inline td::String label(const char* id)
@@ -201,7 +200,7 @@ protected:
             case FK::VecLV:
             case FK::VecClock:
             {
-                std::string hv, lv;
+                td::String hv, lv;
                 int clk = 0;
                 prop::splitVec(d.attr(el, "connection", "YNyn0"), hv, lv, clk);
                 if (f.kind == FK::VecClock)
@@ -210,12 +209,12 @@ protected:
             }
             case FK::Combo:
             {
-                std::string s = d.attr(el, f.attr, "");
-                td::INT4 idx = s.empty() ? 0 : (td::INT4) prop::comboIndex(f.combo, s);
+                td::String s = d.attr(el, f.attr, "");
+                td::INT4 idx = s.isEmpty() ? 0 : (td::INT4) prop::comboIndex(f.combo, s);
                 return td::Variant(idx);
             }
             default:
-                return td::Variant(td::String(d.attr(el, f.attr, "")));
+                return td::Variant(d.attr(el, f.attr, ""));
         }
     }
 
@@ -224,7 +223,7 @@ protected:
     {
         if (f.kind == FK::Group || f.kind == FK::ReadOnly)
             return false;
-        std::string newVal;
+        td::String newVal;
         switch (f.kind)
         {
             case FK::Real:
@@ -240,7 +239,7 @@ protected:
                 long k = lround(prop::toD(v));
                 if (lround(prop::toD(readField(f))) == k)
                     return false;
-                newVal = std::to_string(k);
+                newVal.format("%ld", k);
                 break;
             }
             case FK::Bool:
@@ -261,7 +260,7 @@ protected:
                 if (cur == nv)
                     return false;
                 const XmlDoc& d = _model->doc();
-                std::string hv, lv;
+                td::String hv, lv;
                 int clk = 0;
                 prop::splitVec(d.attr(xml(), "connection", "YNyn0"), hv, lv, clk);
                 if (f.kind == FK::VecClock)
@@ -275,9 +274,9 @@ protected:
                     auto& l = prop::comboStrings(f.combo);
                     if (nv < 0 || nv >= (long) l.size())
                         return false;
-                    (f.kind == FK::VecHV ? hv : lv) = l[(size_t) nv].c_str();
+                    (f.kind == FK::VecHV ? hv : lv) = l[(size_t) nv];
                 }
-                newVal = hv + lv + std::to_string(clk);
+                newVal.format("%s%s%d", hv.c_str(), lv.c_str(), clk);
                 break;
             }
             case FK::BoolCombo:
@@ -296,9 +295,9 @@ protected:
                     return false;
                 const XmlDoc& d = _model->doc();
                 int el = d.path(xml(), f.sub);
-                std::string cur = d.attr(el, f.attr, "");
-                newVal = l[(size_t) idx].c_str();
-                if (cur == newVal || (cur.empty() && idx == 0))
+                td::String cur = d.attr(el, f.attr, "");
+                newVal = l[(size_t) idx];
+                if (cur == newVal || (cur.isEmpty() && idx == 0))
                     return false; //unchanged, or the default that a missing attribute already means
                 break;
             }
@@ -318,10 +317,10 @@ protected:
             return false;
         XmlDoc& doc = _model->doc();
         //a new <Machine> without a model is the sixth order model in tfsim: keep the classical machine shown here
-        if (std::string(f.sub) == "Machine" && !doc.hasAttr(el, "model"))
+        if (f.sub && strcmp(f.sub, "Machine") == 0 && !doc.hasAttr(el, "model"))
             doc.setAttr(el, "model", "classical");
         doc.setAttr(el, f.attr, newVal);
-        if (isController() && std::string(f.attr) == "type")
+        if (isController() && f.attr && strcmp(f.attr, "type") == 0)
             _typeChanged = true;
         _model->setModified(true);
         return true;
@@ -333,18 +332,18 @@ protected:
         _typeChanged = false;
         XmlDoc& d = _model->doc();
         int el = xml();
-        std::string type = d.attr(el, "type", "");
+        td::String type = d.attr(el, "type", "");
         size_t n = 0;
         const Field* fl = ctlFields(_elem.kind, type, n);
         if (!fl)
             return;
-        for (const std::string& a : d.attrNames(el))
+        for (const td::String& a : d.attrNames(el))
         {
-            if (a == "use" || a == "type")
+            if (a.compareConstStr("use") || a.compareConstStr("type"))
                 continue;
             bool known = false;
             for (size_t i = 0; i < n && !known; ++i)
-                known = (a == fl[i].attr);
+                known = (a.cCompare(fl[i].attr) == 0);
             if (!known)
                 d.removeAttr(el, a.c_str());
         }
@@ -352,7 +351,7 @@ protected:
 
 public:
     //field table of a controller type (nullptr for an unknown type)
-    static const Field* ctlFields(Kind k, const std::string& type, size_t& n, int* pIdx = nullptr)
+    static const Field* ctlFields(Kind k, const td::String& type, size_t& n, int* pIdx = nullptr)
     {
         const CtlType* t = nullptr;
         size_t cnt = 0;
@@ -361,9 +360,10 @@ public:
         else if (k == Kind::Governor) { t = g_governorTypes; cnt = countOf2(g_governorTypes); }
         for (size_t i = 0; i < cnt; ++i)
         {
-            std::string a(t[i].type), b(type);
-            std::transform(b.begin(), b.end(), b.begin(), ::toupper);
-            if (a == b || (a == "IEEET1" && b == "DC1A") || (i == 0 && b.empty()))
+            const char* a = t[i].type;
+            bool same = type.cCompareNoCase(a) == 0;
+            bool alias = strcmp(a, "IEEET1") == 0 && type.cCompareNoCase("DC1A") == 0;
+            if (same || alias || (i == 0 && type.isEmpty()))
             {
                 n = t[i].n;
                 if (pIdx)
@@ -451,7 +451,7 @@ protected:
     NetworkModel* _model = nullptr;
     Element _elem;
     std::function<void()> _onChanged;
-    std::function<void(const std::string&)> _onError;
+    std::function<void(const td::String&)> _onError;
 public:
     static void createProperties(gui::Properties& props)
     {
@@ -499,17 +499,17 @@ public:
     }
 
     void onChanged(const std::function<void()>& fn) { _onChanged = fn; }
-    void onError(const std::function<void(const std::string&)>& fn) { _onError = fn; }
+    void onError(const std::function<void(const td::String&)>& fn) { _onError = fn; }
 
     void getValues(gui::PropertyValues& pv) const override
     {
         if (!_model)
             return;
-        pv.setValueByKey((td::UINT4) Key::Id, td::Variant(td::String(_elem.id)));
-        std::string owner = _elem.owner == "FAULT" ? std::string(_elem.slot == 0 ? "Fault resistor" : "Fault arc") : _elem.owner;
-        pv.setValueByKey((td::UINT4) Key::Owner, td::Variant(td::String(owner)));
+        pv.setValueByKey((td::UINT4) Key::Id, td::Variant(_elem.id));
+        td::String owner = _elem.owner.compareConstStr("FAULT") ? td::String(_elem.slot == 0 ? "Fault resistor" : "Fault arc") : _elem.owner;
+        pv.setValueByKey((td::UINT4) Key::Owner, td::Variant(owner));
         pv.setValueByKey((td::UINT4) Key::Initial, td::Variant((td::INT4) (_model->initialClosed(_elem.id) ? 0 : 1)));
-        pv.setValueByKey((td::UINT4) Key::Times, td::Variant(td::String(_model->togglesOf(_elem.id))));
+        pv.setValueByKey((td::UINT4) Key::Times, td::Variant(_model->togglesOf(_elem.id)));
         td::INT4 n = 0;
         for (const Toggle& t : _model->toggles())
             if (t.sw == _elem.id)
@@ -532,10 +532,10 @@ public:
         }
         else if (key == (td::UINT4) Key::Times)
         {
-            std::string s = prop::toS(v);
+            td::String s = prop::toS(v);
             if (s == _model->togglesOf(_elem.id))
                 return;
-            std::string err;
+            td::String err;
             if (!_model->setTogglesOf(_elem.id, s, &err))
             {
                 if (_onError) _onError(err);

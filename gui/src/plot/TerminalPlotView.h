@@ -8,7 +8,7 @@
 #include <gui/VerticalLayout.h>
 #include <gui/plot/View.h>
 #include <gui/Font.h>
-#include <string>
+#include <td/String.h>
 #include <vector>
 #include "Comtrade.h"
 
@@ -28,52 +28,52 @@ class TerminalPlotView : public gui::View
 protected:
     gui::VerticalLayout _vl;
     gui::plot::View _plot;
-    std::string _configFile;   //network file the plot belongs to
-    std::string _terminal;     //LEFT or RIGHT
+    td::String _configFile;   //network file the plot belongs to
+    td::String _terminal;     //LEFT or RIGHT
     bool _voltage;             //true: voltages, false: currents
 
-    static td::ColorID phaseColor(const std::string& ph, size_t k)
+    static td::ColorID phaseColor(const td::String& ph, size_t k)
     {
-        if (ph == "A") return td::ColorID::Red;
-        if (ph == "B") return td::ColorID::Green;
-        if (ph == "C") return td::ColorID::Blue;
+        if (ph.compareConstStr("A")) return td::ColorID::Red;
+        if (ph.compareConstStr("B")) return td::ColorID::Green;
+        if (ph.compareConstStr("C")) return td::ColorID::Blue;
         static const td::ColorID c[] = {td::ColorID::Red, td::ColorID::Green, td::ColorID::Blue, td::ColorID::DarkOrange};
         return c[k % 4];
     }
 
-    static void fill(gui::plot::View& pv, const Comtrade& ct, bool voltage, const std::string& title)
+    static void fill(gui::plot::View& pv, const Comtrade& ct, bool voltage, const td::String& title)
     {
         pv.reset();
         std::vector<double> x(ct.tMs.begin(), ct.tMs.end());
         size_t k = 0;
         size_t nPlots = 0;
         for (const ComtradeChannel& ch : ct.analog)
-            if ((ch.unit == "V" || ch.unit == "kV") == voltage)
+            if ((ch.unit.compareConstStr("V") || ch.unit.compareConstStr("kV")) == voltage)
                 ++nPlots;
         pv.reservePlots(nPlots, 0, 0, 0, 0, 1);
         for (const ComtradeChannel& ch : ct.analog)
         {
-            bool isV = (ch.unit == "V" || ch.unit == "kV");
+            bool isV = (ch.unit.compareConstStr("V") || ch.unit.compareConstStr("kV"));
             if (isV != voltage)
                 continue;
             double scale = 1e-3;
-            if (ch.unit == "kV" || ch.unit == "kA")
+            if (ch.unit.compareConstStr("kV") || ch.unit.compareConstStr("kA"))
                 scale = 1;
             std::vector<double> y(ch.values.size());
             for (size_t i = 0; i < y.size(); ++i)
                 y[i] = ch.values[i] * scale;
             pv.addFunction(x.data(), y.data(), std::min(x.size(), y.size()), phaseColor(ch.phase, k++), 1.5f,
-                           gui::plot::View::Pattern(td::LinePattern::Solid), td::String(ch.name));
+                           gui::plot::View::Pattern(td::LinePattern::Solid), ch.name);
         }
         pv.setxAxisName(td::String("t (ms)"), false);
-        pv.setyAxisName(td::String(title), false);
+        pv.setyAxisName(title, false);
         pv.showLegend(true);
         pv.showAsInitial();
         pv.reDraw();
     }
 
 public:
-    TerminalPlotView(const std::string& configFile, const std::string& terminal, bool voltage)
+    TerminalPlotView(const td::String& configFile, const td::String& terminal, bool voltage)
     : _vl(1)
     , _plot(font(), font(), td::ColorScheme::Auto)
     , _configFile(configFile)
@@ -85,8 +85,8 @@ public:
         setLayout(&_vl);
     }
 
-    const std::string& getConfigFile() const { return _configFile; }
-    const std::string& getTerminal() const { return _terminal; }
+    const td::String& getConfigFile() const { return _configFile; }
+    const td::String& getTerminal() const { return _terminal; }
     bool isVoltage() const { return _voltage; }
 
     void setData(const Comtrade& ct)

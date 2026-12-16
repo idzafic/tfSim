@@ -6,7 +6,8 @@
 //  parsed again (the files are a few kB). Element indices stay valid because edits never add or remove elements.
 //
 #pragma once
-#include <string>
+#include <td/String.h>
+#include <td/MutableString.h>
 #include <vector>
 
 class XmlDoc
@@ -14,7 +15,7 @@ class XmlDoc
 public:
     struct Attr
     {
-        std::string name;
+        td::String name;
         size_t valPos = 0;   //position of the first character of the value (after the quote)
         size_t valLen = 0;
         char quote = '"';
@@ -22,7 +23,7 @@ public:
 
     struct Elem
     {
-        std::string name;
+        td::String name;
         int parent = -1;
         int depth = 0;
         size_t tagBegin = 0;     //position of '<'
@@ -34,21 +35,23 @@ public:
     };
 
 protected:
-    std::string _text;
+    td::String _text;
     std::vector<Elem> _elems;
-    std::string _error;
+    td::String _error;
 
     bool parse();
-    static std::string unescape(const std::string& s);
+    static td::String unescape(const char* p, size_t len);
+    //replaces len characters at pos with ins (insLen characters) and parses the document again
+    bool splice(size_t pos, size_t len, const td::String& ins);
 
 public:
-    static std::string escape(const std::string& s);
+    static td::String escape(const td::String& s);
 
-    bool load(const std::string& fileName);
-    bool save(const std::string& fileName) const;
-    bool setText(const std::string& text);
-    const std::string& getText() const { return _text; }
-    const std::string& getError() const { return _error; }
+    bool load(const td::String& fileName);
+    bool save(const td::String& fileName) const;
+    bool setText(const td::String& text);
+    const td::String& getText() const { return _text; }
+    const td::String& getError() const { return _error; }
 
     size_t size() const { return _elems.size(); }
     const Elem& elem(int i) const { return _elems[(size_t) i]; }
@@ -63,21 +66,21 @@ public:
     int findWith(const char* name, const char* attrName, const char* value) const;
 
     bool hasAttr(int el, const char* attr) const;
-    std::string attr(int el, const char* attr, const char* defVal = "") const;
+    td::String attr(int el, const char* attr, const char* defVal = "") const;
     double attrD(int el, const char* attr, double defVal = 0) const;
     bool attrB(int el, const char* attr, bool defVal = false) const;
 
     //replaces or inserts the attribute; returns false if the element does not exist
-    bool setAttr(int el, const char* attr, const std::string& value);
+    bool setAttr(int el, const char* attr, const td::String& value);
     bool setAttrD(int el, const char* attr, double value);
     //removes the attribute (and the white space before it); false if it does not exist
     bool removeAttr(int el, const char* attr);
     //names of all attributes of the element, in document order
-    std::vector<std::string> attrNames(int el) const;
+    std::vector<td::String> attrNames(int el) const;
 
     //appends an empty child element <name /> and returns its index (indices after it shift by one)
     int addChild(int parent, const char* name);
 
-    std::string innerText(int el) const;
-    bool setInnerText(int el, const std::string& txt);
+    td::String innerText(int el) const;
+    bool setInnerText(int el, const td::String& txt);
 };

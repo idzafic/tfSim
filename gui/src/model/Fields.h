@@ -36,6 +36,18 @@ static const char* const SOLVER_LIST = "gl2|gl4|gl6|radau3|radau5|liiia2|liiia4|
 static const char* const FAULT_LIST = "A-G|B-G|C-G|AB|BC|CA|AB-G|BC-G|CA-G|ABC|ABC-G";
 static const char* const NEUTRAL_LIST = "solid|isolated|impedance|petersen";
 
+//pi equivalent of a source chain (bound to its <Pi> element), between the transformer and the switch.
+//Series impedance and total shunt susceptance per sequence. A passive pi has equal positive and negative
+//sequence data, so sequence 1 also gives sequence 2.
+static const Field g_piFields[] = {
+    F_GRP("grpPi"),
+    F_BC("piModel", "", "use", "none|pi section"),
+    F_GRP("grpPiSeq12"),
+    F_R("piR1", "", "R1", 0.35), F_R("piX1", "", "X1", 2.9), F_R("piB1", "", "B1_uS", 40),
+    F_GRP("grpPiSeq0"),
+    F_R("piR0", "", "R0", 2.8), F_R("piX0", "", "X0", 9.7), F_R("piB0", "", "B0_uS", 25),
+};
+
 //transformer of a source chain (bound to its <Transformer> element)
 static const Field g_transformerFields[] = {
     F_GRP("grpXfmr"),
@@ -114,10 +126,6 @@ static const Field g_generatorFields[] = {
     F_R("Tdo_p", "Machine", "Tdo_p", 8), F_R("Tqo_p", "Machine", "Tqo_p", 0.4),
     F_R("Tdo_pp", "Machine", "Tdo_pp", 0.03), F_R("Tqo_pp", "Machine", "Tqo_pp", 0.05),
     F_R("S10", "Machine", "S10", 0), F_R("S12", "Machine", "S12", 0),
-    F_GRP("grpPi"),
-    F_BC("piModel", "Pi", "use", "none|pi section"),
-    F_R("R1", "Pi", "R1", 0), F_R("X1", "Pi", "X1", 0), F_R("B1_uS", "Pi", "B1_uS", 0),
-    F_R("R0", "Pi", "R0", 0), F_R("X0", "Pi", "X0", 0), F_R("B0_uS", "Pi", "B0_uS", 0),
 };
 
 static const Field g_ibrFields[] = {
@@ -149,9 +157,6 @@ static const Field g_ibrFields[] = {
     F_R("Vdc", "Control", "Vdc", 0),
     F_GRP("grpFilter"),
     F_R("R1", "Filter", "R1", 0), F_R("X1", "Filter", "X1", 0),
-    F_GRP("grpPi"),
-    F_BC("piModel", "Pi", "use", "none|pi section"),
-    F_R("R1", "Pi", "R1", 0), F_R("X1", "Pi", "X1", 0), F_R("B1_uS", "Pi", "B1_uS", 0),
 };
 
 static const Field g_loadFields[] = {
@@ -167,9 +172,6 @@ static const Field g_loadFields[] = {
     F_R("t_start_ms", "", "t_start_ms", 0),
     F_GRP("grpZIP"),
     F_R("aZ", "", "aZ", 1), F_R("aI", "", "aI", 0), F_R("aP", "", "aP", 0),
-    F_GRP("grpPi"),
-    F_BC("piModel", "Pi", "use", "none|pi section"),
-    F_R("R1", "Pi", "R1", 0), F_R("X1", "Pi", "X1", 0), F_R("B1_uS", "Pi", "B1_uS", 0),
 };
 
 static const Field g_lineFields[] = {

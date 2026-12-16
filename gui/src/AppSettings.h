@@ -3,7 +3,7 @@
 //
 #pragma once
 #include <mu/IAppProperties.h>
-#include <string>
+#include <td/String.h>
 #include <filesystem>
 #include "model/NetworkModel.h"
 
@@ -15,8 +15,8 @@ class AppSettings
 {
     mu::IAppProperties* _props = nullptr;
 public:
-    std::string python;
-    std::string tfsimSrc;
+    td::String python;
+    td::String tfsimSrc;
 
     static AppSettings& get()
     {
@@ -24,11 +24,11 @@ public:
         return s;
     }
 
-    static std::string defaultPython()
+    static td::String defaultPython()
     {
         namespace fs = std::filesystem;
 #ifdef MU_WINDOWS
-        return "python";
+        return td::String("python");
 #else
         const char* cand[] = {
             "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13",
@@ -40,20 +40,20 @@ public:
         {
             std::error_code ec;
             if (fs::exists(c, ec))
-                return c;
+                return td::String(c);
         }
-        return "python3";
+        return td::String("python3");
 #endif
     }
 
-    static std::string defaultSrc()
+    static td::String defaultSrc()
     {
         namespace fs = std::filesystem;
         std::error_code ec;
         fs::path p(TFSIM_SRC_DIR);
         if (!p.empty() && fs::exists(p / "tfsim" / "api.py", ec))
-            return fs::weakly_canonical(p, ec).string();
-        return "";
+            return td::String(fs::weakly_canonical(p, ec));
+        return td::String();
     }
 
     void load(mu::IAppProperties* props)
@@ -63,12 +63,10 @@ public:
         tfsimSrc = defaultSrc();
         if (_props)
         {
-            td::String py = _props->getValue("tfsim/python", python.c_str());
-            td::String src = _props->getValue("tfsim/src", tfsimSrc.c_str());
-            python = py.c_str();
-            tfsimSrc = src.c_str();
+            python = _props->getValue("tfsim/python", python.c_str());
+            tfsimSrc = _props->getValue("tfsim/src", tfsimSrc.c_str());
         }
-        if (python.empty())
+        if (python.isEmpty())
             python = defaultPython();
     }
 
@@ -80,8 +78,10 @@ public:
         _props->setValue("tfsim/src", tfsimSrc.c_str());
     }
 
-    static std::string outDir(const NetworkModel& model)
+    static td::String outDir(const NetworkModel& model)
     {
-        return model.getFolder() + "/tfsim_out/" + model.getName();
+        td::String d;
+        d.format("%s/tfsim_out/%s", model.getFolder().c_str(), model.getName().c_str());
+        return d;
     }
 };

@@ -14,7 +14,7 @@ class PropertyEditors : public gui::PropertyEditorSwitcher
 {
     struct Lists
     {
-        gui::Properties general, generator, ibr, load, line, fault, seriesComp, arrester, ied, ct, vt, xfmr, dc, sw;
+        gui::Properties general, generator, ibr, load, line, fault, seriesComp, arrester, ied, ct, vt, xfmr, dc, pi, sw;
         std::deque<gui::Properties> exc, pss, gov;
         Lists()
         {
@@ -31,6 +31,7 @@ class PropertyEditors : public gui::PropertyEditorSwitcher
             prop::createProperties(g_vtFields, countOf(g_vtFields), vt);
             prop::createProperties(g_transformerFields, countOf(g_transformerFields), xfmr);
             prop::createProperties(g_dcFields, countOf(g_dcFields), dc);
+            prop::createProperties(g_piFields, countOf(g_piFields), pi);
             for (const CtlType& t : g_exciterTypes) { exc.emplace_back(); prop::createProperties(t.fields, t.n, exc.back()); }
             for (const CtlType& t : g_pssTypes) { pss.emplace_back(); prop::createProperties(t.fields, t.n, pss.back()); }
             for (const CtlType& t : g_governorTypes) { gov.emplace_back(); prop::createProperties(t.fields, t.n, gov.back()); }
@@ -79,6 +80,7 @@ public:
         addView(&make("peExciter", &l.exc[0]));
         addView(&make("pePSS", &l.pss[0]));
         addView(&make("peGovernor", &l.gov[0]));
+        addView(&make("pePi", &l.pi));
         addView(&make("peSwitch", &l.sw));
         for (size_t i = 1; i < NEXC; ++i) addView(&make("peExciter", &l.exc[i]));
         for (size_t i = 1; i < NPSS; ++i) addView(&make("pePSS", &l.pss[i]));
@@ -114,6 +116,7 @@ public:
             case Kind::VT: n = countOf(g_vtFields); return g_vtFields;
             case Kind::Transformer: n = countOf(g_transformerFields); return g_transformerFields;
             case Kind::DCSource: n = countOf(g_dcFields); return g_dcFields;
+            case Kind::Pi: n = countOf(g_piFields); return g_piFields;
             case Kind::General: n = countOf(g_generalFields); return g_generalFields;
             default: n = 0; return nullptr;
         }
