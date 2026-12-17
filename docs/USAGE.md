@@ -1,6 +1,6 @@
 # Using tfSim
 
-tfSim (Transient Fault Simulation) is used in three ways:
+tfSim (Transient Fault Simulator) is used in three ways:
 
 1. With the pip module `tfSim`, from the command line or from Python. Nothing has to be built.
 2. By executing or extending the Python sources of this repository.
@@ -46,6 +46,15 @@ The script `scripts/install_wheel.sh` creates a virtual environment and installs
 ```bash
 scripts/install_wheel.sh                                  # newest wheel, into .venv
 scripts/install_wheel.sh wheels/tfsim-0.2.0-py3-none-any.whl ~/tfsim-env
+```
+
+The wheel is built with `scripts/build_wheel.sh` (into `dist/`). The script `scripts/wheel_to_usb.sh` builds it on
+the RAM disk, checks that it installs, and copies the wheel, the source archive and their SHA-256 sums to the backup drive,
+`/Volumes/Backup/tfSim/YYYYMMDD/` (another folder with `TFSIM_BACKUP`):
+
+```bash
+scripts/build_wheel.sh
+scripts/wheel_to_usb.sh
 ```
 
 The installation is checked with:

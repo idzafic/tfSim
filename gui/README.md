@@ -1,6 +1,6 @@
 # tfSimGUI
 
-tfSimGUI is the desktop application of **tfSim** (Transient Fault Simulation). You edit the network and the
+tfSimGUI is the desktop application of **tfSim** (Transient Fault Simulator). You edit the network and the
 switching scenario, run tfsim, and look at the COMTRADE records from both line ends without touching the XML.
 It is a C++ app built on the natID GUI framework (natGUI and natPlot, [github.com/idzafic/natID](https://github.com/idzafic/natID)). It has been built and tested on macOS.
 The code has Windows and Linux paths too, but those are not tested yet.
@@ -210,6 +210,13 @@ If tfsim fails, the app shows the end of its output.
 `isolated_delta.xml`, `isolated_star.xml` and `generators_dynamic.xml`. Each one applies an A-G fault at
 20 ms (`S7 20`).
 
+**File > Examples** lists these networks and the demo configurations (`examples/demos/configs` of the tfSim
+repository). An installed app carries all of them in its resources. Their folder is read only there, so the results
+of an example go to `Documents/tfSim/tfsim_out/<name>`.
+
+**App menu > About tfSim** shows the version of the app and of the tfsim package in use, the required Python
+version and packages, the interpreter in use and the result of its check.
+
 ---
 
 # Part 2. Building and developing
@@ -250,11 +257,20 @@ on Windows and `tfSimGUI` on Linux.
 
 ### Python
 
-Solve needs a Python 3 that has **numpy** and **scipy**. The app uses the first of these that exists:
+Solve needs Python 3.10 or newer with **numpy**, **scipy** and **matplotlib** (the versions of `requires-python`
+and `dependencies` in `pyproject.toml`, read at build time). The app uses the first of these that exists:
 `/Library/Frameworks/Python.framework/Versions/3.13/bin/python3.13`, the 3.12 framework,
 `/opt/homebrew/bin/python3`, `/usr/local/bin/python3`, `/usr/bin/python3`, and on Windows `python`.
-It runs tfsim from the source folder `../src` (set at build time). You can change both in the general settings
+At startup it checks that interpreter. If it is missing or too old, or lacks a package, the app looks for a
+suitable one (python.org 3.10 and newer, Homebrew, `/usr/bin`, `~/.venv`, conda; on Windows the `py` launcher and
+`%LOCALAPPDATA%\Programs\Python`) and uses it. If there is none, it shows what to install.
+
+An installed app runs the tfsim package that it carries in its resources (`<res>/python/tfsim`). A development
+build runs tfsim from the source folder `../src` (set at build time). You can change both in the general settings
 (click empty space on the network). The app remembers them.
+
+The installable packages (macOS arm64 and x64, Linux arm64 and x64) are made by `packaging/build_packages.sh`,
+see `packaging/README.md`.
 
 The command that Solve runs is:
 

@@ -1,5 +1,5 @@
 //
-//  TFSimGUI - desktop front end for the tfsim transmission line fault simulator.
+//  TFSimGUI - desktop front end for tfSim, the Transient Fault Simulator (transmission and distribution lines).
 //
 #include "Application.h"
 #include <td/StringConverter.h>

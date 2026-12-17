@@ -2,6 +2,7 @@
 <DevRes>
 	<Translations>
 		<Res id="AT" tr="AT:"/>
+		<Res id="About" tr="About tfSim..."/>
 		<Res id="At" tr="At:"/>
 		<Res id="B_rated_T" tr="Rated flux density (T):"/>
 		<Res id="C1_nF" tr="C1 (nF):"/>
@@ -19,6 +20,7 @@
 		<Res id="E_max_kJ" tr="E_max_kJ:"/>
 		<Res id="Emax" tr="Emax:"/>
 		<Res id="Emin" tr="Emin:"/>
+		<Res id="Examples" tr="Examples"/>
 		<Res id="File" tr="File"/>
 		<Res id="G_S_km" tr="G (S/km):"/>
 		<Res id="Gmax" tr="Gmax:"/>
@@ -165,10 +167,23 @@
 		<Res id="a_Apm" tr="a, shape (A/m):"/>
 		<Res id="aaMode" tr="Anti alias filter:"/>
 		<Res id="aaRatio" tr="Filter corner / fs:"/>
+		<Res id="aboutHome" tr="Home page:"/>
+		<Res id="aboutNatID" tr="Desktop application built with natID (https://github.com/idzafic/natID). License GPL-3.0-or-later."/>
+		<Res id="aboutOK" tr="OK"/>
+		<Res id="aboutPkg" tr="tfsim Python package:"/>
+		<Res id="aboutPy" tr="Python in use:"/>
+		<Res id="aboutPyDeps" tr="Required packages:"/>
+		<Res id="aboutPyNotChecked" tr="not checked yet"/>
+		<Res id="aboutPyProblem" tr="PROBLEM"/>
+		<Res id="aboutPyReq" tr="Required Python:"/>
+		<Res id="aboutPyState" tr="Check:"/>
+		<Res id="aboutSub" tr="Transient Fault Simulator: electromagnetic transients of faults on two terminal lines"/>
+		<Res id="aboutTitle" tr="About tfSim"/>
+		<Res id="aboutVersion" tr="Version:"/>
 		<Res id="afterEnd" tr="Toggle after the end of the simulation"/>
 		<Res id="alpha" tr="alpha:"/>
 		<Res id="angle_deg" tr="angle_deg:"/>
-		<Res id="appTitle" tr="TFSim - transmission line fault simulator"/>
+		<Res id="appTitle" tr="tfSim - Transient Fault Simulator"/>
 		<Res id="arcModel" tr="Arc model:"/>
 		<Res id="arrInstalled" tr="Surge arrester:"/>
 		<Res id="base_MVA" tr="Base (MVA):"/>
@@ -306,6 +321,7 @@
 		<Res id="newSimName" tr="Simulation"/>
 		<Res id="noConfig" tr="No configuration"/>
 		<Res id="noConfigInfo" tr="Open a network configuration first."/>
+		<Res id="noExamples" tr="No examples found"/>
 		<Res id="noise_lsb" tr="Input noise (LSB rms):"/>
 		<Res id="notInService" tr="Switch of an element that is not in service"/>
 		<Res id="nq_pu" tr="Q-V droop (pu):"/>
@@ -346,10 +362,13 @@
 		<Res id="pll_hz" tr="PLL bandwidth (Hz):"/>
 		<Res id="position_km" tr="position_km:"/>
 		<Res id="primary_A" tr="Primary (A):"/>
+		<Res id="pyChecking" tr="Checking Python..."/>
 		<Res id="pyExe" tr="Python:"/>
 		<Res id="pyExeTT" tr="Python interpreter with numpy and scipy"/>
+		<Res id="pyProblemTitle" tr="Python for tfSim is missing or too old"/>
 		<Res id="pySrc" tr="tfsim src:"/>
 		<Res id="pySrcTT" tr="Folder that contains the tfsim package (PYTHONPATH). Empty if tfsim is installed."/>
+		<Res id="pySwitched" tr="Python set to"/>
 		<Res id="qNL" tr="qNL:"/>
 		<Res id="q_exp" tr="Saturation exponent:"/>
 		<Res id="r" tr="r:"/>

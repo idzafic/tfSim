@@ -22,7 +22,7 @@ Each output folder holds:
 
 | File | Content |
 |---|---|
-| `<name>_14000Hz_24bit_LEFT.cfg/.dat`, `..._RIGHT.cfg/.dat` | COMTRADE records (BINARY32, 14 kHz, 24 bit) of both line terminals |
+| `<name>_14000Hz_24bit_LEFT.cfg/.dat`, `..._RIGHT.cfg/.dat` | COMTRADE records (BINARY32, 14 kHz, 24 bit) of both line terminals. They are not kept in the repository: run `python run_demos.py` to write them |
 | `<name>_labels.json` | fault type, location, resistance, events, solver |
 | `<name>_powerflow.json` | prefault power flow |
 | `<name>_14000Hz_24bit_provenance.json`, `..._scenario.json` | all settings of the run |

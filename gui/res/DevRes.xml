@@ -1,5 +1,11 @@
 <?xml version='1.0'?>
-<DevRes version="2026.12.10" regionals="Common/Regionals" displayName="TFSim GUI">
+<!-- version (and versionDate) are set from src/tfsim/__init__.py by packaging/build_packages.sh in its staged copy -->
+<DevRes version="0.2.0" versionDate="2026-12-16" regionals="Common/Regionals" displayName="TFSim GUI"
+		maintainer="Izudin Džafić"
+		email="idzafic@etf.unsa.ba"
+		homePage="https://github.com/idzafic/tfSim"
+		comment="tfSim (Transient Fault Simulator): electromagnetic transients of faults on two terminal lines.
+Needs Python 3.10 or newer with numpy, scipy and matplotlib.">
 	<Langs>
 		<Lang id="EN" name="English"/>
 		<Lang id="BA" name="Bosanski"/>

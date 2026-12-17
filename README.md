@@ -1,6 +1,6 @@
-# tfSim: Transient Fault Simulation
+# tfSim: Transient Fault Simulator
 
-**tfSim** stands for **T**ransient **F**ault **Sim**ulation. It is an open electromagnetic transient (EMT)
+**tfSim** stands for **T**ransient **F**ault **Sim**ulator. It is an open electromagnetic transient (EMT)
 simulator for faults on a line between two networks. It is written in Python. Records are written in the
 COMTRADE format, as a real protection relay or fault recorder would write them. tfSim is made for research on
 fault location, protection and monitoring in smart grids.
@@ -29,7 +29,14 @@ transformers to the COMTRADE file.
 
 ## Transmission and distribution
 
-Both long and short lines are simulated.
+tfSim is a transient fault simulator, not only a transmission line simulator. It supports:
+
+* **symmetric transmission networks**: long transposed lines given by sequence data or tower geometry, and
+* **symmetric and unsymmetric distribution networks with short lines**: transposed lines and untransposed lines
+  given as full 3x3 phase matrices.
+
+Both long and short lines are simulated with the same line model. A test with a 10 km, 20 kV distribution line
+compares phase to ground and phase to phase faults with the exact phasor solution (`tests/test_core.py`).
 
 * **Transmission lines.** Long lines (for example 220 kV, 50 to 300 km) are modelled with distributed parameters.
   The travelling waves are reproduced. Series compensation with MOV, surge arresters, frequency dependent line

@@ -1,7 +1,8 @@
-# tfSim: Transient Fault Simulation
+# tfSim: Transient Fault Simulator
 
-**tfSim** stands for **T**ransient **F**ault **Sim**ulation. It is an electromagnetic transient simulator for
-faults on a line between two networks. Long transmission lines and short distribution lines are simulated.
+**tfSim** stands for **T**ransient **F**ault **Sim**ulator. It is an electromagnetic transient simulator for
+faults on a line between two networks. Symmetric transmission networks and symmetric and unsymmetric
+distribution networks with short lines are supported.
 Each run gives COMTRADE records of both line terminals, as a protection relay or a fault recorder would write them.
 
 tfSim is made for research on protection and fault location in smart grids. In such grids a large part of the

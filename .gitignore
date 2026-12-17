@@ -9,3 +9,7 @@ dist/
 verification/out/
 validation/work/
 tfsim_out/
+
+# demo COMTRADE records are written by run_demos.py, not kept in the repo
+examples/demos/output/**/*.cfg
+examples/demos/output/**/*.dat

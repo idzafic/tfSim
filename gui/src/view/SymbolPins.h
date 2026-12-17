@@ -12,6 +12,8 @@
 #pragma once
 #include <gui/Types.h>
 #include <td/String.h>
+#include <mu/IApplication.h>
+#include <filesystem>
 #include <vector>
 #include <map>
 #include <fstream>
@@ -115,23 +117,43 @@ class SymbolPins
         return pins;
     }
 
-    static td::String resolve(const td::String& path)
+    td::String _resDir = td::String(TFSIM_RES_DIR);
+    td::String _sdkDir = td::String(TFSIM_SDK_DIR);
+
+    td::String resolve(const td::String& path) const
     {
         td::String f;
         if (path.beginsWith(":symbols/"))
-            f.format("%s/symbols/%s", TFSIM_RES_DIR, path.c_str() + 9);
+            f.format("%s/symbols/%s", _resDir.c_str(), path.c_str() + 9);
         else if (path.beginsWith("Common/"))
-            f.format("%s/%s", TFSIM_SDK_DIR, path.c_str());
+            f.format("%s/%s", _sdkDir.c_str(), path.c_str());
         else
-            f.format("%s/%s", TFSIM_RES_DIR, path.c_str());
+            f.format("%s/%s", _resDir.c_str(), path.c_str());
         return f;
     }
 
 public:
     SymbolPins()
     {
+        //installed app: the merged resource file DepRes.xml (symbols renamed to :symbols/<n>.xml);
+        //-devResPath or a development build: res/main.xml of the source tree
+        namespace fs = std::filesystem;
+        std::error_code ec;
         td::String fn;
-        fn.format("%s/main.xml", TFSIM_RES_DIR);
+        fs::path rp;
+        if (auto pApp = mu::IApplication::getApplication())
+            rp = fs::path(pApp->getResPath().string());
+        if (!rp.empty() && fs::exists(rp / "DepRes.xml", ec))
+        {
+            _resDir = td::String(rp);
+            fn = td::String(rp / "DepRes.xml");
+        }
+        else
+        {
+            if (!rp.empty() && fs::exists(rp / "main.xml", ec))
+                _resDir = td::String(rp);
+            fn.format("%s/main.xml", _resDir.c_str());
+        }
         td::String mainXml = readFile(fn);
         const char* t = mainXml.c_str();
         const char* end = t + mainXml.length();

@@ -1,7 +1,7 @@
 import sys
 from xml.sax.saxutils import quoteattr
 T = {  # id: (EN, BA)
-"appTitle": ("TFSim - transmission line fault simulator", "TFSim - simulator kvarova na vodu"),
+"appTitle": ("tfSim - Transient Fault Simulator", "tfSim - simulator prelaznih pojava pri kvarovima"),
 "File": ("File", "Fajl"), "Run": ("Run", "Pokreni"), "Quit": ("Quit", "Izlaz"),
 "PowerFlow": ("Power flow", "Tokovi snaga"), "pfDone": ("Power flow", "Tokovi snaga"),
 "notInService": ("Switch of an element that is not in service", "Prekidač elementa koji nije u pogonu"),
@@ -135,6 +135,16 @@ T = {  # id: (EN, BA)
 "piB1": ("Total shunt B1 = B2 (\u00b5S):", "Ukupni otočni B1 = B2 (\u00b5S):"),
 "piR0": ("Series R0 (Ohm):", "Serijski R0 (Ohm):"), "piX0": ("Series X0 (Ohm):", "Serijski X0 (Ohm):"),
 "piB0": ("Total shunt B0 (\u00b5S):", "Ukupni otočni B0 (\u00b5S):"), "fdModel": ("Line parameters:", "Parametri voda:"),
+"About": ("About tfSim...", "O programu tfSim..."), "aboutTitle": ("About tfSim", "O programu tfSim"), "aboutOK": ("OK", "U redu"),
+"aboutSub": ("Transient Fault Simulator: electromagnetic transients of faults on two terminal lines", "Transient Fault Simulator: elektromagnetni prelazni procesi kvarova na vodovima sa dva kraja"),
+"aboutVersion": ("Version:", "Verzija:"), "aboutPkg": ("tfsim Python package:", "tfsim Python paket:"),
+"aboutPyReq": ("Required Python:", "Potreban Python:"), "aboutPyDeps": ("Required packages:", "Potrebni paketi:"),
+"aboutPy": ("Python in use:", "Korišteni Python:"), "aboutPyState": ("Check:", "Provjera:"),
+"aboutPyNotChecked": ("not checked yet", "još nije provjereno"), "aboutPyProblem": ("PROBLEM", "PROBLEM"),
+"aboutHome": ("Home page:", "Web stranica:"), "aboutNatID": ("Desktop application built with natID (https://github.com/idzafic/natID). License GPL-3.0-or-later.", "Desktop aplikacija napravljena sa natID (https://github.com/idzafic/natID). Licenca GPL-3.0-or-later."),
+"pyChecking": ("Checking Python...", "Provjeravam Python..."), "pySwitched": ("Python set to", "Python postavljen na"),
+"pyProblemTitle": ("Python for tfSim is missing or too old", "Python za tfSim nedostaje ili je prestar"),
+"Examples": ("Examples", "Primjeri"), "noExamples": ("No examples found", "Nema primjera"),
 }
 import re
 src = open("src/model/Fields.h").read()

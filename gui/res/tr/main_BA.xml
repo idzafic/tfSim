@@ -2,6 +2,7 @@
 <DevRes>
 	<Translations>
 		<Res id="AT" tr="AT:"/>
+		<Res id="About" tr="O programu tfSim..."/>
 		<Res id="At" tr="At:"/>
 		<Res id="B_rated_T" tr="Nazivna indukcija (T):"/>
 		<Res id="C1_nF" tr="C1 (nF):"/>
@@ -19,6 +20,7 @@
 		<Res id="E_max_kJ" tr="E_max_kJ:"/>
 		<Res id="Emax" tr="Emax:"/>
 		<Res id="Emin" tr="Emin:"/>
+		<Res id="Examples" tr="Primjeri"/>
 		<Res id="File" tr="Fajl"/>
 		<Res id="G_S_km" tr="G (S/km):"/>
 		<Res id="Gmax" tr="Gmax:"/>
@@ -165,10 +167,23 @@
 		<Res id="a_Apm" tr="a, oblik (A/m):"/>
 		<Res id="aaMode" tr="Anti alias filter:"/>
 		<Res id="aaRatio" tr="Granična frekv. / fs:"/>
+		<Res id="aboutHome" tr="Web stranica:"/>
+		<Res id="aboutNatID" tr="Desktop aplikacija napravljena sa natID (https://github.com/idzafic/natID). Licenca GPL-3.0-or-later."/>
+		<Res id="aboutOK" tr="U redu"/>
+		<Res id="aboutPkg" tr="tfsim Python paket:"/>
+		<Res id="aboutPy" tr="Korišteni Python:"/>
+		<Res id="aboutPyDeps" tr="Potrebni paketi:"/>
+		<Res id="aboutPyNotChecked" tr="još nije provjereno"/>
+		<Res id="aboutPyProblem" tr="PROBLEM"/>
+		<Res id="aboutPyReq" tr="Potreban Python:"/>
+		<Res id="aboutPyState" tr="Provjera:"/>
+		<Res id="aboutSub" tr="Transient Fault Simulator: elektromagnetni prelazni procesi kvarova na vodovima sa dva kraja"/>
+		<Res id="aboutTitle" tr="O programu tfSim"/>
+		<Res id="aboutVersion" tr="Verzija:"/>
 		<Res id="afterEnd" tr="Promjena nakon kraja simulacije"/>
 		<Res id="alpha" tr="alpha:"/>
 		<Res id="angle_deg" tr="angle_deg:"/>
-		<Res id="appTitle" tr="TFSim - simulator kvarova na vodu"/>
+		<Res id="appTitle" tr="tfSim - simulator prelaznih pojava pri kvarovima"/>
 		<Res id="arcModel" tr="Model luka:"/>
 		<Res id="arrInstalled" tr="Odvodnik prenapona:"/>
 		<Res id="base_MVA" tr="Baza (MVA):"/>
@@ -306,6 +321,7 @@
 		<Res id="newSimName" tr="Simulacija"/>
 		<Res id="noConfig" tr="Nema konfiguracije"/>
 		<Res id="noConfigInfo" tr="Prvo otvorite konfiguraciju mreže."/>
+		<Res id="noExamples" tr="Nema primjera"/>
 		<Res id="noise_lsb" tr="Šum ulaza (LSB rms):"/>
 		<Res id="notInService" tr="Prekidač elementa koji nije u pogonu"/>
 		<Res id="nq_pu" tr="Statizam Q-V (r.j.):"/>
@@ -346,10 +362,13 @@
 		<Res id="pll_hz" tr="Propusni opseg PLL (Hz):"/>
 		<Res id="position_km" tr="position_km:"/>
 		<Res id="primary_A" tr="Primar (A):"/>
+		<Res id="pyChecking" tr="Provjeravam Python..."/>
 		<Res id="pyExe" tr="Python:"/>
 		<Res id="pyExeTT" tr="Python interpreter sa numpy i scipy"/>
+		<Res id="pyProblemTitle" tr="Python za tfSim nedostaje ili je prestar"/>
 		<Res id="pySrc" tr="tfsim src:"/>
 		<Res id="pySrcTT" tr="Folder sa tfsim paketom (PYTHONPATH). Prazno ako je tfsim instaliran."/>
+		<Res id="pySwitched" tr="Python postavljen na"/>
 		<Res id="qNL" tr="qNL:"/>
 		<Res id="q_exp" tr="Eksponent zasićenja:"/>
 		<Res id="r" tr="r:"/>

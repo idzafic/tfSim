@@ -19,6 +19,10 @@
 #include "view/ConfigView.h"
 #include "plot/TerminalPlotView.h"
 #include "solve/PyRunner.h"
+#include "PythonEnv.h"
+#include "AboutDialog.h"
+#include <gui/Alert.h>
+#include <thread>
 #include "DefaultNetwork.h"
 
 class StatusBar : public gui::StatusBar
@@ -67,6 +71,8 @@ protected:
     int _nNew = 0;
     bool _solving = false;
     td::String _solvingFile;
+    PythonInfo _py;           //result of the last check of the Python interpreter
+    bool _pyChecking = false;
 
     ConfigView* configAt(int pos)
     {
@@ -153,6 +159,67 @@ public:
         setStatusBar(_statusBar);
         for (const auto& f : filesToOpen)
             openFile(f);
+        gui::thread::asyncExecInMainThread([this]() { checkPython(true); });
+    }
+
+    //checks the configured interpreter in a worker thread; at startup a missing or too old Python is replaced
+    //by a suitable one that is found on this computer, otherwise the user gets a report what to install
+    void checkPython(bool atStartup, std::function<void()> fnAfter = nullptr)
+    {
+        if (_pyChecking)
+            return;
+        _pyChecking = true;
+        //no status bar text here: a new label text re-lays out the window, and a window without tabs
+        //shrinks to the size of its toolbar (macOS); the result is in the About dialog
+        td::String python = AppSettings::get().python;
+        td::String src = AppSettings::get().tfsimSrc;
+        std::thread([this, python, src, atStartup, fnAfter]()
+        {
+            PythonInfo info = PythonEnv::check(python, src);
+            PythonInfo alt;
+            if (!info.ok() && atStartup)
+                alt = PythonEnv::findSuitable(python, src);
+            gui::thread::asyncExecInMainThread([this, info, alt, fnAfter]()
+            {
+                _pyChecking = false;
+                if (!info.ok() && alt.ok())
+                {
+                    //a suitable interpreter exists: use it from now on
+                    AppSettings::get().python = alt.exe;
+                    AppSettings::get().save();
+                    _py = alt;
+                }
+                else
+                {
+                    _py = info;
+                    if (!info.ok())
+                        showAlert(tr("pyProblemTitle"), info.problem());
+                }
+                if (fnAfter)
+                    fnAfter();
+            });
+        }).detach();
+    }
+
+    void showAbout()
+    {
+        const td::UINT4 aboutID = 7301;
+        if (auto pDlg = getAttachedWindow(aboutID))
+        {
+            pDlg->setFocus();
+            return;
+        }
+        //the dialog shows the interpreter as it is now (it may have been changed in the settings)
+        auto fnOpen = [this, aboutID]()
+        {
+            AboutDialog* pDlg = new AboutDialog(this, _py, aboutID);
+            pDlg->keepOnTopOfParent();
+            pDlg->open();
+        };
+        if (_py.checked && _py.exe == AppSettings::get().python)
+            fnOpen();
+        else
+            checkPython(false, fnOpen);
     }
 
     bool openFile(const td::String& fileName)
@@ -431,6 +498,18 @@ protected:
     bool onActionItem(gui::ActionItemDescriptor& aiDesc) override
     {
         auto [menuID, firstSubMenuID, lastSubMenuID, actionID] = aiDesc.getIDs();
+        if (menuID == 10 && actionID == 10)
+        {
+            showAbout();
+            return true;
+        }
+        if (menuID == 20 && firstSubMenuID == 1)
+        {
+            td::String fn = _mainMenuBar.exampleFile(actionID);
+            if (!fn.isEmpty())
+                openFile(fn);
+            return true;
+        }
         if (menuID == 20)
         {
             switch (actionID)

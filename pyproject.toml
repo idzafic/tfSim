@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "tfSim"
 dynamic = ["version"]
-description = "tfSim (Transient Fault Simulation): electromagnetic transient simulator for faults on two terminal lines, with power flow initialisation, implicit Runge Kutta solvers and COMTRADE output"
+description = "tfSim (Transient Fault Simulator): electromagnetic transient simulator for faults on two terminal lines, with power flow initialisation, implicit Runge Kutta solvers and COMTRADE output"
 readme = "README_wheel.md"
 requires-python = ">=3.10"
 license = "GPL-3.0-or-later"

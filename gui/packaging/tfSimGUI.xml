@@ -1,0 +1,38 @@
+<?xml version='1.0'?>
+<!-- SetupCollector configuration of tfSimGUI, used by build_packages.sh (macOS on the host, Linux in docker).
+     Variables passed with -var:
+       $TFSimGUIDev  staged copy of the gui folder (res/DevRes.xml with the version of the tfsim package)
+       $TFSimStage   staged files: python/tfsim (the tfsim Python package) and examples/ (networks, demos, FLOC)
+       $TFSimDepends Linux: $DepGTKv4 of EnvVariables.xml + python3 (>= 3.10), python3-numpy, python3-scipy,
+                     python3-matplotlib (SetupCollector resolves a variable only when it is the whole value)
+     The tfsim package is installed as a resource (<res>/python); the app runs it with PYTHONPATH=<res>/python.
+     Icons: macOS and Windows gui/res/appIcon, Linux ~/natID.SDK/Common/LinIcons/tfSimGUI (as the natID setups). -->
+<SetupCollector xmlns:win="windows" xmlns:mac="macOS" xmlns:lin="linux" executableName="tfSimGUI">
+	<Folders dev="$TFSimGUIDev" executable="$RAMDisk/Out/TFSimGUI/Release" out="$RAMDisk/Setup/tfSimGUI"/>
+	<Packages>
+		<Package name="natGUIALL"/>
+		<Package name="natPlot"/>
+		<Package name="GTK4" exclude="macOS,linux"/>
+	</Packages>
+	<MutableResources/>
+	<ResData>
+		<Res type="folder" dev="$MyBin/GTK/release/share/glib-2.0/schemas" dep="schemas" exclude="macOS,linux"/>
+		<!-- the tfsim Python package: <res>/python/tfsim -->
+		<Res type="folder" dev="$TFSimStage/python" dep="python"/>
+		<!-- example networks (File > Examples), demos and fault location cases: <res>/examples -->
+		<Res type="folder" dev="$TFSimStage/examples" dep="examples"/>
+	</ResData>
+	<UserData/>
+	<SampleDocs/>
+	<Setup  licenseFileName="$TFSimStage/LICENSE"
+			categories="Education;Science"
+			win:programGroup="IDz"
+			win:width="440"
+			win:headerBackColor="#30D5C8"
+			win:headerTxtColor= "#1A1A2E"
+			win:licenseTxtColor="#846060"
+			win:useMakeCabinet="true"
+			win:minBuildNumber="17763"
+			lin:depends="$TFSimDepends"
+			lin:icon="$HOME/natID.SDK/Common/LinIcons/tfSimGUI"/>
+</SetupCollector>
